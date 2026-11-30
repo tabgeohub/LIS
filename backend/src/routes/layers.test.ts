@@ -10,18 +10,19 @@ import session from "express-session";
 import { TokenSet } from "openid-client";
 import layersRouter from "./layers";
 
-function fixture(name: string, region: string, content: string) {
+function fixture(name: string, regions: string[], content: string) {
   const bytes = Buffer.from(content);
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   return {
     bytes,
-    entry: { name, sha256, url: `packages/${sha256}/${name}`, regio: [region], last_update_date: "2026-11-25T11:00:00Z" },
+    entry: { name, sha256, url: `packages/${sha256}/${name}`, regio: regions, last_update_date: "2026-11-25T11:00:00Z" },
   };
 }
 
-const nn = fixture("Artikel20_2017.tpkx", "NN", "NN package");
-const mn = fixture("Natura2000_MN.tpkx", "MN", "MN package");
-const catalog = JSON.stringify({ layers: [nn.entry, mn.entry] });
+const nn = fixture("Artikel20_2017.tpkx", ["NN"], "NN package");
+const mn = fixture("Natura2000_MN.tpkx", ["MN"], "MN package");
+const restricted = fixture("ARZ.tpkx", [], "Admin package");
+const catalog = JSON.stringify({ layers: [nn.entry, mn.entry, restricted.entry] });
 
 async function assertLayerError(response: Response, status: number, code: string, message: string) {
   assert.equal(response.status, status);
@@ -56,7 +57,7 @@ test("layers catalog API", async (t) => {
   await mkdir(layersPath);
   await writeFile(catalogPath, catalog);
   await writeFile(path.join(layersPath, "other.json"), "{}");
-  for (const { entry, bytes } of [nn, mn]) {
+  for (const { entry, bytes } of [nn, mn, restricted]) {
     const versionPath = path.join(layersPath, "layers_tpkx", entry.sha256);
     await mkdir(versionPath, { recursive: true });
     await writeFile(path.join(versionPath, entry.name), bytes);
@@ -116,7 +117,7 @@ test("layers catalog API", async (t) => {
     assert.match(response.headers.get("x-lis-request-id") ?? "", /^[0-9a-f-]{36}$/);
     assert.deepEqual(await response.json(), { layers: [nn.entry] });
     assert.deepEqual(await (await getCatalog(mnCookie)).json(), { layers: [mn.entry] });
-    assert.deepEqual(await (await getCatalog(adminCookie)).json(), { layers: [nn.entry, mn.entry] });
+    assert.deepEqual(await (await getCatalog(adminCookie)).json(), { layers: [nn.entry, mn.entry, restricted.entry] });
     const denied = await getCatalog(otherCookie);
     await assertLayerError(denied, 403, "LAYER_ACCESS_DENIED", "A LIS region or admin role is required.");
   });
@@ -131,12 +132,19 @@ test("layers catalog API", async (t) => {
     }
     const denied = await getPackage(mn.entry.url, cookie);
     await assertLayerError(denied, 404, "LAYER_PACKAGE_NOT_FOUND", "Layer package not found.");
+    const adminOnly = await getPackage(restricted.entry.url, adminCookie);
+    assert.equal(adminOnly.status, 200);
+    assert.deepEqual(Buffer.from(await adminOnly.arrayBuffer()), restricted.bytes);
+    for (const regional of [cookie, mnCookie]) {
+      await assertLayerError(await getPackage(restricted.entry.url, regional),
+        404, "LAYER_PACKAGE_NOT_FOUND", "Layer package not found.");
+    }
     const noRole = await getPackage(nn.entry.url, otherCookie);
     await assertLayerError(noRole, 403, "LAYER_ACCESS_DENIED", "A LIS region or admin role is required.");
   });
 
   await t.test("rejects unlisted versions, symlinked package paths, and an incompatible catalog", async () => {
-    const retained = fixture(nn.entry.name, "NN", "older package");
+    const retained = fixture(nn.entry.name, ["NN"], "older package");
     const retainedPath = path.join(layersPath, "layers_tpkx", retained.entry.sha256);
     await mkdir(retainedPath);
     await writeFile(path.join(retainedPath, retained.entry.name), retained.bytes);

@@ -80,7 +80,7 @@ function decodeCatalog(data: Buffer): Layer[] {
     if (
       typeof name !== "string" || typeof sha256 !== "string" || !validVersion(sha256, name) ||
       names.has(name.toLowerCase()) || url !== `packages/${sha256}/${name}` ||
-      !Array.isArray(regio) || !regio.length || new Set(regio).size !== regio.length ||
+      !Array.isArray(regio) || new Set(regio).size !== regio.length ||
       !regio.every((value) => typeof value === "string" && /^[A-Z0-9]+$/.test(value) && value.trim() === value) ||
       typeof last_update_date !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(last_update_date) ||
       new Date(last_update_date).toISOString() !== last_update_date.replace("Z", ".000Z")
