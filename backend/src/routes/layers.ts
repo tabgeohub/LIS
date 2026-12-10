@@ -1,7 +1,7 @@
 import { Router, type Response } from "express";
 import { randomUUID } from "node:crypto";
-import { constants } from "node:fs";
-import { lstat, open } from "node:fs/promises";
+import { lstat } from "node:fs/promises";
+import { openVersionedPackage, readCatalog } from "./mapPackageStorage";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { requireSessionAuthWithError } from "../helpers/auth/requireSessionAuth";
@@ -91,45 +91,6 @@ function decodeCatalog(data: Buffer): Layer[] {
   });
 }
 
-function isMissing(error: unknown): boolean {
-  const { code } = error as NodeJS.ErrnoException;
-  return code === "ENOENT" || code === "ELOOP";
-}
-
-async function openFile(filePath: string) {
-  try {
-    if (!(await lstat(filePath)).isFile()) return null;
-
-    const flags = constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0);
-    return await open(filePath, flags);
-  } catch (error) {
-    if (isMissing(error)) return null;
-    throw error;
-  }
-}
-
-async function readCatalog(catalogPath: string): Promise<Buffer | null> {
-  const file = await openFile(catalogPath);
-  if (!file) return null;
-  try {
-    return (await file.stat()).isFile() ? await file.readFile() : null;
-  } finally {
-    await file.close();
-  }
-}
-
-async function openPackage(layersPath: string, layer: Layer) {
-  const packagesPath = path.join(layersPath, "layers_tpkx");
-  const versionPath = path.join(packagesPath, layer.sha256);
-  try {
-    if (!(await lstat(packagesPath)).isDirectory() || !(await lstat(versionPath)).isDirectory()) return null;
-    return await openFile(path.join(versionPath, layer.name));
-  } catch (error) {
-    if (isMissing(error)) return null;
-    throw error;
-  }
-}
-
 router.get<{ sha256?: string; filename?: string }>(["/layers.json", "/packages/:sha256/:filename"],
   requireLayerSession, async (req, res) => {
   const { sha256, filename } = req.params;
@@ -176,7 +137,7 @@ router.get<{ sha256?: string; filename?: string }>(["/layers.json", "/packages/:
     }
 
     operation = "open_package";
-    const file = await openPackage(layersPath, layer);
+    const file = await openVersionedPackage(path.join(layersPath, "layers_tpkx"), layer.sha256, layer.name);
     if (!file) {
       reportLayerFailure(res, operation, "LAYER_PACKAGE_MISSING");
       sendLayerError(res, "LAYER_PACKAGE_MISSING");
