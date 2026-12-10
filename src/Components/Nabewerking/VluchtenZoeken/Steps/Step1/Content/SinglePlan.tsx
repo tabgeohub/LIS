@@ -27,9 +27,9 @@ export default function SinglePlan({ plan }: { plan: FinishedFlightPlanType }) {
       <FlightPlanSummary
         plan={plan}
         trailing={
-          <div className="absolute mt-4 bottom-0 right-4">
-            <LuWaypoints className="size-4 text-gray-500" />
-            <div className="absolute bottom-2 -right-3 bg-[#3B82F6] rounded-full px-1 text-white text-[10px]">
+          <div className="absolute bottom-0 right-4 mt-4">
+            <LuWaypoints className="size-4 text-primary" aria-hidden />
+            <div className="absolute -right-3 bottom-2 rounded-full bg-primary px-1.5 text-[10px] font-semibold text-white">
               {plan.points_data.length + plan.geometries.length}
             </div>
           </div>

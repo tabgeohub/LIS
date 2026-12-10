@@ -20,7 +20,7 @@ export default function CompactPointItem(props: PointItemViewProps) {
       onClick={props.onItemClick}
     >
       <div className="flex items-center gap-x-2">
-        <FaMapMarkedAlt className="size-6 text-blue-500" />
+        <FaMapMarkedAlt className="size-6 text-primary" />
         <p className="text-[12px]">{point.omschrijving}</p>
       </div>
       <div className="text-[10px] text-gray-500 mt-2">

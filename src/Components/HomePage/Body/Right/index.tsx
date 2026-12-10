@@ -2,6 +2,7 @@ import SelectedPlansPointsList from "./SelectedPlansPointsList";
 import { useTabState } from "hooks/zustand/ui";
 import { useTimesliderState } from "hooks/zustand/ui";
 import ResizableSidebarPanel from "Components/HomePage/Body/Common/ResizableSidebarPanel";
+import { rightPanelShellClass } from "../Left/Common/leftPanelStyles";
 
 export default function Right({
   bodyStyle,
@@ -18,7 +19,7 @@ export default function Right({
       visible={showPanel}
       bodyStyle={bodyStyle}
       wrapperClassName="relative flex-shrink-0"
-      panelClassName="relative !h-full bg-white border-l border-gray-200 shadow-lg"
+      panelClassName={rightPanelShellClass}
       handleSide="left"
       initialWidthRatio={0.28}
     >

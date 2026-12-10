@@ -7,12 +7,12 @@ export function OndergrondHeader(props: {
   setOndergrond: (value: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between px-3 py-1 hover:bg-gray-100">
+    <div className="flex items-center justify-between px-3 py-1 text-sm text-shell-text transition-colors duration-[120ms] motion-reduce:transition-none hover:bg-shell-hover">
       <div
         className="flex items-center gap-2 w-full cursor-pointer"
         onClick={() => props.setOpenCheck(!props.openCheck)}
       >
-        <span className="text-gray-500 w-4">
+        <span className="w-4 text-shell-caption">
           {props.openCheck ? <FaMinus /> : <FaPlus />}
         </span>
         <input

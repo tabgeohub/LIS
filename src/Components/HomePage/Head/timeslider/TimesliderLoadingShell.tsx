@@ -1,8 +1,10 @@
 export function TimesliderLoadingShell() {
   return (
-    <div className="flex w-full justify-center px-1">
-      <div className="flex min-h-[88px] w-full max-w-7xl items-center justify-center rounded-lg border border-gray-200 bg-white px-6 py-2.5 shadow-sm">
-        <p className="animate-pulse text-xs text-gray-400">Laden...</p>
+    <div className="flex w-full items-center px-3" role="status">
+      <div className="flex min-h-[76px] w-full items-center justify-center px-2 py-1">
+        <p className="text-xs font-medium text-shell-caption motion-reduce:animate-none animate-pulse">
+          Laden...
+        </p>
       </div>
     </div>
   );

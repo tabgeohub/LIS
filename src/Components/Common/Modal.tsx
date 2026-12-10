@@ -1,16 +1,19 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
+import { classNames } from "helpers/dom/classNames";
+import { modalOverlayClass, modalPanelBaseClass } from "./modalStyles";
 
 export default function Modal({
   isOpen,
   setIsOpen,
   children,
   unclosed = false,
-  className = "w-full max-h-[90vh] max-w-md rounded-xl bg-white p-6 shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0",
+  className,
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
   children: React.ReactNode;
   unclosed?: boolean;
+  /** Size / layout extras. Radius, border, and shadow come from the shared panel base. */
   className?: string;
 }) {
   function close() {
@@ -23,12 +26,18 @@ export default function Modal({
     <Dialog
       open={isOpen}
       as="div"
-      className="relative z-10 focus:outline-none "
+      className="relative z-10 focus:outline-none"
       onClose={close}
     >
-      <div className="fixed inset-0 z-[1000] bg-white/20 backdrop-blur-sm w-screen overflow-y-auto">
+      <div className={modalOverlayClass}>
         <div className="flex min-h-full items-center justify-center p-4">
-          <DialogPanel transition className={className}>
+          <DialogPanel
+            transition
+            className={classNames(
+              modalPanelBaseClass,
+              className ?? "w-full max-h-[90vh] max-w-md p-6"
+            )}
+          >
             {children}
           </DialogPanel>
         </div>

@@ -38,14 +38,22 @@ export default function FlightPlanSummary({
   return (
     <>
       <div className="flex items-center gap-x-2">
-        <FaMapMarkedAlt className="size-6 text-blue-500" />
-        <p className="text-[12px]">{plan.vluchtnummer}</p>
+        <FaMapMarkedAlt className="size-6 shrink-0 text-primary" aria-hidden />
+        <p className="text-[12px] font-semibold text-text">{plan.vluchtnummer}</p>
       </div>
-      <div className="text-[10px] text-gray-500 mt-2">
-        <p>{labels.description}: {plan.omschrijving}</p>
-        <p>{labels.theme}: {plan.hoofdthema}</p>
-        <p>{labels.additional}: {plan.aanvullende}</p>
-        <p>{labels.inspectionDate}: {dayjs(plan.datum).format(dateFormat)}</p>
+      <div className="mt-lis-row space-y-0.5 text-[10px] leading-snug text-text-muted">
+        <p>
+          {labels.description}: {plan.omschrijving}
+        </p>
+        <p>
+          {labels.theme}: {plan.hoofdthema}
+        </p>
+        <p>
+          {labels.additional}: {plan.aanvullende}
+        </p>
+        <p>
+          {labels.inspectionDate}: {dayjs(plan.datum).format(dateFormat)}
+        </p>
       </div>
       {trailing}
     </>

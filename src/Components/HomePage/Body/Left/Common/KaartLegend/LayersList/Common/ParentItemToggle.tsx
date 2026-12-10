@@ -21,7 +21,7 @@ export function ParentItemToggle({
           step: "Kaartlegende",
         });
       }}
-      className="w-4 text-gray-500 mr-2"
+      className="mr-2 w-4 text-shell-caption"
     >
       {open ? <FaMinus /> : <FaPlus />}
     </button>

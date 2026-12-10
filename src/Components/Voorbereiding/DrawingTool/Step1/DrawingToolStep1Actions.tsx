@@ -2,6 +2,7 @@ import ClearButton from "./ClearButton";
 import ConfirmButton from "./ConfirmButton";
 import { motion } from "framer-motion";
 import type { useDrawingToolStep1Model } from "./useDrawingToolStep1Model";
+import { lisFadeUp } from "@helpers/motion/lisMotion";
 
 export function DrawingToolStep1Actions({
   model,
@@ -10,9 +11,7 @@ export function DrawingToolStep1Actions({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, delay: 0.1 }}
+      {...lisFadeUp}
       className="mt-4 flex justify-end gap-2"
     >
       <ClearButton onClear={model.handleClear} hasGraphics={model.hasGraphics} />
@@ -20,14 +19,13 @@ export function DrawingToolStep1Actions({
         graphicsLayer={model.graphicsLayer}
         hasGraphics={model.hasGraphics}
       />
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
+      <button
+        type="button"
         onClick={model.handleCancel}
-        className="px-3 py-2 rounded text-xs font-semibold transition-all duration-200 bg-gray-500 hover:bg-gray-600 text-white shadow-md hover:shadow-lg cursor-pointer"
+        className="cursor-pointer rounded-control bg-text-muted px-3 py-2 text-xs font-semibold text-white transition-colors duration-theme ease-theme hover:bg-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         {model.content.common.annuleren}
-      </motion.button>
+      </button>
     </motion.div>
   );
 }

@@ -29,7 +29,7 @@ export default function TabButtons({
     <div
       role="tablist"
       aria-label="Tabelweergave"
-      className="flex gap-1 px-3 pt-2 pb-0 shrink-0 min-w-0 max-w-full overflow-hidden border-b border-gray-200 bg-gray-50"
+      className="flex min-w-0 max-w-full shrink-0 gap-1 overflow-hidden border-b border-border bg-surface-sunken px-3 pb-0 pt-2"
     >
       {tabs.map(({ id, label, count }) => {
         const isActive = tab === id;
@@ -42,11 +42,11 @@ export default function TabButtons({
             aria-selected={isActive}
             onClick={() => setTab(id)}
             className={classNames(
-              "relative flex items-center gap-2 px-4 py-2 text-sm rounded-t-md border transition-colors duration-150",
+              "relative flex items-center gap-2 rounded-t-control border px-4 py-2 text-sm transition-colors duration-theme",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-1",
               isActive
-                ? "z-10 -mb-px bg-white border-gray-200 border-b-white text-primary font-semibold shadow-sm"
-                : "bg-transparent border-transparent text-gray-500 font-medium hover:text-gray-800 hover:bg-gray-100/80"
+                ? "z-10 -mb-px border-border border-b-white bg-white font-semibold text-primary shadow-sm"
+                : "border-transparent bg-transparent font-medium text-text-muted hover:bg-primary-muted hover:text-primary"
             )}
           >
             <span>{label}</span>
@@ -54,8 +54,8 @@ export default function TabButtons({
               className={classNames(
                 "inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-xs tabular-nums",
                 isActive
-                  ? "bg-primary/10 text-primary font-semibold"
-                  : "bg-gray-200/80 text-gray-600"
+                  ? "bg-primary/10 font-semibold text-primary"
+                  : "bg-surface text-text-muted"
               )}
             >
               {count}

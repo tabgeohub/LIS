@@ -50,13 +50,14 @@ function DatePickerField(props: {
         }
         dateFormat="dd/MM/yyyy"
         placeholderText="dd/mm/jjjj"
-        className="inputClass cursor-pointer"
+        className="inputClass cursor-pointer pr-9"
         disabled={props.disabled}
       />
 
       <FaRegCalendarAlt
-        className="absolute right-[10px] cursor-pointer top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"
+        className="pointer-events-none absolute right-[10px] top-1/2 -translate-y-1/2 text-text-muted"
         size={16}
+        aria-hidden
       />
     </div>
   );
@@ -70,12 +71,14 @@ function isNativeDateType(type: string, nativeDate: boolean): boolean {
   return type === "date" && nativeDate;
 }
 
-function resolveInputField(props: InputCompProps & {
-  type: string;
-  disabled: boolean;
-  nativeDate: boolean;
-  inputClassName: string;
-}) {
+function resolveInputField(
+  props: InputCompProps & {
+    type: string;
+    disabled: boolean;
+    nativeDate: boolean;
+    inputClassName: string;
+  }
+) {
   if (isTextOrNumberType(props.type)) {
     return (
       <TextInputField
@@ -126,10 +129,10 @@ export default function InputComp({
   inputClassName = "",
 }: InputCompProps) {
   return (
-    <div className="grid grid-cols-6 gap-x-2 items-center">
-      <p className="col-span-2 labelClass">
+    <div className="grid grid-cols-6 items-center gap-x-2">
+      <p className="labelClass col-span-2">
         {label}
-        {required && <span className="text-gray-500"> *</span>}
+        {required && <span className="text-text-disabled"> *</span>}
       </p>
       {resolveInputField({
         label,

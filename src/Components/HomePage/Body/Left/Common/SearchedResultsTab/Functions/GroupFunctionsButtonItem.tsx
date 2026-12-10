@@ -17,7 +17,7 @@ export default function GroupFunctionsButtonItem({
 
   return (
     <div
-      className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+      className="flex cursor-pointer gap-x-4 border border-border px-lis-row py-lis-row transition-colors duration-theme hover:bg-primary-muted"
       onClick={() => {
         onClick();
 
@@ -27,10 +27,10 @@ export default function GroupFunctionsButtonItem({
         });
       }}
     >
-      <div className="text-gray-500 text-xl my-auto">{icon}</div>
+      <div className="my-auto text-xl text-primary">{icon}</div>
       <div>
-        <p className="text-gray-800 text-sm font-semibold">{title}</p>
-        <p className="text-gray-500 text-sm">{description}</p>
+        <p className="text-sm font-semibold text-text">{title}</p>
+        <p className="text-sm text-text-muted">{description}</p>
       </div>
     </div>
   );

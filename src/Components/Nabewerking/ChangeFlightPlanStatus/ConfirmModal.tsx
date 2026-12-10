@@ -1,6 +1,7 @@
 import Modal from "Components/Common/Modal";
 import ConfirmModalChrome from "Components/Common/ConfirmModalChrome";
 import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay";
+import { modalPanelChromeHostWideClass } from "Components/Common/modalStyles";
 import { useChangePlanStatusState } from "Components/Nabewerking/ChangeFlightPlanStatus/useChangePlanStatusState";
 import { useUpdateData } from "api-hooks/mutations";
 import useLogAction from "hooks/useLogAction";
@@ -46,7 +47,7 @@ export default function ConfirmModal({
 
   return (
     <Modal
-      className="w-full relative max-w-xl rounded bg-white shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+      className={modalPanelChromeHostWideClass}
       isOpen={open}
       setIsOpen={setOpen}
     >
@@ -60,7 +61,7 @@ export default function ConfirmModal({
                 type="button"
                 disabled={loading}
                 onClick={handleSubmit}
-                className="gray-button"
+                className="primary-button"
               >
                 {modal.buttons.confirm}
               </button>
@@ -73,7 +74,7 @@ export default function ConfirmModal({
                     step: "Confirm modal",
                   });
                 }}
-                className="gray-button"
+                className="secondary-button"
               >
                 {modal.buttons.cancel}
               </button>
@@ -81,9 +82,9 @@ export default function ConfirmModal({
           }
         >
           <div className="space-y-2">
-            <p className="text-[14px] text-gray-700">{line1}</p>
-            <p className="text-[14px] text-gray-700">{modal.body.line2}.</p>
-            <p className="text-[14px] text-gray-700">{modal.body.line3}</p>
+            <p className="text-sm text-text">{line1}</p>
+            <p className="text-sm text-text">{modal.body.line2}.</p>
+            <p className="text-sm text-text">{modal.body.line3}</p>
           </div>
         </ConfirmModalChrome>
         <WizardLoadingOverlay show={loading} />

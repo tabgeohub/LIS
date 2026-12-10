@@ -1,6 +1,6 @@
 import { Range } from "react-range";
 
-const PRIMARY_HEX = "#0070BC";
+const PRIMARY_HEX = "#1F73D9"; // LISClassicColors.primaryBlue
 
 export default function TimesliderRangeTrack(input: {
   maxStep: number;
@@ -36,7 +36,7 @@ export default function TimesliderRangeTrack(input: {
             <div
               key={key}
               {...restProps}
-              className="transition-shadow duration-200 ease-out hover:shadow-[0_0_0_4px_rgba(0,112,188,0.22)] active:shadow-[0_0_0_3px_rgba(0,112,188,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+              className="transition-shadow duration-theme ease-out hover:shadow-[0_0_0_4px_rgba(31,115,217,0.22)] active:shadow-[0_0_0_3px_rgba(31,115,217,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               style={{
                 ...style,
                 height: "20px",
@@ -44,7 +44,7 @@ export default function TimesliderRangeTrack(input: {
                 borderRadius: "50%",
                 backgroundColor: PRIMARY_HEX,
                 border: "2px solid white",
-                boxShadow: "0 2px 8px rgba(0, 112, 188, 0.4)",
+                boxShadow: "0 2px 8px rgba(31, 115, 217, 0.4)",
                 outline: "none",
               }}
             />

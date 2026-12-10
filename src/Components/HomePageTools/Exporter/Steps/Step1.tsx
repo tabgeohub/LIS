@@ -50,7 +50,7 @@ export default function Step1({
       </div>
 
       <div className="flex justify-end mt-6">
-        <button type="button" className="gray-button" onClick={exportMap}>
+        <button type="button" className="primary-button" onClick={exportMap}>
           {modal.afbeeldingAanmaken}
         </button>
       </div>

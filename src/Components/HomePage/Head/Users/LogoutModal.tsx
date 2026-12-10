@@ -1,9 +1,12 @@
 import { getBackEndUrl } from "@helpers/http/getBackEndUrl";
 import { useAuth } from "hooks/zustand/ui";
 import Modal from "Components/Common/Modal";
+import ConfirmModalChrome from "Components/Common/ConfirmModalChrome";
+import { modalPanelChromeHostClass } from "Components/Common/modalStyles";
 import { useContent } from "hooks/useContent";
 import useLogAction from "hooks/useLogAction";
 import { usePointsStore } from "hooks/features";
+import { FiLogOut } from "react-icons/fi";
 
 export default function LogoutModal({
   isOpen,
@@ -20,6 +23,11 @@ export default function LogoutModal({
   const { setPoints } = usePointsStore();
 
   const content = useContent();
+  const modal = content.layout.login.logOutModal;
+
+  function closeModal() {
+    setIsOpen(false);
+  }
 
   async function logout() {
     setUser({ user_id: 0, user_name: "", role: "" });
@@ -37,31 +45,45 @@ export default function LogoutModal({
   }
 
   return (
-    <Modal isOpen={isOpen} setIsOpen={setIsOpen}>
-      <p>{content.layout.login.logOutModal.title}</p>
-
-      <div className="mt-4 flex gap-x-2 items-center">
-        <button
-          onClick={() => {
-            setIsOpen(false);
-
-            logAction({
-              message: "User clicked 'Cancel' button",
-              step: "Logout modal",
-            });
-          }}
-          className="inline-flex items-center gap-2 rounded-md bg-gray-700 py-1.5 px-3 text-sm/6 font-semibold text-white shadow-inner shadow-white/10 focus:outline-none data-[hover]:bg-gray-600 data-[focus]:outline-1 data-[focus]:outline-white data-[open]:bg-gray-700"
-        >
-          {content.layout.login.logOutModal.annuleren}
-        </button>
-
-        <button
-          onClick={logout}
-          className="inline-flex items-center gap-2 rounded-md bg-red-700 py-1.5 px-3 text-sm/6 font-semibold text-white shadow-inner shadow-white/10 focus:outline-none data-[hover]:bg-red-600 data-[focus]:outline-1 data-[focus]:outline-white data-[open]:bg-red-700 transition-all"
-        >
-          {content.layout.login.logOutModal.uitloggen}
-        </button>
-      </div>
+    <Modal
+      isOpen={isOpen}
+      setIsOpen={setIsOpen}
+      className={modalPanelChromeHostClass}
+    >
+      <ConfirmModalChrome
+        title={modal.title}
+        onClose={closeModal}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                closeModal();
+                logAction({
+                  message: "User clicked 'Cancel' button",
+                  step: "Logout modal",
+                });
+              }}
+              className="secondary-button"
+            >
+              {modal.annuleren}
+            </button>
+            <button type="button" onClick={logout} className="danger-button">
+              {modal.uitloggen}
+            </button>
+          </>
+        }
+      >
+        <div className="flex flex-col items-center text-center">
+          <div
+            className="mb-4 flex size-12 items-center justify-center rounded-full bg-danger/10 text-danger"
+            aria-hidden
+          >
+            <FiLogOut className="size-6" />
+          </div>
+          <p className="text-sm leading-6 text-text">{modal.body}</p>
+        </div>
+      </ConfirmModalChrome>
     </Modal>
   );
 }

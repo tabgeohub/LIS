@@ -21,25 +21,23 @@ export default function ScrollButtonsLayout({
     <div className={classNames("h-full", className)}>
       <div className="h-full">
         {setFilterTerm && (
-          <div>
-            <div className="pb-1.5 px-1">
+          <div className="border-b border-border bg-surface">
+            <div className="px-lis-section pb-lis-row pt-lis-row">
               <input
                 placeholder="Filter resultaten"
                 onChange={(e) => handleFilter(e.target.value)}
-                className="inputClass mt-2 !p-1 placeholder:text-[12px]"
+                className="inputClass !py-1.5 placeholder:text-[12px]"
               />
             </div>
-
-            <div className="bg-gray-200 w-full h-[1px]" />
           </div>
         )}
 
-        <div className="overflow-y-scroll max-h-[85%] pb-20 thin-scrollbar flex-grow">
+        <div className="thin-scrollbar max-h-[85%] flex-grow overflow-y-scroll bg-white pb-20">
           {children}
         </div>
       </div>
 
-      <div className="flex bg-white absolute left-0 bottom-0 items-center border-t border-gray-300 justify-end w-full gap-x-2 py-1 pr-3">
+      <div className="absolute bottom-0 left-0 flex w-full flex-wrap items-center justify-end gap-x-lis-row gap-y-lis-row border-t border-border bg-white px-lis-section py-lis-row">
         {buttons}
       </div>
     </div>

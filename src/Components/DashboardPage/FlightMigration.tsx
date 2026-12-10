@@ -1,5 +1,6 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import { getBackEndUrl } from "@helpers/http/getBackEndUrl";
+import { dashboardPanelClass } from "./dashboardStyles";
 
 type Flight = { id: string; vluchtnummer?: string; datum?: string; regio_id?: string; completion_count?: number; migrationStatus?: string };
 type Envelope = { payload: { source: { flightId: string; environment: string }; expiresAt: string }; digest: string; keyId: string; signature: string };
@@ -19,6 +20,13 @@ async function api(path: string, options: RequestInit = {}) {
   if (!response.ok) throw new Error(data.code || "MIGRATION_REQUEST_FAILED");
   return data;
 }
+
+const noticeClass =
+  "rounded-control border border-warning/30 bg-warning/10 p-3 text-sm text-text";
+const infoClass =
+  "rounded-control border border-primary/25 bg-primary-muted p-3 text-sm text-primary-dark";
+const successClass =
+  "rounded-control border border-primary/25 bg-primary-muted p-3 text-sm text-text";
 
 export default function FlightMigration() {
   const [mode, setMode] = useState<Mode>(null);
@@ -103,22 +111,163 @@ export default function FlightMigration() {
     finally { setBusy(false); }
   }
 
-  if (mode === "destination") return <section className="max-w-3xl space-y-5">
-    <h1 className="text-2xl font-semibold">Import finished flight plan</h1>
-    <p className="rounded bg-amber-50 p-3 text-amber-900">One-shot transfer: no import history is stored. If the import times out, do not retry it before checking PROD manually.</p>
-    {notice && <p className="rounded bg-amber-50 p-3 text-amber-900">{notice}</p>}
-    {result && <p className="rounded bg-green-50 p-3">Imported to <a className="underline" href={`/dashboard/flight/${encodeURIComponent(result.destinationFlightId)}`}>production flight {result.destinationFlightId}</a> in {result.region}.</p>}
-    {!result && <><label className="block font-medium">Signed TST package<input className="mt-1 block w-full rounded border p-2" type="file" accept="application/json,.json" onChange={selectFile} /></label>
-      {envelope && <p>Package flight: {envelope.payload.source.flightId}; expires: {new Date(envelope.payload.expiresAt).toLocaleString()}</p>}
-      <label className="block font-medium">Production region<select className="mt-1 block w-full rounded border p-2" value={region} onChange={event => { setRegion(event.target.value); setPreview(null); }}><option value="">Select a region</option>{regions.map(value => <option key={value} value={value}>{value}</option>)}</select></label>
-      {!preview && <button type="button" className="rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50" disabled={!envelope || !region || busy} onClick={createPreview}>Preview import</button>}
-      {preview && <div className="space-y-3 rounded border bg-white p-4"><p>Flight: {preview.source.flightNumber || preview.source.flightId}; date: {flightDate(preview.source.flightDate)}</p><p>Points: {preview.proposal.counts.points}; geometries: {preview.proposal.counts.geometries}; completions: {preview.proposal.counts.completions}; photos: {preview.proposal.counts.attachments}; logs: {preview.proposal.counts.logs}.</p><p>Reused points: {preview.proposal.mappings.points.filter(item => item.action === "reuse").length}; new points: {preview.proposal.mappings.points.filter(item => item.action === "create").length}.</p>{preview.proposal.conflicts.length > 0 && <ul className="list-disc pl-5 text-red-700">{preview.proposal.conflicts.map(conflict => <li key={conflict}>{conflict}</li>)}</ul>}<button type="button" className="rounded bg-red-700 px-4 py-2 text-white disabled:opacity-50" disabled={!preview.proposal.ready || busy} onClick={commitImport}>Import to PROD</button></div>}</>}
-  </section>;
+  if (mode === "destination") return (
+    <section className="max-w-3xl space-y-5">
+      <h1 className="text-xl font-semibold text-text">Import finished flight plan</h1>
+      <p className={noticeClass}>One-shot transfer: no import history is stored. If the import times out, do not retry it before checking PROD manually.</p>
+      {notice && <p className={noticeClass}>{notice}</p>}
+      {result && (
+        <p className={successClass}>
+          Imported to{" "}
+          <a
+            className="font-medium text-primary underline hover:text-primary-hover"
+            href={`/dashboard/flight/${encodeURIComponent(result.destinationFlightId)}`}
+          >
+            production flight {result.destinationFlightId}
+          </a>{" "}
+          in {result.region}.
+        </p>
+      )}
+      {!result && (
+        <>
+          <label className="labelClass block">
+            Signed TST package
+            <input
+              className="inputClass mt-1"
+              type="file"
+              accept="application/json,.json"
+              onChange={selectFile}
+            />
+          </label>
+          {envelope && (
+            <p className="text-sm text-text-muted">
+              Package flight: {envelope.payload.source.flightId}; expires:{" "}
+              {new Date(envelope.payload.expiresAt).toLocaleString()}
+            </p>
+          )}
+          <label className="labelClass block">
+            Production region
+            <select
+              className="inputClass mt-1"
+              value={region}
+              onChange={(event) => {
+                setRegion(event.target.value);
+                setPreview(null);
+              }}
+            >
+              <option value="">Select a region</option>
+              {regions.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </label>
+          {!preview && (
+            <button
+              type="button"
+              className="primary-button px-4"
+              disabled={!envelope || !region || busy}
+              onClick={createPreview}
+            >
+              Preview import
+            </button>
+          )}
+          {preview && (
+            <div className={`${dashboardPanelClass} space-y-3 p-4`}>
+              <p className="text-sm text-text">
+                Flight: {preview.source.flightNumber || preview.source.flightId}; date:{" "}
+                {flightDate(preview.source.flightDate)}
+              </p>
+              <p className="text-sm text-text-muted">
+                Points: {preview.proposal.counts.points}; geometries:{" "}
+                {preview.proposal.counts.geometries}; completions:{" "}
+                {preview.proposal.counts.completions}; photos:{" "}
+                {preview.proposal.counts.attachments}; logs:{" "}
+                {preview.proposal.counts.logs}.
+              </p>
+              <p className="text-sm text-text-muted">
+                Reused points:{" "}
+                {preview.proposal.mappings.points.filter((item) => item.action === "reuse").length}
+                ; new points:{" "}
+                {preview.proposal.mappings.points.filter((item) => item.action === "create").length}.
+              </p>
+              {preview.proposal.conflicts.length > 0 && (
+                <ul className="list-disc pl-5 text-sm text-danger">
+                  {preview.proposal.conflicts.map((conflict) => (
+                    <li key={conflict}>{conflict}</li>
+                  ))}
+                </ul>
+              )}
+              <button
+                type="button"
+                className="danger-button px-4"
+                disabled={!preview.proposal.ready || busy}
+                onClick={commitImport}
+              >
+                Import to PROD
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
 
-  return <section className="space-y-4">
-    <h1 className="text-2xl font-semibold">Finished flight plans</h1>
-    {mode === "fixture" ? <p className="rounded bg-blue-50 p-3 text-blue-900">Read-only local preview. It never exports or transfers data.</p> : <p className="rounded bg-amber-50 p-3 text-amber-900">Download a signed package for one finished flight. No package or transfer history is stored.</p>}
-    {notice && <p className="rounded bg-amber-50 p-3 text-amber-900">{notice}</p>}
-    <div className="overflow-x-auto rounded border bg-white"><table className="w-full text-left"><thead><tr className="border-b"><th className="p-3">Flight</th><th className="p-3">Date</th><th className="p-3">Region</th><th className="p-3">Completed items</th><th className="p-3">Status</th><th className="p-3" /></tr></thead><tbody>{flights.map(flight => <tr key={flight.id} className="border-b"><td className="p-3">{flight.vluchtnummer || flight.id}</td><td className="p-3">{flightDate(flight.datum)}</td><td className="p-3">{flight.regio_id || "—"}</td><td className="p-3">{flight.completion_count ?? "—"}</td><td className="p-3">{flight.migrationStatus || "—"}</td><td className="p-3">{mode === "source" && <button type="button" className="rounded bg-blue-700 px-3 py-1 text-white disabled:opacity-50" disabled={busy || flight.migrationStatus === "Needs review"} onClick={() => downloadExport(flight.id)}>Download transfer package</button>}</td></tr>)}</tbody></table></div>
-  </section>;
+  return (
+    <section className="space-y-4">
+      <h1 className="text-xl font-semibold text-text">Finished flight plans</h1>
+      {mode === "fixture" ? (
+        <p className={infoClass}>
+          Read-only local preview. It never exports or transfers data.
+        </p>
+      ) : (
+        <p className={noticeClass}>
+          Download a signed package for one finished flight. No package or transfer history is
+          stored.
+        </p>
+      )}
+      {notice && <p className={noticeClass}>{notice}</p>}
+      <div className={`${dashboardPanelClass} overflow-x-auto`}>
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b border-border bg-surface">
+              <th className="p-3 font-medium text-text-muted">Flight</th>
+              <th className="p-3 font-medium text-text-muted">Date</th>
+              <th className="p-3 font-medium text-text-muted">Region</th>
+              <th className="p-3 font-medium text-text-muted">Completed items</th>
+              <th className="p-3 font-medium text-text-muted">Status</th>
+              <th className="p-3" />
+            </tr>
+          </thead>
+          <tbody>
+            {flights.map((flight) => (
+              <tr
+                key={flight.id}
+                className="border-b border-border transition-colors duration-theme hover:bg-primary-muted"
+              >
+                <td className="p-3 text-text">{flight.vluchtnummer || flight.id}</td>
+                <td className="p-3 text-text-muted">{flightDate(flight.datum)}</td>
+                <td className="p-3 text-text-muted">{flight.regio_id || "—"}</td>
+                <td className="p-3 text-text-muted">{flight.completion_count ?? "—"}</td>
+                <td className="p-3 text-text-muted">{flight.migrationStatus || "—"}</td>
+                <td className="p-3">
+                  {mode === "source" && (
+                    <button
+                      type="button"
+                      className="primary-button px-3"
+                      disabled={busy || flight.migrationStatus === "Needs review"}
+                      onClick={() => downloadExport(flight.id)}
+                    >
+                      Download transfer package
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 }

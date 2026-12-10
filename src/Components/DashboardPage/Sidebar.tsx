@@ -1,4 +1,5 @@
 import { useUsersManagementState } from "hooks/zustand/ui";
+import { dashboardNavItemClass } from "./dashboardStyles";
 
 const SIDEBAR_TABS = [
   { key: "all" as const, label: "All Users" },
@@ -12,12 +13,12 @@ export default function Sidebar() {
   const setActiveTab = useUsersManagementState((state) => state.setActiveTab);
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 min-h-screen">
+    <aside className="min-h-screen w-64 border-r border-border bg-white">
       <div className="p-4">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">
+        <h2 className="mb-4 text-sm font-semibold tracking-wide text-text-muted">
           User Management
         </h2>
-        <nav className="space-y-2" aria-label="User management sections">
+        <nav className="space-y-1.5" aria-label="User management sections">
           {SIDEBAR_TABS.map((tab) => {
             const isActive = activeTab === tab.key;
             return (
@@ -26,11 +27,7 @@ export default function Sidebar() {
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
                 aria-current={isActive ? "page" : undefined}
-                className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${
-                  isActive
-                    ? "bg-blue-700 text-white"
-                    : "text-gray-700 hover:bg-gray-100"
-                }`}
+                className={dashboardNavItemClass(isActive)}
               >
                 {tab.label}
               </button>

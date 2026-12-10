@@ -93,25 +93,20 @@ export default function PointsBuffer({
         <label className="text-sm text-gray-700">Opslaan in schetslaag</label>
       </div>
 
-      <div className="flex justify-end gap-2 pt-2">
-        <button
-          onClick={handleClear}
-          className="px-4 py-1 border border-gray-300 rounded text-blue-600 hover:bg-gray-100"
-        >
+      <div className="flex flex-wrap justify-end gap-lis-row pt-lis-row">
+        <button type="button" onClick={handleClear} className="danger-button">
           Verwijderen
         </button>
         <button
+          type="button"
           onClick={() => {
             setFase("list");
           }}
-          className="px-4 py-1 border border-gray-300 rounded text-blue-600 hover:bg-gray-100"
+          className="secondary-button"
         >
           Annuleren
         </button>
-        <button
-          onClick={handleBuffer}
-          className="px-4 py-1 border border-gray-300 rounded text-blue-600 hover:bg-gray-100"
-        >
+        <button type="button" onClick={handleBuffer} className="primary-button">
           Doorgaan
         </button>
       </div>

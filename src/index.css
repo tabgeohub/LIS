@@ -6,11 +6,100 @@
 /* @import "https://js.arcgis.com/4.30/@arcgis/core/assets/esri/themes/<theme-name>/main.css"; */
 /* @import url("https://js.arcgis.com/4.30/@arcgis/core/assets/esri/themes/<theme-name>/main.css"); */
 
+/*
+ * CSS variables mirror Tailwind tokens (LIS-iOS Shared/Theme).
+ * See planning/ui-enhancement/token-map.md
+ */
+:root {
+  --lis-primary: #1f73d9;
+  --lis-primary-hover: #1a62b9;
+  --lis-primary-muted: #e8f1fb;
+  --lis-primary-dark: #0d2e73;
+  --lis-primary-classic: #0070bc;
+  --lis-highlight: #00d9f2;
+  --lis-surface: #f5f5f5;
+  --lis-surface-sunken: #ededed;
+  --lis-field-disabled: #e0e0e0;
+  --lis-danger: #d92626;
+  --lis-warning: #ffa600;
+  --lis-overlay: rgb(0 0 0 / 0.35);
+  --lis-text: #1c1c1e;
+  --lis-text-muted: #6b7280;
+  --lis-text-disabled: #9ca3af;
+  --lis-border: #d4d4d4;
+  --lis-border-strong: #a3a3a3;
+  --lis-radius-control: 8px;
+  --lis-radius-panel: 12px;
+  --lis-duration: 280ms;
+  --lis-color-primary: #1f73d9;
+  --lis-color-accent: #0f766e;
+  --lis-color-text-primary: #1e293b;
+  --lis-color-text-secondary: #334155;
+  --lis-color-text-muted: #64748b;
+  --lis-color-disabled: #94a3b8;
+  --lis-color-danger: #b91c1c;
+  --lis-color-surface: #ffffff;
+  --lis-color-ribbon: #f8fafc;
+  --lis-color-hover: #eaf2fa;
+  --lis-color-control-hover: #f1f5f9;
+  --lis-color-selected: #eff6ff;
+  --lis-color-border: #e2e8f0;
+  --lis-color-selected-border: #1f73d9;
+  --lis-navigation-font-size: 14px;
+  --lis-ribbon-font-size: 13px;
+  --lis-group-font-size: 12px;
+  --lis-ribbon-icon-size: 20px;
+  --lis-ribbon-icon-size-compact: 18px;
+  --lis-map-icon-size: 18px;
+  --lis-icon-label-gap: 6px;
+  --lis-radius-sm: 4px;
+  --lis-radius-md: 6px;
+  --lis-transition-duration: 120ms;
+  --lis-icon-blue: var(--lis-color-primary);
+  --lis-icon-teal: var(--lis-color-accent);
+  --lis-shell-text: var(--lis-color-text-primary);
+  --lis-shell-label: var(--lis-color-text-secondary);
+  --lis-shell-caption: var(--lis-color-text-muted);
+  --lis-shell-disabled: var(--lis-color-disabled);
+  --lis-shell-ribbon: var(--lis-color-ribbon);
+  --lis-shell-border: var(--lis-color-border);
+  --lis-shell-hover: var(--lis-color-hover);
+  --lis-shell-control-hover: var(--lis-color-control-hover);
+  --lis-shell-selected: var(--lis-color-selected);
+  --lis-shell-selected-text: #1a62b9;
+  --lis-shell-danger: var(--lis-color-danger);
+  --lis-shell-danger-border: #dc2626;
+  --lis-ribbon-duration: var(--lis-transition-duration);
+}
+
+@media (forced-colors: active) {
+  :root {
+    --lis-icon-blue: CanvasText;
+    --lis-icon-teal: LinkText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lis-ribbon-duration: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
+  color: var(--lis-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -20,16 +109,64 @@ code {
     monospace;
 }
 
+/*
+ * Shared form + button primitives (LIS-iOS ActionButton / LISInputStyles, desktop density).
+ * Prefer these classes over one-off blues; gray-button remains the secondary alias.
+ */
 .inputClass {
-  @apply bg-white disabled:bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded focus:border-gray-500 focus:shadow-[rgba(50,_50,_105,_0.15)_0px_2px_5px_0px,_rgba(0,_0,_0,_0.05)_0px_1px_1px_0px] focus:outline-none block w-full p-1;
+  @apply block w-full min-h-[32px] rounded-control border border-border bg-white px-2.5 py-1.5 text-sm text-text
+    placeholder:text-text-muted
+    transition-colors duration-theme ease-theme
+    hover:border-primary/40
+    focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25
+    disabled:cursor-not-allowed disabled:border-border disabled:bg-field-disabled disabled:text-text-disabled disabled:opacity-[0.85];
 }
 
 .labelClass {
-  @apply block text-sm font-medium text-gray-500;
+  @apply block text-xs font-semibold tracking-wide text-text-muted;
 }
 
+.checkboxClass {
+  @apply h-4 w-4 shrink-0 cursor-pointer rounded border-border text-primary accent-primary
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
+    disabled:cursor-not-allowed disabled:opacity-[0.45];
+}
+
+/* Primary filled — iOS ActionButton.primary */
+.primary-button {
+  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-primary bg-primary px-lis-section text-[12px] font-semibold text-white
+    transition-all duration-theme ease-theme
+    hover:border-primary-hover hover:bg-primary-hover
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
+    disabled:cursor-not-allowed disabled:border-primary disabled:bg-primary disabled:opacity-[0.45] disabled:hover:bg-primary;
+}
+
+/* Secondary outline/soft — iOS ActionButton.secondary / left-action outline */
+.secondary-button,
 .gray-button {
-  @apply bg-gray-100 border border-gray-200 disabled:bg-gray-100 disabled:border-gray-200 disabled:text-primary disabled:opacity-50 px-2 !py-0 h-[35px] text-[12px] rounded text-primary font-semibold hover:bg-primary hover:border-primary hover:text-white transition-all;
+  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-primary/35 bg-white px-lis-section text-[12px] font-semibold text-primary
+    transition-all duration-theme ease-theme
+    hover:border-primary hover:bg-primary hover:text-white
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
+    disabled:cursor-not-allowed disabled:border-border disabled:bg-field-disabled disabled:text-primary disabled:opacity-[0.45] disabled:hover:bg-field-disabled disabled:hover:text-primary;
+}
+
+/* Danger filled — destructive confirms */
+.danger-button {
+  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-danger bg-danger px-lis-section text-[12px] font-semibold text-white
+    transition-all duration-theme ease-theme
+    hover:border-danger/90 hover:bg-danger/90
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40
+    disabled:cursor-not-allowed disabled:opacity-[0.45];
+}
+
+/* Quiet cancel — iOS dismiss/cancel that does not compete with primary/secondary */
+.quiet-button {
+  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-transparent bg-transparent px-lis-section text-[12px] font-semibold text-text-muted
+    transition-all duration-theme ease-theme
+    hover:bg-surface hover:text-text
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
+    disabled:cursor-not-allowed disabled:opacity-[0.45];
 }
 
 .react-datepicker-wrapper {
@@ -60,27 +197,27 @@ code {
 .thin-scrollbar::-webkit-scrollbar {
   width: 8px;
   height: 8px;
-  background: #f1f1f1;
+  background: var(--lis-surface);
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb {
-  background: #888;
+  background: var(--lis-border-strong);
   cursor: pointer;
   border-radius: 4px;
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--lis-text-muted);
 }
 
 .thin-scrollbar::-webkit-scrollbar-corner {
-  background: #f1f1f1;
+  background: var(--lis-surface);
 }
 
 /* Firefox scrollbar styles */
 .thin-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #888 #f1f1f1;
+  scrollbar-color: var(--lis-border-strong) var(--lis-surface);
 }
 
 .esri-search--multiple-sources.esri-search__container
@@ -108,22 +245,23 @@ code {
   display: none !important;
 }
 
+/* Existing Esri search hides stay; only soft-align visible chrome to LIS tokens */
 .esri-input.esri-search__input {
   height: 35px;
   min-width: 300px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 1px solid var(--lis-border);
+  border-radius: var(--lis-radius-control);
   padding-left: 6px;
+  color: var(--lis-text);
 }
 
-/* Add scroll overflow to the suggestions menu */
 .esri-search__suggestions-menu {
-  max-height: 300px; /* Limit height to make scrolling necessary */
-  overflow-y: auto; /* Enable vertical scrolling */
-  background-color: #fff; /* Background for better visibility */
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: #fff;
+  border: 1px solid var(--lis-border);
+  border-radius: var(--lis-radius-control);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   padding: 10px;
 }
 
@@ -138,40 +276,42 @@ code {
 .esri-menu__list-item {
   padding: 4px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color var(--lis-duration) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Add hover effect on suggestion items */
 .esri-menu__list-item:hover {
-  background-color: #f0f0f0;
+  background-color: var(--lis-primary-muted);
 }
 
-/* Header styles for better separation */
 .esri-menu__header {
   font-weight: bold;
-  color: #333;
-  border-bottom: 1px solid #ddd;
+  color: var(--lis-text);
+  border-bottom: 1px solid var(--lis-border);
 }
 
-@keyframes bounce {
+/* Quiet loading bars — calm opacity pulse (iOS-like, not bouncy) */
+@keyframes lis-bar-pulse {
   0%,
   100% {
-    transform: scaleY(1);
+    opacity: 0.35;
+    transform: scaleY(0.85);
   }
   50% {
-    transform: scaleY(1.5);
+    opacity: 1;
+    transform: scaleY(1);
   }
 }
 
 .bar {
-  animation: bounce 1s ease-in-out infinite;
+  animation: lis-bar-pulse 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center bottom;
 }
 
 .bar:nth-child(1) {
-  animation-delay: -0.4s;
+  animation-delay: -0.28s;
 }
 .bar:nth-child(2) {
-  animation-delay: -0.2s;
+  animation-delay: -0.14s;
 }
 .bar:nth-child(3) {
   animation-delay: 0s;
@@ -184,7 +324,7 @@ code {
 
 .timeslider-datepicker-popper {
   z-index: 50 !important;
-  animation: timeslider-datepicker-fade 0.2s ease-out;
+  animation: timeslider-datepicker-fade var(--lis-duration) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes timeslider-datepicker-fade {
@@ -198,8 +338,8 @@ code {
 
 .timeslider-datepicker-calendar.react-datepicker {
   font-family: inherit;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
+  border: 1px solid var(--lis-border);
+  border-radius: var(--lis-radius-panel);
   box-shadow:
     0 10px 15px -3px rgb(0 0 0 / 0.08),
     0 4px 6px -4px rgb(0 0 0 / 0.06);
@@ -207,35 +347,187 @@ code {
 }
 
 .timeslider-datepicker-calendar .react-datepicker__header {
-  background: #f9fafb;
-  border-bottom: 1px solid #e5e7eb;
-  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--lis-surface);
+  border-bottom: 1px solid var(--lis-border);
+  border-radius: var(--lis-radius-panel) var(--lis-radius-panel) 0 0;
 }
 
 .timeslider-datepicker-calendar .react-datepicker__current-month,
 .timeslider-datepicker-calendar .react-datepicker__day-name {
-  color: #374151;
+  color: var(--lis-text);
 }
 
 .timeslider-datepicker-calendar .react-datepicker__day:hover {
-  background-color: rgba(0, 112, 188, 0.12) !important;
+  background-color: color-mix(in srgb, var(--lis-primary) 12%, transparent) !important;
   border-radius: 0.35rem;
 }
 
 .timeslider-datepicker-calendar .react-datepicker__day--selected,
 .timeslider-datepicker-calendar .react-datepicker__day--keyboard-selected {
-  background-color: #0070bc !important;
+  background-color: var(--lis-primary) !important;
   color: white !important;
   border-radius: 0.35rem;
 }
 
 .timeslider-datepicker-calendar .react-datepicker__day--today {
   font-weight: 700;
-  color: #0070bc;
+  color: var(--lis-primary);
 }
 
 .timeslider-datepicker-calendar .react-datepicker__navigation:hover *::before {
-  border-color: #0070bc;
+  border-color: var(--lis-primary);
+}
+
+.lis-icon-forced {
+  display: none;
+}
+
+.lis-icon--disabled .lis-icon-color {
+  filter: grayscale(1);
+  opacity: 0.85;
+}
+
+.lis-ribbon-icon,
+.lis-ribbon-icon img {
+  width: var(--lis-ribbon-icon-size);
+  height: var(--lis-ribbon-icon-size);
+  max-width: var(--lis-ribbon-icon-size);
+  max-height: var(--lis-ribbon-icon-size);
+  flex: 0 0 auto;
+}
+
+.lis-ribbon-label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media (max-width: 1280px) {
+  .lis-ribbon-icon,
+  .lis-ribbon-icon img {
+    width: var(--lis-ribbon-icon-size-compact);
+    height: var(--lis-ribbon-icon-size-compact);
+    max-width: var(--lis-ribbon-icon-size-compact);
+    max-height: var(--lis-ribbon-icon-size-compact);
+  }
+}
+
+@media (forced-colors: active) {
+  .lis-icon-color {
+    display: none;
+  }
+
+  .lis-icon-forced {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: CanvasText;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+}
+
+.lis-chrome-icon-btn {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lis-shell-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--lis-shell-text);
+  transition: background-color var(--lis-ribbon-duration) ease,
+    border-color var(--lis-ribbon-duration) ease;
+}
+
+.lis-chrome-icon-btn:hover {
+  background: var(--lis-shell-control-hover);
+  border-color: var(--lis-shell-border);
+}
+
+.lis-chrome-icon-btn:focus-visible {
+  outline: 2px solid #0d2e73;
+  outline-offset: 2px;
+}
+
+.lis-chrome-icon-btn[aria-expanded="true"] {
+  border-color: var(--lis-primary);
+  background: var(--lis-shell-selected);
+}
+
+.lis-ribbon-scroll {
+  scrollbar-color: var(--lis-shell-caption) var(--lis-shell-ribbon);
+  scrollbar-width: thin;
+}
+
+.lis-ribbon-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.lis-ribbon-scroll::-webkit-scrollbar-thumb {
+  background: var(--lis-shell-caption);
+  border-radius: 4px;
+}
+
+.lis-ribbon-scroll::-webkit-scrollbar-track {
+  background: var(--lis-shell-ribbon);
+}
+
+/* Existing ArcGIS zoom. Offset clears the side-panel toggle. */
+.mapView .esri-ui-top-left {
+  top: 48px;
+  left: 8px;
+}
+
+.mapView .esri-zoom.esri-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mapView .esri-zoom .esri-widget--button {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: 1px solid var(--lis-shell-border);
+  border-radius: 6px;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: var(--lis-map-icon-size) var(--lis-map-icon-size);
+}
+
+.mapView .esri-zoom .esri-widget--button:first-child {
+  background-image: url("/tabs-icons/map-controls/map-zoom-in.svg");
+}
+
+.mapView .esri-zoom .esri-widget--button:last-child {
+  background-image: url("/tabs-icons/map-controls/map-zoom-out.svg");
+}
+
+.mapView .esri-zoom .esri-widget--button > * {
+  opacity: 0;
+}
+
+.mapView .esri-zoom .esri-widget--button:hover {
+  background-color: var(--lis-shell-control-hover);
+}
+
+.mapView .esri-zoom .esri-widget--button:focus-visible {
+  outline: 2px solid #0d2e73;
+  outline-offset: 2px;
+}
+
+.mapView .esri-attribution {
+  background-color: rgb(255 255 255 / 0.92);
+  max-width: calc(100% - 16px);
 }
 
 /* Prevent scroll-into-view when ArcGIS elements receive focus during drawing */

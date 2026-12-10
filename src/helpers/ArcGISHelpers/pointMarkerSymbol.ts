@@ -1,12 +1,18 @@
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
 import type { PointSymbolOptions } from "./createPointGraphic";
+import {
+  LIS_MARKER_BLUE,
+  LIS_MARKER_OUTLINE,
+  LIS_MARKER_OUTLINE_WIDTH,
+  LIS_MARKER_SIZE,
+} from "./presentationSymbology";
 
 export const DEFAULT_POINT_SYMBOL_OPTIONS: Required<PointSymbolOptions> = {
-  color: "blue",
-  size: 12,
+  color: LIS_MARKER_BLUE,
+  size: LIS_MARKER_SIZE,
   style: "circle",
-  outlineColor: "white",
-  outlineWidth: 1,
+  outlineColor: LIS_MARKER_OUTLINE,
+  outlineWidth: LIS_MARKER_OUTLINE_WIDTH,
 };
 
 function pickSymbolOption<K extends keyof Required<PointSymbolOptions>>(

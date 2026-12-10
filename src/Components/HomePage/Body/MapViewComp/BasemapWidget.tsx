@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSelectedBasemapState } from "hooks/kaartlagen/useBasemapStore";
 import { BASEMAP_LABELS, BASEMAP_THUMBNAILS } from "./basemapWidgetMeta";
 import { BasemapWidgetPanel } from "./BasemapWidgetPanel";
+import { mapChipButtonClass } from "./mapChromeStyles";
 
 function useCloseOnEscape(setOpen: (open: boolean) => void) {
   useEffect(() => {
@@ -27,8 +28,9 @@ export default function BasemapWidget() {
   return (
     <div className="absolute bottom-8 left-6 z-[10]">
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
-        className="rounded-md bg-white shadow-sm border p-1 flex items-center justify-center hover:bg-gray-50"
+        className={`${mapChipButtonClass} ${open ? "border-primary bg-shell-selected" : ""}`}
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`Basemap: ${BASEMAP_LABELS[key] ?? "select"}`}
@@ -37,7 +39,7 @@ export default function BasemapWidget() {
         <img
           src={thumbnail}
           alt={label}
-          className="h-14 w-14 rounded border object-cover"
+          className="h-8 w-8 rounded-[4px] border border-shell-border object-cover"
           draggable={false}
         />
       </button>

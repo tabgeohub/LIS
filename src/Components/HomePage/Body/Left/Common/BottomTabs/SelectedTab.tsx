@@ -5,6 +5,7 @@ import { IconType } from "react-icons";
 import { useContent } from "hooks/useContent";
 import { resolveSelectedTabItem } from "./resolveSelectedTabItem";
 import { SelectedTabButton } from "./SelectedTabButton";
+import { lisIconRelativePathForId } from "Components/HomePage/Head/Common/lisIconRegistry";
 
 export default function SelectedTab() {
   const { selectedTab } = useTabState();
@@ -25,7 +26,8 @@ export default function SelectedTab() {
     <SelectedTabButton
       selectedBottomTab={selectedBottomTab}
       tabName={selectedTabItem?.label}
-      IconComponent={selectedTabItem?.icon as IconType}
+      IconComponent={selectedTabItem?.icon as IconType | undefined}
+      iconPath={lisIconRelativePathForId(selectedTab)}
       onSelect={() => {
         setSelectedBottomTab("topTabs");
         logAction({

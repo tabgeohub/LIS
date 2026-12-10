@@ -22,6 +22,5 @@ export const toolsTabsPart2: {
     label: content.tools.tabs.editGeometry,
     icon: MdEdit,
     disabled: false,
-    new: true,
   },
 ];

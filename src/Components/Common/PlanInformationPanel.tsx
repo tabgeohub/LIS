@@ -27,7 +27,7 @@ export function PlanInformationPanel({
   const backButton = (
     <button
       onClick={() => goBackFromPlanInformation(setStep, setSelectedPlan)}
-      className="gray-button"
+      className="secondary-button"
     >
       Vorige
     </button>
@@ -36,7 +36,7 @@ export function PlanInformationPanel({
   if (layout === "scroll") {
     return (
       <ScrollButtonsLayout buttons={<>{backButton}</>}>
-        <div className="space-y-3 p-3 pt-10">
+        <div className="space-y-lis-section p-lis-section pt-10">
           {fields}
           {children}
         </div>
@@ -45,11 +45,13 @@ export function PlanInformationPanel({
   }
 
   return (
-    <div className="space-y-3 p-3">
+    <div className="space-y-lis-section p-lis-section">
       {fields}
-      <div className="flex justify-end gap-x-1 text-[12px] !mt-6">
+      <div className="!mt-lis-section flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row text-[12px]">
         {backButton}
-        <button className="gray-button">Annuleren</button>
+        <button type="button" className="secondary-button">
+          Annuleren
+        </button>
       </div>
     </div>
   );

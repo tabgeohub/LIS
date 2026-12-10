@@ -4,13 +4,13 @@ export default function Step3({ downloadMap }: { downloadMap: () => void }) {
   const content = useContent();
 
   return (
-    <div className="pt-4 pb-2 px-2">
-      <p className="text-[14px] text-gray-700">
+    <div className="px-2 pb-2 pt-4">
+      <p className="text-sm text-text">
         {content.tools.exporteer.modal.step3Text}
       </p>
 
-      <div className="flex justify-end">
-        <button onClick={() => downloadMap()} className="gray-button">
+      <div className="mt-4 flex justify-end">
+        <button type="button" onClick={() => downloadMap()} className="primary-button">
           {content.tools.exporteer.modal.step3Btn}
         </button>
       </div>

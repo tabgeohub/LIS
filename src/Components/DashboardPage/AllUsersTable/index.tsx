@@ -7,6 +7,12 @@ import { getBackEndUrl } from "@helpers/http/getBackEndUrl";
 import { useUsersManagementState } from "hooks/zustand/ui";
 import { filterUnwantedRoleNames } from "../shared/keycloakRoleTypes";
 import { deleteKeycloakUser, removeDeletedUserFromList } from "./deleteUserHelpers";
+import {
+  dashboardPanelBodyClass,
+  dashboardPanelClass,
+  dashboardPanelHeaderClass,
+  dashboardPanelTitleClass,
+} from "../dashboardStyles";
 
 function filterUnwantedRoles(roles: string[]): string[] {
   return filterUnwantedRoleNames(roles);
@@ -98,15 +104,15 @@ export default function AllUsersTable() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-      <div className="p-6 border-b border-gray-200">
-        <h1 className="text-2xl font-semibold text-gray-900">All Users</h1>
+    <div className={dashboardPanelClass}>
+      <div className={dashboardPanelHeaderClass}>
+        <h1 className={dashboardPanelTitleClass}>All Users</h1>
       </div>
 
-      <div className="p-6">
+      <div className={dashboardPanelBodyClass}>
         {loading ? (
-          <div className="text-center py-8">
-            <p className="text-gray-500">Loading users...</p>
+          <div className="py-8 text-center">
+            <p className="text-sm text-text-muted">Loading users...</p>
           </div>
         ) : (
           <Table

@@ -20,7 +20,7 @@ export function EditUserFormFields(props: Props) {
         onChange={props.onChange}
       />
       <div>
-        <label htmlFor="role" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="role" className="labelClass mb-1">
           Role
         </label>
         <RoleSelect

@@ -8,6 +8,8 @@ import { useResetFeatures } from "hooks/features/useResetFeatures";
 import useHandleClosePopUp from "Components/HomePage/hooks/popUpModal/useHandleClosePopUp";
 import useResetTabs from "Components/HomePage/hooks/tabs/useResetTabs";
 import CommonTabBtn from "./Common/CommonTabBtn";
+import RibbonGroup from "./Common/RibbonGroup";
+import { ribbonRowClass } from "./Common/ribbonStyles";
 import { useContent } from "hooks/useContent";
 
 export default function HeadButtonsVoorbereiding() {
@@ -40,38 +42,26 @@ export default function HeadButtonsVoorbereiding() {
   };
 
   return (
-    <div className="flex gap-x-1">
-      <div className="flex flex-col justify-between rounded-sm border border-gray-200 bg-white px-3 py-[1px]">
-        <div className="flex gap-[10px] pt-2">
-          {primaryPairTabs.map((item) => (
-            <CommonTabBtn
-              key={item.id}
-              item={item}
-              onClick={() => handleVoorbereidingTabClick(item)}
-            />
-          ))}
-        </div>
+    <div className={ribbonRowClass}>
+      <RibbonGroup label={content.voorbereiding.creatieBoxLabel}>
+        {primaryPairTabs.map((item) => (
+          <CommonTabBtn
+            key={item.id}
+            item={item}
+            onClick={() => handleVoorbereidingTabClick(item)}
+          />
+        ))}
+      </RibbonGroup>
 
-        <p className="mt-2 text-center text-[10px] tracking-normal text-gray-400">
-          {content.voorbereiding.creatieBoxLabel}
-        </p>
-      </div>
-
-      <div className="flex flex-col justify-between rounded-sm border border-gray-200 bg-white px-4 py-[1px]">
-        <div className="flex gap-[10px] pt-2">
-          {restVoorbereidingTabs.map((item) => (
-            <CommonTabBtn
-              key={item.id}
-              item={item}
-              onClick={() => handleVoorbereidingTabClick(item)}
-            />
-          ))}
-        </div>
-
-        <p className="mt-2 text-center text-[10px] tracking-normal text-gray-400">
-          {content.voorbereiding.label}
-        </p>
-      </div>
+      <RibbonGroup label={content.voorbereiding.label}>
+        {restVoorbereidingTabs.map((item) => (
+          <CommonTabBtn
+            key={item.id}
+            item={item}
+            onClick={() => handleVoorbereidingTabClick(item)}
+          />
+        ))}
+      </RibbonGroup>
 
       <FilterTabs />
     </div>

@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
 import useLogAction from "hooks/useLogAction";
-import { FaChevronLeft } from "react-icons/fa6";
+import LisIcon from "Components/HomePage/Head/Common/LisIcon";
+import { LIS_MAP_CONTROL_ICONS } from "Components/HomePage/Head/Common/lisIconRegistry";
 
 export default function ChevronButton({
   setOpenSideBar,
@@ -10,10 +10,15 @@ export default function ChevronButton({
   openSideBar: boolean;
 }) {
   const logAction = useLogAction();
+  const label = openSideBar ? "Zijpaneel inklappen" : "Zijpaneel uitklappen";
 
   return (
     <button
-      className="absolute top-0 left-0 z-10 bg-gray-100 p-2 rounded-br border border-gray-100 shadow-md text-gray-500 group transition-all duration-300"
+      type="button"
+      aria-expanded={openSideBar}
+      aria-label={label}
+      title={label}
+      className="lis-chrome-icon-btn absolute left-2 top-2 z-10"
       onClick={() => {
         setOpenSideBar(!openSideBar);
         logAction({
@@ -23,13 +28,10 @@ export default function ChevronButton({
         });
       }}
     >
-      <motion.p
-        initial={{ rotate: 0 }}
-        animate={{ rotate: openSideBar ? 0 : 180 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-      >
-        <FaChevronLeft className="group-hover:scale-110 transition-all duration-300" />
-      </motion.p>
+      <LisIcon
+        relativePath={LIS_MAP_CONTROL_ICONS.panelToggle}
+            className="h-[18px] w-[18px]"
+      />
     </button>
   );
 }

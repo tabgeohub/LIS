@@ -134,7 +134,7 @@ export default function ListPointFunctions({
   return (
     <div className="bg-white max-w-[250px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-50">
       <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
         onClick={addPoint}
       >
         <IoMdAdd className="text-2xl text-primary mt-1" />
@@ -149,7 +149,7 @@ export default function ListPointFunctions({
       </div>
 
       <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
         onClick={tableView}
       >
         <ImTable2 className="text-2xl text-primary mt-1" />
@@ -163,7 +163,7 @@ export default function ListPointFunctions({
         </div>
       </div>
 
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100">
+      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
         <FaListAlt className="text-2xl text-primary mt-1" />
         <div className="">
           <p className="text-[14px] font-semibold text-gray-800">
@@ -176,7 +176,7 @@ export default function ListPointFunctions({
       </div>
 
       <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
         onClick={selectAll}
       >
         <PiSelectionForegroundThin className="text-2xl text-primary mt-1" />
@@ -191,7 +191,7 @@ export default function ListPointFunctions({
       </div>
 
       <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
         onClick={() => setFase("buffer")}
       >
         <TbBorderOuter className="text-2xl text-primary mt-1" />
@@ -209,7 +209,7 @@ export default function ListPointFunctions({
       </div>
 
       <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
         onClick={exportCsv}
       >
         <BsFiletypeCsv className="text-2xl text-primary mt-1" />
@@ -224,7 +224,7 @@ export default function ListPointFunctions({
       </div>
 
       <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
         onClick={exportXlsx}
       >
         <BsFiletypeXlsx className="text-2xl text-primary mt-1" />
@@ -239,7 +239,7 @@ export default function ListPointFunctions({
       </div>
 
       <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100"
+        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
         onClick={exportShp}
       >
         <BsFiletypeJson className="text-2xl text-primary mt-1" />
@@ -253,7 +253,7 @@ export default function ListPointFunctions({
         </div>
       </div>
 
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100">
+      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
         <FaFolderOpen className="text-2xl text-primary mt-1" />
         <div className="">
           <p className="text-[14px] font-semibold text-gray-800">
@@ -265,7 +265,7 @@ export default function ListPointFunctions({
         </div>
       </div>
 
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100">
+      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
         <FaSave className="text-2xl text-primary mt-1" />
         <div className="">
           <p className="text-[14px] font-semibold text-gray-800">
@@ -280,7 +280,7 @@ export default function ListPointFunctions({
         </div>
       </div>
 
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100">
+      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
         <TbLayersLinked className="text-2xl text-primary mt-1" />
         <div className="">
           <p className="text-[14px] font-semibold text-gray-800">
@@ -298,7 +298,7 @@ export default function ListPointFunctions({
         </div>
       </div>
 
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-blue-100">
+      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
         <MdDeleteOutline className="text-2xl text-primary mt-1" />
         <div className="">
           <p className="text-[14px] font-semibold text-gray-800">

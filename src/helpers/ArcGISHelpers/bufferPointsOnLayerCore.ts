@@ -5,6 +5,11 @@ import Point from "@arcgis/core/geometry/Point";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import MapView from "@arcgis/core/views/MapView";
 import { EnrichedPointType } from "Types";
+import {
+  LIS_POLYGON_FILL,
+  LIS_POLYGON_OUTLINE,
+  LIS_POLYGON_OUTLINE_WIDTH,
+} from "./presentationSymbology";
 
 export const RED_BUFFER_SYMBOL = new SimpleFillSymbol({
   color: [255, 0, 0, 0.1],
@@ -12,8 +17,8 @@ export const RED_BUFFER_SYMBOL = new SimpleFillSymbol({
 });
 
 export const BLUE_BUFFER_SYMBOL = new SimpleFillSymbol({
-  color: [0, 0, 255, 0.1],
-  outline: { color: [0, 0, 255], width: 2 },
+  color: LIS_POLYGON_FILL,
+  outline: { color: LIS_POLYGON_OUTLINE, width: LIS_POLYGON_OUTLINE_WIDTH },
 });
 
 export type BufferUnit = "kilometers" | "meters";

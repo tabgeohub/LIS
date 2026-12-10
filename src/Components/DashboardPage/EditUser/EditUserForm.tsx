@@ -5,6 +5,7 @@ import {
   EditUserFormActions,
   EditUserFormHeader,
 } from "./EditUserFormChrome";
+import { dashboardPanelClass, dashboardPanelTitleClass } from "../dashboardStyles";
 
 type Props = {
   formData: EditUserFormData;
@@ -20,9 +21,9 @@ type Props = {
 
 export function EditUserForm(props: Props) {
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className={`${dashboardPanelClass} p-6`}>
       <EditUserFormHeader onBack={props.onBack} />
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">Edit User</h2>
+      <h2 className={`${dashboardPanelTitleClass} mb-6`}>Edit User</h2>
       <form onSubmit={props.onSubmit} className="space-y-6">
         <EditUserFormFields {...props} />
         <EditUserFormActions {...props} />

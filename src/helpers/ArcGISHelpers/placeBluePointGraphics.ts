@@ -2,13 +2,19 @@ import {
   createPointGraphics,
   type PointData,
 } from "./createPointGraphic";
+import {
+  LIS_MARKER_BLUE,
+  LIS_MARKER_OUTLINE,
+  LIS_MARKER_OUTLINE_WIDTH,
+  LIS_MARKER_SIZE,
+} from "./presentationSymbology";
 
 const BLUE_POINT_SYMBOL = {
-  color: "blue",
-  size: 10,
+  color: LIS_MARKER_BLUE,
+  size: LIS_MARKER_SIZE,
   style: "circle" as const,
-  outlineColor: "white",
-  outlineWidth: 1,
+  outlineColor: LIS_MARKER_OUTLINE,
+  outlineWidth: LIS_MARKER_OUTLINE_WIDTH,
 };
 
 export function placeBluePointGraphics(input: {

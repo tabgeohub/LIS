@@ -16,7 +16,7 @@ export default function PasswordConfirmFields({
   return (
     <div className="grid grid-cols-2 gap-4">
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="password" className="labelClass mb-1">
           {passwordLabel}
         </label>
         <input
@@ -26,16 +26,13 @@ export default function PasswordConfirmFields({
           value={password}
           onChange={onChange}
           required
-          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+          className="inputClass"
           placeholder={passwordLabel.replace(" *", "")}
         />
       </div>
 
       <div>
-        <label
-          htmlFor="confirmPassword"
-          className="block text-sm font-medium text-gray-700 mb-1"
-        >
+        <label htmlFor="confirmPassword" className="labelClass mb-1">
           {confirmLabel}
         </label>
         <input
@@ -45,7 +42,7 @@ export default function PasswordConfirmFields({
           value={confirmPassword}
           onChange={onChange}
           required
-          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+          className="inputClass"
           placeholder={confirmLabel.replace(" *", "")}
         />
       </div>

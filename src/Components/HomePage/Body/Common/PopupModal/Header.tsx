@@ -1,9 +1,10 @@
 import { usePopUpState } from "hooks/zustand/ui";
 import useHandleClosePopUp from "Components/HomePage/hooks/popUpModal/useHandleClosePopUp";
 import { CgClose } from "react-icons/cg";
+import { mapPopupCloseClass, mapPopupHeaderClass } from "Components/HomePage/Body/MapViewComp/mapChromeStyles";
 
 export default function Header({
-  setOpenModal,
+  setOpenModal: _setOpenModal,
 }: {
   setOpenModal: (value: boolean) => void;
 }) {
@@ -12,13 +13,18 @@ export default function Header({
   const handleClose = useHandleClosePopUp();
 
   return (
-    <div className="flex justify-between items-center">
-      <p className="text-gray-800 text-lg">
+    <div className={`${mapPopupHeaderClass} -mx-4 mb-lis-row px-lis-section`}>
+      <p className="min-w-0 flex-1 truncate text-base font-semibold text-text">
         {clickedPoint.id !== 0 && clickedPoint.omschrijving}
       </p>
 
-      <button onClick={handleClose}>
-        <CgClose className="text-gray-400" />
+      <button
+        type="button"
+        onClick={handleClose}
+        aria-label="Sluiten"
+        className={mapPopupCloseClass}
+      >
+        <CgClose className="text-lg" aria-hidden />
       </button>
     </div>
   );

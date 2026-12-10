@@ -5,6 +5,12 @@ import { useFinishedPlansState } from "Components/Nabewerking/VluchtenZoeken/use
 import { createPointGraphics } from "@helpers/ArcGISHelpers/createPointGraphic";
 import { validateMapView } from "@helpers/ArcGISHelpers/validateMapView";
 import { replaceGraphics } from "@helpers/ArcGISHelpers/replaceGraphics";
+import {
+  LIS_MARKER_BLUE,
+  LIS_MARKER_OUTLINE,
+  LIS_MARKER_OUTLINE_WIDTH,
+  LIS_MARKER_SIZE,
+} from "@helpers/ArcGISHelpers/presentationSymbology";
 
 /**
  * Hook to render plan points on the map
@@ -19,11 +25,11 @@ export function useRenderPlanPoints() {
 
     const graphics = createPointGraphics(selectedPlan.points_data.filter((p) => p !== null), {
       symbolOptions: {
-        color: "blue",
-        size: 12,
+        color: LIS_MARKER_BLUE,
+        size: LIS_MARKER_SIZE,
         style: "circle",
-        outlineColor: "white",
-        outlineWidth: 1,
+        outlineColor: LIS_MARKER_OUTLINE,
+        outlineWidth: LIS_MARKER_OUTLINE_WIDTH,
       },
       transformCoordinates: true,
     });

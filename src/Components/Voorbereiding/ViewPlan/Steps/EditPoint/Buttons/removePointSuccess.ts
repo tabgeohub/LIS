@@ -6,17 +6,23 @@ import {
   mergeFlightPlanPersistenceFields,
   pickFlightPlanPersistenceFields,
 } from "helpers/plans/pickFlightPlanPersistenceFields";
+import {
+  LIS_MARKER_BLUE,
+  LIS_MARKER_OUTLINE,
+  LIS_MARKER_OUTLINE_WIDTH,
+  LIS_MARKER_SIZE,
+} from "@helpers/ArcGISHelpers/presentationSymbology";
 
 export function buildRemainingPlanPointGraphics(
   points: FlightPlanType["points"]
 ): Graphic[] {
   const blueSymbol = new SimpleMarkerSymbol({
-    color: "blue",
-    size: 12,
+    color: LIS_MARKER_BLUE,
+    size: LIS_MARKER_SIZE,
     style: "circle",
     outline: {
-      color: "white",
-      width: 1,
+      color: LIS_MARKER_OUTLINE,
+      width: LIS_MARKER_OUTLINE_WIDTH,
     },
   });
 

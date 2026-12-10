@@ -1,61 +1,49 @@
-import { classNames } from "helpers/dom/classNames";
 import { useOpeSideBarState } from "hooks/zustand/ui";
 import { useTabState } from "hooks/zustand/ui";
 import { useAuth } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
 import { useResetPointFilters } from "hooks/features/useResetPointFilters";
-import { IoReloadCircle } from "react-icons/io5";
-import { TbFilterQuestion } from "react-icons/tb";
+import RibbonGroup from "./RibbonGroup";
+import RibbonToolBtn from "./RibbonToolBtn";
 
 export default function FilterTabs() {
   const { selectedTab, setSelectedTab } = useTabState();
   const { setOpenSideBar } = useOpeSideBarState();
   const { user } = useAuth();
   const { resetPointFilters } = useResetPointFilters();
-
   const content = useContent();
 
+  const loggedOut = user.user_id === 0;
+
   return (
-    <div className="border-gray-200 border-[1px] px-4 py-[1px] bg-white rounded-sm flex flex-col justify-between max-h-[120px]">
-      <div className="flex gap-[10px] pt-2">
-        <div
-          onClick={() => {
-            if (user.user_id !== 0) {
-              setSelectedTab("aandachtspuntenFilteren");
-              setOpenSideBar(true);
-            }
-          }}
-          className={classNames(
-            "text-center py-2 grid grid-rows-2 text-gray-400 group border-2 transition-all duration-300 rounded-xl hover:bg-blue-50 hover:border-blue-200 cursor-pointer",
-            selectedTab === "aandachtspuntenFilteren"
-              ? "border-blue-200 bg-blue-50"
-              : "border-transparent"
-          )}
-        >
-          <button className="border-none rounded-md transition duration-100 text-primary">
-            <TbFilterQuestion className="size-5 mx-auto" />
-          </button>
-          <p className="text-[11px] tracking-normal w-[90px]">
-            {content.layout.filterSection.filterBtnTab}
-          </p>
-        </div>
+    <RibbonGroup
+      label={content.layout.filterSection.filterText}
+      trail
+      className="self-stretch"
+    >
+      <RibbonToolBtn
+        persistent
+        item={{
+          id: "aandachtspuntenFilteren",
+          label: content.layout.filterSection.filterBtnTab,
+          disabled: loggedOut,
+        }}
+        selected={selectedTab === "aandachtspuntenFilteren"}
+        onClick={() => {
+          setSelectedTab("aandachtspuntenFilteren");
+          setOpenSideBar(true);
+        }}
+      />
 
-        <div
-          className="text-center grid grid-rows-2 border-transparent py-2 text-primary group border-2 transition-all duration-300 rounded-xl hover:bg-blue-50 hover:border-blue-200 cursor-pointer"
-          onClick={resetPointFilters}
-        >
-          <button className="border-none rounded-md transition duration-100 text-primary">
-            <IoReloadCircle className="size-5 mx-auto" />
-          </button>
-          <p className="text-[11px] tracking-normal w-[90px]">
-            {content.layout.filterSection.resetBtnTab}
-          </p>
-        </div>
-      </div>
-
-      <p className="text-[10px] text-gray-400 tracking-normal text-center">
-        {content.layout.filterSection.filterText}
-      </p>
-    </div>
+      <RibbonToolBtn
+        persistent={false}
+        item={{
+          id: "herstelFilter",
+          label: content.layout.filterSection.resetBtnTab,
+        }}
+        selected={false}
+        onClick={resetPointFilters}
+      />
+    </RibbonGroup>
   );
 }

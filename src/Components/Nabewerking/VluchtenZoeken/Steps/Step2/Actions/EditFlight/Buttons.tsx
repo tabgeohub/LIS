@@ -5,6 +5,7 @@ import { useUpdateData } from "api-hooks/mutations";
 import { useAuth } from "hooks/zustand/ui";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
+import { PANEL_ACTION_ROW_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
 import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay";
 import { pickFlightPlanFormValues } from "Components/HomePage/hooks/flightPlan/pickFlightPlanCreateFields";
 import {
@@ -51,7 +52,7 @@ export default function Buttons({
   return (
     <>
       <WizardButtonBar
-        className="flex justify-end gap-x-1 text-[12px] mt-2"
+        className={PANEL_ACTION_ROW_CLASS}
         buttons={[
           {
             label: labels.vorige,

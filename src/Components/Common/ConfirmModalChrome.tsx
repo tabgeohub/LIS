@@ -9,7 +9,7 @@ type ConfirmModalChromeProps = {
   className?: string;
 };
 
-/** Shared title / divider / action-row chrome for confirm dialogs. */
+/** Shared title / divider / action-row chrome for confirm dialogs (iOS dialog family). */
 export default function ConfirmModalChrome({
   title,
   onClose,
@@ -19,18 +19,23 @@ export default function ConfirmModalChrome({
 }: ConfirmModalChromeProps) {
   return (
     <div className={className}>
-      <div className="flex justify-between items-center px-2 py-2">
-        <p />
-        <p className="text-gray-500 text-[16px]">{title}</p>
-        <button type="button" onClick={onClose} aria-label="Close">
-          <IoMdClose className="text-gray-500 text-lg" />
+      <div className="grid grid-cols-[2rem_1fr_2rem] items-center border-b border-border bg-surface px-3 py-3">
+        <span aria-hidden />
+        <h3 className="text-center text-sm font-semibold text-text">{title}</h3>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Sluiten"
+          className="justify-self-end flex h-7 w-7 items-center justify-center rounded-control text-text-muted transition-colors duration-theme hover:bg-primary-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        >
+          <IoMdClose className="text-lg" aria-hidden />
         </button>
       </div>
-      <div className="w-full h-0.5 bg-gray-300" />
-      <div className="py-2 px-3">
+
+      <div className="px-lis-outer py-lis-section">
         {children}
         {actions != null ? (
-          <div className="flex justify-end mt-6 gap-x-2">{actions}</div>
+          <div className="mt-lis-section flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row">{actions}</div>
         ) : null}
       </div>
     </div>

@@ -69,7 +69,7 @@ export default function FlightPlansListCheckbox() {
 function StatusMessage({ text }: { text: string }) {
   return (
     <div className="h-full overflow-auto">
-      <p className="text-[12px] text-gray-400 px-2 py-2">{text}</p>
+      <p className="px-2 py-2 text-[12px] text-text-muted">{text}</p>
     </div>
   );
 }

@@ -24,7 +24,7 @@ export function GalleryLocationButton(props: {
   return (
     <button
       onClick={() => props.onShowLocation(props.location)}
-      className={`${btn} right-20 bg-blue-500 hover:bg-blue-600`}
+      className={`${btn} right-20 bg-primary hover:bg-primary-hover`}
       title="Show location on map"
       aria-label="Show location on map"
     >

@@ -10,12 +10,12 @@ export default function CheckBoxComp({
   label: string;
 }) {
   return (
-    <div className="flex gap-x-2 items-center">
+    <div className="flex items-center gap-x-2">
       <input
         checked={checked}
         onChange={() => setValue(!value)}
         type="checkbox"
-        className="h-4 w-4 cursor-pointer"
+        className="checkboxClass"
         id={label}
       />
       <label htmlFor={label} className="labelClass cursor-pointer">

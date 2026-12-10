@@ -1,4 +1,5 @@
 import ChevronButton from "../Common/ChevronButton";
+import { MapFullscreenButton } from "./MapFullscreenButton";
 import PopupModal from "../Common/PopupModal";
 import FeatureLayerPopup from "../Common/FeatureLayerPopup";
 import Bevragen from "Components/HomePageTools/Bevragen";
@@ -16,6 +17,7 @@ export function MapViewOverlays(model: Model) {
         setOpenSideBar={model.setOpenSideBar}
         openSideBar={model.openSideBar}
       />
+      <MapFullscreenButton />
       <PopupModal />
       <FeatureLayerPopup />
       <Bevragen />

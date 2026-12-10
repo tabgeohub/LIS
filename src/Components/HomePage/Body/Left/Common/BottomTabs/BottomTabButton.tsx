@@ -2,12 +2,19 @@ import { ReactNode } from "react";
 import { IconType } from "react-icons";
 import { useSelectedBottomTabState } from "hooks/zustand/ui";
 import useLogAction from "hooks/useLogAction";
+import LisIcon from "Components/HomePage/Head/Common/LisIcon";
+import {
+  bottomTabButtonClass,
+  bottomTabIconClass,
+  bottomTabLabelClass,
+} from "../leftPanelStyles";
 
 /** Shared bottom-tab button used by Kaartlagenlijst / Searched / Result tabs. */
 export function BottomTabButton(props: {
   tabKey: string;
   label: ReactNode;
-  Icon: IconType;
+  Icon?: IconType;
+  iconPath?: string;
   logMessage: string;
   logStep: string;
   activeWhen?: (selectedBottomTab: string) => boolean;
@@ -21,10 +28,8 @@ export function BottomTabButton(props: {
 
   return (
     <button
-      className={`
-         px-3 flex items-center gap-x-3
-        ${isActive && "bg-white shadow"}
-      `}
+      type="button"
+      className={bottomTabButtonClass(isActive)}
       onClick={() => {
         setSelectedBottomTab(props.tabKey);
         logAction({
@@ -33,8 +38,12 @@ export function BottomTabButton(props: {
         });
       }}
     >
-      <props.Icon className="size-6 text-blue-500" />
-      <span className="text-xs font-semibold">{props.label}</span>
+      {props.iconPath ? (
+        <LisIcon relativePath={props.iconPath} className="h-5 w-5" />
+      ) : props.Icon ? (
+        <props.Icon className={bottomTabIconClass} aria-hidden />
+      ) : null}
+      <span className={bottomTabLabelClass}>{props.label}</span>
     </button>
   );
 }

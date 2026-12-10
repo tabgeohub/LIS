@@ -2,12 +2,18 @@ import Point from "@arcgis/core/geometry/Point";
 import Graphic from "@arcgis/core/Graphic";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
 import type { FinishedPointType } from "Types/finished_plans";
+import {
+  LIS_MARKER_BLUE,
+  LIS_MARKER_OUTLINE,
+  LIS_MARKER_OUTLINE_WIDTH,
+  LIS_MARKER_SIZE,
+} from "@helpers/ArcGISHelpers/presentationSymbology";
 
 export const BLUE_POINT_SYMBOL = new SimpleMarkerSymbol({
-  color: "blue",
-  size: 12,
+  color: LIS_MARKER_BLUE,
+  size: LIS_MARKER_SIZE,
   style: "circle",
-  outline: { color: "white", width: 1 },
+  outline: { color: LIS_MARKER_OUTLINE, width: LIS_MARKER_OUTLINE_WIDTH },
 });
 
 export const YELLOW_POINT_SYMBOL = new SimpleMarkerSymbol({

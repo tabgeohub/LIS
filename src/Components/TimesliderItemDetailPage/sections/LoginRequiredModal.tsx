@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FiLogIn } from "react-icons/fi";
 import { useContent } from "hooks/useContent";
 import { getKeycloakLoginUrlWithReturn } from "@helpers/auth/getLoginUrlWithReturn";
+import { lisFade, lisFadeUp } from "@helpers/motion/lisMotion";
 
 type Props = {
   open: boolean;
@@ -38,45 +39,36 @@ export default function LoginRequiredModal({ open }: Props) {
           aria-modal="true"
           aria-labelledby="timeslider-login-modal-title"
           className="fixed inset-0 z-[100]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          {...lisFade}
         >
-          <div
-            className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"
-            aria-hidden
-          />
+          <div className="absolute inset-0 bg-overlay" aria-hidden />
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
             <motion.div
-              initial={{ y: 16, opacity: 0, scale: 0.98 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 8, opacity: 0, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 260, damping: 24 }}
-              className="pointer-events-auto w-full max-w-md rounded-2xl bg-white shadow-xl ring-1 ring-gray-200"
+              {...lisFadeUp}
+              className="pointer-events-auto w-full max-w-md rounded-panel border border-border bg-white shadow-jubilation"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="h-1.5 w-full rounded-t-2xl bg-primary" />
+              <div className="h-1.5 w-full rounded-t-panel bg-primary" />
               <div className="px-6 py-6">
-                <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-gray-50 shadow-inner">
+                <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary-muted">
                   <FiLogIn className="h-6 w-6 text-primary" />
                 </div>
                 <h2
                   id="timeslider-login-modal-title"
-                  className="text-center text-lg font-semibold text-gray-900"
+                  className="text-center text-lg font-semibold text-text"
                 >
                   {title}
                 </h2>
-                <p className="mt-2 text-center text-sm leading-6 text-gray-600">
+                <p className="mt-2 text-center text-sm leading-6 text-text-muted">
                   {body}
                 </p>
-                <p className="mt-2 text-center text-xs text-gray-500">
+                <p className="mt-2 text-center text-xs text-text-muted">
                   {content.layout.login.notLoggedInWarning.afterLoginReturnHint}
                 </p>
                 <button
                   type="button"
                   onClick={goToLogin}
-                  className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 hover:bg-primary/90"
+                  className="primary-button mt-6 w-full"
                 >
                   {cta}
                 </button>

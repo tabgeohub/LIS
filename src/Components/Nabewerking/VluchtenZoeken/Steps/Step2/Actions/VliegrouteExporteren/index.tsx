@@ -130,7 +130,7 @@ export default function VliegrouteExporteren({
           <a
             href={downloadInfo.url}
             download={downloadInfo.filename}
-            className="text-blue-600 underline mt-6 text-[10px]"
+            className="primary-button mt-lis-section inline-flex text-[12px] no-underline"
           >
             {
               content.nabewerking.vluchtenZoeken.step2.exportFlightPath
@@ -138,7 +138,7 @@ export default function VliegrouteExporteren({
             }
           </a>
 
-          <div className="flex justify-end gap-x-2 mt-2">
+          <div className="mt-lis-row flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row">
             <button
               onClick={() => {
                 handleCopyLink();

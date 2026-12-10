@@ -24,19 +24,20 @@ export default function SelectComp({
   return (
     <div
       className={classNames(
-        "grid grid-cols-6 gap-x-2 items-center",
+        "grid grid-cols-6 items-center gap-x-2",
         containerClassName
       )}
     >
-      <p className="col-span-2 labelClass">
-        {label} {required && <span className="text-gray-500"> *</span>}
+      <p className="labelClass col-span-2">
+        {label}
+        {required && <span className="text-text-disabled"> *</span>}
       </p>
 
       <select
         className={classNames(
-          "col-span-4 inputClass",
+          "inputClass col-span-4",
           selectClassName,
-          value === "" ? "text-gray-300" : "text-black font-semibold"
+          value === "" ? "font-normal text-text-disabled" : "font-semibold text-text"
         )}
         name=""
         id=""
@@ -47,7 +48,7 @@ export default function SelectComp({
         {options.map((option) => (
           <option
             key={option.value}
-            className="cursor-pointer"
+            className="cursor-pointer text-text"
             value={option.value}
           >
             {option.label}

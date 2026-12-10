@@ -1,5 +1,6 @@
 import Modal from "Components/Common/Modal";
 import ConfirmModalChrome from "Components/Common/ConfirmModalChrome";
+import { modalPanelChromeHostClass } from "Components/Common/modalStyles";
 import { renderWizardStep } from "Components/Common/Wizard/renderWizardStep";
 import { useState } from "react";
 import Step1 from "./Steps/Step1";
@@ -62,7 +63,7 @@ export default function Exporter({
 
   return (
     <Modal
-      className="w-full max-w-md rounded bg-white shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+      className={modalPanelChromeHostClass}
       isOpen={openExporter}
       setIsOpen={setOpenExporter}
     >

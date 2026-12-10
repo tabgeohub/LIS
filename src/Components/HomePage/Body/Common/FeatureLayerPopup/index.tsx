@@ -6,6 +6,12 @@ import {
   buildPopupDisplayAttributes,
   resolvePopupPosition,
 } from "./featureLayerPopupFormatting";
+import {
+  mapFloatingPanelClass,
+  mapPopupCloseClass,
+  mapPopupHeaderClass,
+} from "../../MapViewComp/mapChromeStyles";
+import { lisFadeUp } from "@helpers/motion/lisMotion";
 
 export default function FeatureLayerPopup() {
   const { popupData, closePopup } = useFeatureLayerPopup();
@@ -26,45 +32,44 @@ export default function FeatureLayerPopup() {
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        transition={{ duration: 0.2 }}
-        className="absolute z-[10000] bg-white rounded-lg shadow-xl min-w-[300px] max-w-[400px] max-h-[500px] overflow-hidden flex flex-col"
+        {...lisFadeUp}
+        className={`absolute z-[10000] flex max-h-[500px] min-w-[300px] max-w-[400px] flex-col ${mapFloatingPanelClass}`}
         style={{
           left: `${position.x}px`,
           top: `${position.y}px`,
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex justify-between items-center p-3 border-b border-gray-200 bg-gray-50">
-          <h2 className="text-base font-semibold text-gray-800">
+        <div className={mapPopupHeaderClass}>
+          <h2 className="text-sm font-semibold text-text">
             {popupData.layerTitle}
           </h2>
           <button
+            type="button"
             onClick={closePopup}
-            className="hover:scale-110 transition-all text-gray-600 hover:text-gray-800"
+            className={mapPopupCloseClass}
+            aria-label="Sluiten"
           >
-            <IoCloseOutline className="text-lg" />
+            <IoCloseOutline className="text-lg" aria-hidden />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="overflow-y-auto p-3 flex-1">
+        <div className="thin-scrollbar flex-1 overflow-y-auto p-3">
           {displayAttributes.length === 0 ? (
-            <p className="text-gray-500 text-sm">Geen attributen beschikbaar</p>
+            <p className="text-sm text-text-muted">
+              Geen attributen beschikbaar
+            </p>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-1">
               {displayAttributes.map((item, index) => (
                 <div
                   key={index}
-                  className="grid grid-cols-2 gap-3 py-1.5 border-b border-gray-100 last:border-b-0"
+                  className="grid grid-cols-2 gap-3 border-b border-border/60 py-1.5 last:border-b-0"
                 >
-                  <span className="text-xs font-medium text-gray-600">
+                  <span className="text-xs font-medium text-text-muted">
                     {item.label}:
                   </span>
-                  <span className="text-xs text-gray-800 break-words">
+                  <span className="break-words text-xs text-text">
                     {item.value}
                   </span>
                 </div>

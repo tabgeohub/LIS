@@ -101,12 +101,12 @@ export default function PeriodFilterPanel<
               periodFilter: periode,
             });
           }}
-          className="gray-button"
+          className="primary-button"
         >
           {content.common.filteren}
         </button>
 
-        <button onClick={() => setOpenFilter(false)} className="gray-button">
+        <button onClick={() => setOpenFilter(false)} className="secondary-button">
           {content.common.annuleren}
         </button>
       </div>

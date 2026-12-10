@@ -6,6 +6,7 @@ import {
   createMapGraphicsLayers,
 } from "./mapGraphicsLayers";
 import { createConfiguredMapView } from "./mapViewConfiguration";
+import { labelZoomButtonsIn } from "./mapZoomLabels";
 
 export default function createMapView(mapDiv: RefObject<HTMLDivElement>) {
   const bounds = createNetherlandsMapBounds();
@@ -18,6 +19,10 @@ export default function createMapView(mapDiv: RefObject<HTMLDivElement>) {
   });
   const layers = createMapGraphicsLayers();
   addAndOrderMapGraphicsLayers({ map, layers });
+  void mapView.when(() => {
+    const root = mapView.container;
+    labelZoomButtonsIn(root instanceof HTMLElement ? root : null);
+  });
 
   return {
     map,

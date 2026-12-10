@@ -1,6 +1,7 @@
 import Modal from "Components/Common/Modal";
 import ConfirmModalChrome from "Components/Common/ConfirmModalChrome";
 import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay";
+import { modalPanelChromeHostClass } from "Components/Common/modalStyles";
 
 type DeleteConfirmModalProps = {
   isOpen: boolean;
@@ -19,7 +20,7 @@ export default function DeleteConfirmModal({
 }: DeleteConfirmModalProps) {
   return (
     <Modal
-      className="w-full max-w-lg relative rounded-lg bg-white shadow-xl"
+      className={`${modalPanelChromeHostClass} max-w-lg`}
       isOpen={isOpen}
       setIsOpen={(open) => {
         if (!open) onClose();
@@ -34,7 +35,7 @@ export default function DeleteConfirmModal({
               type="button"
               onClick={onConfirm}
               disabled={loading}
-              className="inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="danger-button"
             >
               {loading ? "Deleting..." : "Delete"}
             </button>
@@ -42,7 +43,7 @@ export default function DeleteConfirmModal({
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="secondary-button"
             >
               Cancel
             </button>
@@ -50,9 +51,9 @@ export default function DeleteConfirmModal({
         }
       >
         <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-full bg-red-100">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-danger/10">
             <svg
-              className="h-6 w-6 text-red-600"
+              className="h-6 w-6 text-danger"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -65,9 +66,9 @@ export default function DeleteConfirmModal({
               />
             </svg>
           </div>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-text-muted">
             Are you sure you want to delete user{" "}
-            <span className="font-medium text-gray-700">{userName}</span>? This
+            <span className="font-medium text-text">{userName}</span>? This
             action cannot be undone.
           </p>
         </div>

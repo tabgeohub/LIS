@@ -9,6 +9,7 @@ import Navbar from "./Navbar";
 import FlightMigration from "./FlightMigration";
 import { useUsersManagementState } from "hooks/zustand/ui";
 import { useAuth } from "hooks/zustand/ui";
+import { dashboardPageClass } from "./dashboardStyles";
 
 export default function Dashboard() {
   const activeTab = useUsersManagementState((state) => state.activeTab);
@@ -22,14 +23,14 @@ export default function Dashboard() {
 
   if (user.role !== "admin" && !localFlightListDemo) {
     return (
-      <div className="px-10 py-6">
+      <div className="bg-surface-sunken px-10 py-6 text-text">
         <p>U bent niet geautoriseerd om deze pagina te bekijken.</p>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen w-full bg-gray-50">
+    <div className={dashboardPageClass}>
       <Navbar />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />

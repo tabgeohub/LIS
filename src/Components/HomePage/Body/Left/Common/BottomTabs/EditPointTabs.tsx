@@ -1,4 +1,3 @@
-import { classNames } from "helpers/dom/classNames";
 import { usePopUpState } from "hooks/zustand/ui";
 import { useSelectedBottomTabState } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
@@ -7,6 +6,11 @@ import type { ComponentType } from "react";
 import { FaRegEdit, FaSearch } from "react-icons/fa";
 import { MdDelete, MdOutlineNoteAdd } from "react-icons/md";
 import { RiListView } from "react-icons/ri";
+import {
+  bottomTabButtonClass,
+  bottomTabIconClass,
+  bottomTabLabelClass,
+} from "../leftPanelStyles";
 
 type EditPointTabId =
   | "viewSelectedPointDetails"
@@ -37,14 +41,9 @@ function EditPointTabButton({
   if (selectedBottomTab !== tabId) return null;
 
   return (
-    <button
-      className={classNames(
-        "px-3 flex items-center gap-x-3",
-        "bg-white shadow"
-      )}
-    >
-      <Icon className="size-6 text-blue-500" />
-      <span className="text-xs font-semibold">{label}</span>
+    <button type="button" className={bottomTabButtonClass(true)}>
+      <Icon className={bottomTabIconClass} aria-hidden />
+      <span className={bottomTabLabelClass}>{label}</span>
     </button>
   );
 }

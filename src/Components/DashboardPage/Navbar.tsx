@@ -13,7 +13,6 @@ export default function Navbar() {
   async function handleLogout() {
     setIsLoggingOut(true);
 
-    // Clear user state
     setUser({ user_id: 0, user_name: "", role: "" });
 
     try {
@@ -25,11 +24,9 @@ export default function Navbar() {
 
       await res.json();
 
-      // Navigate to home page
       navigate("/");
     } catch (error) {
       console.error("Logout error:", error);
-      // Still navigate even if logout fails
       navigate("/");
     } finally {
       setIsLoggingOut(false);
@@ -37,21 +34,23 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="bg-white border-b border-gray-200 px-6 py-4">
-      <div className="flex justify-end">
+    <nav className="border-b border-border bg-white px-6 py-3">
+      <div className="flex items-center justify-between">
+        <p className="text-sm font-semibold text-text">LIS Admin</p>
         <button
+          type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:bg-red-600/50 disabled:cursor-not-allowed transition-colors duration-200 flex items-center gap-2"
+          className="danger-button gap-2 px-4"
         >
           {isLoggingOut ? (
             <>
-              <CgSpinner className="animate-spin h-4 w-4" />
+              <CgSpinner className="h-4 w-4 animate-spin" />
               Logging out...
             </>
           ) : (
             <>
-              <FaSignOutAlt className="w-4 h-4" />
+              <FaSignOutAlt className="h-4 w-4" />
               Logout
             </>
           )}

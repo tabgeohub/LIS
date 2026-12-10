@@ -4,23 +4,14 @@ export function PointListBufferActions(input: {
   onBuffer: () => void;
 }) {
   return (
-    <div className="flex justify-end gap-2 pt-2">
-      <button
-        onClick={input.onClear}
-        className="px-4 py-1 border border-gray-300 rounded text-blue-600 hover:bg-gray-100"
-      >
+    <div className="flex flex-wrap justify-end gap-lis-row pt-lis-row">
+      <button type="button" onClick={input.onClear} className="danger-button">
         Verwijderen
       </button>
-      <button
-        onClick={input.onCancel}
-        className="px-4 py-1 border border-gray-300 rounded text-blue-600 hover:bg-gray-100"
-      >
+      <button type="button" onClick={input.onCancel} className="secondary-button">
         Annuleren
       </button>
-      <button
-        onClick={input.onBuffer}
-        className="px-4 py-1 border border-gray-300 rounded text-blue-600 hover:bg-gray-100"
-      >
+      <button type="button" onClick={input.onBuffer} className="primary-button">
         Doorgaan
       </button>
     </div>

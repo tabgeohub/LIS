@@ -10,11 +10,15 @@ export default function Home() {
   const { selectedPage } = useTabState();
 
   useEffect(() => {
-    if (headerRef.current) {
-      setHeaderHeight(headerRef.current.offsetHeight);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [headerRef.current, selectedPage]);
+    const header = headerRef.current;
+    if (!header) return;
+
+    const measure = () => setHeaderHeight(header.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [selectedPage]);
 
   const bodyStyle = {
     height: `calc(100vh - ${headerHeight}px)`,

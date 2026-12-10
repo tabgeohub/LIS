@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { classNames } from "helpers/dom/classNames";
 
 type FlightPlanClickableRowProps = {
   selected: boolean;
@@ -9,7 +10,7 @@ type FlightPlanClickableRowProps = {
   className?: string;
 };
 
-/** Shared clickable row shell for flight-plan list items. */
+/** Shared clickable row shell for flight-plan list items (iOS selected-card language). */
 export default function FlightPlanClickableRow({
   selected,
   onClick,
@@ -20,12 +21,24 @@ export default function FlightPlanClickableRow({
 }: FlightPlanClickableRowProps) {
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onClick();
+        }
+      }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className={`p-2 hover:bg-gray-100 ${
-        selected && "bg-gray-200"
-      } transition-all cursor-pointer ${className}`.trim()}
+      className={classNames(
+        "cursor-pointer border-l-2 p-lis-row transition-colors duration-theme",
+        selected
+          ? "border-primary bg-primary-muted"
+          : "border-transparent hover:bg-primary-muted/60",
+        className
+      )}
     >
       {children}
     </div>

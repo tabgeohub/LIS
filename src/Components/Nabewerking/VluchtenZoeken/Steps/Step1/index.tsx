@@ -5,10 +5,11 @@ import Buttons from "./Content/Buttons";
 import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import Loading from "./Content/Loading";
 import { usePartialFinishedPlans } from "api-hooks/finishedPlans";
-import { FinishedFlightPlanType } from "Types/finished_plans";
 import { useFinishedPlansState } from "Components/Nabewerking/VluchtenZoeken/useFinishedPlansState";
 import { useFilterAndSortPlans } from "../../hooks/useFilterAndSortPlans";
 import { useAuth } from "hooks/zustand/ui";
+import { panelBodyClass } from "Components/HomePage/Body/Left/Common/leftPanelStyles";
+import { classNames } from "helpers/dom/classNames";
 
 export default function Step1() {
   const [filterTerm, setFilterTerm] = useState("");
@@ -25,24 +26,24 @@ export default function Step1() {
   useFilterAndSortPlans({ plans, filterTerm });
 
   return (
-    <div className="h-full">
-      <p className="text-[12px] text-gray-700 px-1.5 pt-1">
-        Selecteer een vlucht om te bekijken. Gebruik de 'Filter resultaten'
-        balk om een vluchtplan te zoeken. Gebruik de 'Filteren" knop om te
-        filteren op periode.
+    <div className="flex h-full flex-col bg-white">
+      <p className={classNames(panelBodyClass, "!space-y-0 pb-lis-row text-[12px] leading-relaxed text-text-muted")}>
+        Selecteer een vlucht om te bekijken. Gebruik de &apos;Filter
+        resultaten&apos; balk om een vluchtplan te zoeken. Gebruik de
+        &apos;Filteren&apos; knop om te filteren op periode.
       </p>
 
       <ScrollButtonsLayout
         setFilterTerm={setFilterTerm}
         buttons={<Buttons />}
-        className="h-[96%]"
+        className="min-h-0 flex-1"
       >
-        <div className="divide-y-2">
+        <div className="divide-y divide-border">
           {loading && <Loading />}
 
           {filteredPlans?.length === 0 && (
-            <div className="flex flex-col items-center justify-center">
-              <p className="text-center text-gray-400 text-[12px]">
+            <div className="flex flex-col items-center justify-center px-lis-section py-lis-outer">
+              <p className="text-center text-[12px] text-text-muted">
                 Er zijn geen vluchtplannen om te bekijken.{" "}
               </p>
             </div>

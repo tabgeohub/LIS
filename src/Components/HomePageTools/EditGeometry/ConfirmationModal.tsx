@@ -1,6 +1,7 @@
 import Modal from "Components/Common/Modal";
 import ConfirmModalChrome from "Components/Common/ConfirmModalChrome";
 import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay";
+import { modalPanelChromeHostClass } from "Components/Common/modalStyles";
 import { Geometry } from "hooks/features";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
@@ -31,7 +32,7 @@ export default function ConfirmationModal({
 
   return (
     <Modal
-      className="w-full max-w-md rounded relative bg-white shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+      className={modalPanelChromeHostClass}
       isOpen={isOpen}
       setIsOpen={setIsOpen}
     >
@@ -40,7 +41,7 @@ export default function ConfirmationModal({
         onClose={() => setIsOpen(false)}
         actions={
           <>
-            <button type="button" onClick={handleDelete} className="gray-button">
+            <button type="button" onClick={handleDelete} className="danger-button">
               {content.common.ok}
             </button>
             <button
@@ -52,14 +53,14 @@ export default function ConfirmationModal({
                   step: "Edit Geometry",
                 });
               }}
-              className="gray-button"
+              className="secondary-button"
             >
               {content.common.annuleren}
             </button>
           </>
         }
       >
-        <p className="text-[14px] text-gray-700">
+        <p className="text-sm text-text">
           Weet je zeker dat je <strong>{label}</strong> wilt verwijderen?
         </p>
       </ConfirmModalChrome>

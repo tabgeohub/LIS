@@ -7,8 +7,8 @@ import { useTimesliderRange } from "./timeslider/useTimesliderRange";
 import { TimesliderLoadingShell } from "./timeslider/TimesliderLoadingShell";
 import TimesliderRangeTrack from "./timeslider/TimesliderRangeTrack";
 
-const PRIMARY_HEX = "#0070BC";
-const TRACK_OUTER_HEX = "#e5e7eb";
+const PRIMARY_HEX = "#1F73D9"; // LISClassicColors.primaryBlue
+const TRACK_OUTER_HEX = "#EDEDED"; // surface-sunken / railBackground
 
 export default function HeadButtonsTimeslider() {
   const content = useContent();
@@ -40,8 +40,8 @@ export default function HeadButtonsTimeslider() {
   });
 
   return (
-    <div className="flex w-full justify-center px-1">
-      <div className="flex min-h-[88px] w-full max-w-7xl items-center rounded-lg border border-gray-200 bg-white px-6 py-2.5 shadow-sm">
+    <div className="flex w-full items-center px-3">
+      <div className="flex min-h-[76px] w-full items-center px-2 py-1">
         <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <TimesliderDateField
             variant="from"
@@ -66,7 +66,7 @@ export default function HeadButtonsTimeslider() {
             />
             {orderHint ? (
               <p
-                className="max-w-[220px] text-right text-[10px] font-medium leading-tight text-red-600"
+                className="max-w-[220px] text-right text-[10px] font-medium leading-tight text-danger"
                 role="status"
               >
                 {orderHint}

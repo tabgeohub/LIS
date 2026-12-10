@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { TbTrash } from "react-icons/tb";
 import { classNames } from "helpers/dom/classNames";
 
@@ -8,25 +7,23 @@ interface ClearButtonProps {
 }
 
 export default function ClearButton({ onClear, hasGraphics }: ClearButtonProps) {
-
   return (
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+    <button
+      type="button"
       onClick={onClear}
       disabled={!hasGraphics}
       className={classNames(
-        "flex items-center justify-center gap-1.5",
-        "px-3 py-2 rounded",
-        "text-xs font-semibold",
-        "transition-all duration-200",
-        "bg-red-500 hover:bg-red-600 text-white shadow-md hover:shadow-lg cursor-pointer",
-        !hasGraphics && "opacity-50 cursor-not-allowed"
+        "flex items-center justify-center gap-1.5 rounded-control px-3 py-2 text-xs font-semibold",
+        "transition-colors duration-theme ease-theme",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40",
+        hasGraphics
+          ? "cursor-pointer bg-danger text-white hover:bg-danger/90"
+          : "cursor-not-allowed bg-danger text-white opacity-[0.45]"
       )}
-      title={"Alle tekeningen wissen"}
+      title="Alle tekeningen wissen"
     >
       <TbTrash className="h-3.5 w-3.5" />
       <span>Alles wissen</span>
-    </motion.button>
+    </button>
   );
 }

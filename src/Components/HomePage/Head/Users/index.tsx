@@ -21,16 +21,20 @@ export default function Users() {
   };
 
   return (
-    <div className="flex items-center gap-x-4 pr-4 relative">
+    <div className="relative flex items-center">
       {user.user_id === 0 ? (
         <button
+          type="button"
           onClick={handleLogin}
-          className="bg-[#0070BC] px-5 py-1.5 rounded shadow-jubilation text-white hover:shadow-none hover:brightness-110 transition-all"
+          className="rounded-control bg-primary px-4 py-1.5 text-sm font-semibold text-white shadow-jubilation transition-all duration-theme hover:bg-primary-hover hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-1"
         >
           Inloggen
         </button>
       ) : (
         <button
+          type="button"
+          aria-expanded={openList}
+          aria-haspopup="menu"
           onClick={(e) => {
             e.stopPropagation();
             setOpenList((open) => !open);
@@ -40,9 +44,10 @@ export default function Users() {
               step: "Users",
             });
           }}
-          className="bg-primary text-white p-1.5 shadow-jubilation rounded-full hover:brightness-110 transition-all hover:shadow-none"
+          className="rounded-full bg-primary p-1.5 text-white shadow-jubilation transition-all duration-theme hover:bg-primary-hover hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-1"
         >
-          <FaUser className="text-xl" />
+          <FaUser className="text-lg" aria-hidden />
+          <span className="sr-only">Gebruikersmenu</span>
         </button>
       )}
 

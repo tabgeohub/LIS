@@ -45,7 +45,27 @@ export default function App() {
           <Route path="/devices-updates" element={<DevicesUpdatesPage />} />
         </Routes>
 
-        <Toaster position="top-center" reverseOrder={false} />
+        <Toaster
+          position="top-center"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 4000,
+            className: "text-sm text-text",
+            style: {
+              borderRadius: "8px",
+              border: "1px solid #D4D4D4",
+              background: "#FFFFFF",
+              color: "#1C1C1E",
+              boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px",
+            },
+            success: {
+              iconTheme: { primary: "#1F73D9", secondary: "#FFFFFF" },
+            },
+            error: {
+              iconTheme: { primary: "#D92626", secondary: "#FFFFFF" },
+            },
+          }}
+        />
       </ArcGISAuthProvider>
     </Router>
   );

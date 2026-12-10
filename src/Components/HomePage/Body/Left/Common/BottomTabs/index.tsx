@@ -15,7 +15,7 @@ export default function BottomTabs() {
   return (
     <>
       {user.user_id !== 0 && (
-        <div className="flex h-full">
+        <div className="flex h-full min-w-0 flex-1 overflow-x-auto thin-scrollbar">
           <KaartlagenlijstTab />
 
           <SelectedTab />

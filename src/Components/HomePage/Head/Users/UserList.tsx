@@ -5,6 +5,37 @@ import { useEffect, useRef, useState } from "react";
 import LogoutModal from "./LogoutModal";
 import { useLocation } from "react-router-dom";
 import useLogAction from "hooks/useLogAction";
+import { lisFade, lisFadeDown } from "@helpers/motion/lisMotion";
+import { FiGrid, FiLogOut, FiPackage } from "react-icons/fi";
+import type { IconType } from "react-icons";
+import { classNames } from "helpers/dom/classNames";
+
+const menuItemBaseClass =
+  "flex w-full items-center gap-x-2.5 px-4 py-2.5 text-left text-sm font-medium transition-colors duration-theme focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40";
+
+function MenuLink({
+  href,
+  label,
+  Icon,
+}: {
+  href: string;
+  label: string;
+  Icon: IconType;
+}) {
+  return (
+    <a
+      href={href}
+      role="menuitem"
+      className={classNames(
+        menuItemBaseClass,
+        "text-primary hover:bg-primary-muted focus-visible:bg-primary-muted"
+      )}
+    >
+      <Icon className="size-4 shrink-0 text-primary" aria-hidden />
+      <span className="capitalize">{label}</span>
+    </a>
+  );
+}
 
 export default function UserList({
   isOpen,
@@ -61,68 +92,67 @@ export default function UserList({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          {...lisFade}
           onClick={() => setIsOpen(false)}
-          className="p-8 fixed inset-0 z-20 grid place-items-center cursor-pointer"
+          className="fixed inset-0 z-20 grid cursor-pointer place-items-center p-8"
         >
-          <div className="relative w-full h-full">
+          <div className="relative h-full w-full">
             <motion.div
-              initial={{ scale: 0, rotate: "12.5deg" }}
-              animate={{ scale: 1, rotate: "0deg" }}
-              exit={{ scale: 0, rotate: "0deg" }}
+              ref={userListRef}
+              role="menu"
+              {...lisFadeDown}
               onClick={(e) => e.stopPropagation()}
-              className="rounded-lg bg-white absolute top-3 right-0 w-[200px] shadow-xl cursor-default origin-top-right overflow-hidden"
+              className="absolute right-0 top-3 w-[240px] origin-top-right cursor-default overflow-hidden rounded-panel border border-border bg-white shadow-jubilation"
             >
-              <p className="block px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:outline-none">
-                {user.user_name}
-              </p>
+              <div className="border-b border-border bg-surface px-4 py-2.5">
+                <p className="truncate text-sm font-semibold text-text">
+                  {user.user_name}
+                </p>
+                <p className="mt-0.5 truncate text-xs capitalize text-text-muted">
+                  {getRegioName(user.role)}
+                </p>
+              </div>
 
-              <p className="block capitalize px-4 py-2 text-sm text-gray-700 data-[focus]:bg-gray-100 data-[focus]:outline-none">
-                {getRegioName(user.role)}
-              </p>
+              <div className="py-1">
+                {user.role === "admin" &&
+                  location.pathname !== "/dashboard" && (
+                    <MenuLink
+                      href="/dashboard"
+                      label="dashboard"
+                      Icon={FiGrid}
+                    />
+                  )}
 
-              {user.role === "admin" && location.pathname !== "/dashboard" && (
-                <a
-                  className="block capitalize px-4 py-2 text-sm text-blue-700 data-[focus]:bg-gray-100 data-[focus]:outline-none"
-                  href="/dashboard"
+                {location.pathname !== "/installations" && (
+                  <MenuLink
+                    href="/installations"
+                    label="installations"
+                    Icon={FiPackage}
+                  />
+                )}
+              </div>
+
+              <div className="border-t border-border py-1">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setOpenLogoutModal(true);
+
+                    logAction({
+                      message: "User clicked 'Logout' button",
+                      step: "User list",
+                    });
+                  }}
+                  className={classNames(
+                    menuItemBaseClass,
+                    "text-danger hover:bg-danger/10 focus-visible:bg-danger/10"
+                  )}
                 >
-                  dashboard
-                </a>
-              )}
-
-              {user.role === "admin" && location.pathname !== "/devices-updates" && (
-                <a
-                  className="block capitalize px-4 py-2 text-sm text-blue-700 data-[focus]:bg-gray-100 data-[focus]:outline-none"
-                  href="/devices-updates"
-                >
-                  device updates
-                </a>
-              )}
-
-              {location.pathname !== "/installations" && (
-                <a
-                  className="block capitalize px-4 py-2 text-sm text-blue-700 data-[focus]:bg-gray-100 data-[focus]:outline-none"
-                  href="/installations"
-                >
-                  installations
-                </a>
-              )}
-
-              <button
-                onClick={() => {
-                  setOpenLogoutModal(true);
-
-                  logAction({
-                    message: "User clicked 'Logout' button",
-                    step: "User list",
-                  });
-                }}
-                className="block px-4 py-2 text-sm text-red-700 data-[focus]:bg-gray-100 data-[focus]:outline-none"
-              >
-                Uitloggen
-              </button>
+                  <FiLogOut className="size-4 shrink-0" aria-hidden />
+                  <span>Uitloggen</span>
+                </button>
+              </div>
             </motion.div>
           </div>
         </motion.div>

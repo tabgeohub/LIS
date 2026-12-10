@@ -1,6 +1,10 @@
 import BottomTabs from "../BottomTabs";
 import { useOpeSideBarState } from "hooks/zustand/ui";
 import ResizableSidebarPanel from "Components/HomePage/Body/Common/ResizableSidebarPanel";
+import {
+  leftPanelFooterClass,
+  leftPanelShellClass,
+} from "../leftPanelStyles";
 
 export default function Layout({
   children,
@@ -16,11 +20,11 @@ export default function Layout({
       visible={openSideBar}
       bodyStyle={bodyStyle}
       wrapperClassName="relative"
-      panelClassName="relative !h-[91%]"
+      panelClassName={leftPanelShellClass}
       handleSide="right"
       initialWidthRatio={0.3}
       footer={
-        <div className="absolute bottom-0 left-0 w-full !h-[8%] bg-gray-100">
+        <div className={leftPanelFooterClass}>
           <BottomTabs />
         </div>
       }

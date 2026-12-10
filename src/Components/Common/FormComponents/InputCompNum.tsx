@@ -14,11 +14,10 @@ export function InputCompNum({
   disabled?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-6 gap-x-2 items-center">
-      <p className="col-span-2 labelClass">
+    <div className="grid grid-cols-6 items-center gap-x-2">
+      <p className="labelClass col-span-2">
         {label}
-
-        {required && <span className="text-gray-500"> *</span>}
+        {required && <span className="text-text-disabled"> *</span>}
       </p>
 
       {type === "number" && (

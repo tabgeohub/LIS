@@ -71,10 +71,10 @@ export default function FlightPlanFilterPanel(props: FlightPlanFilterPanelProps)
       )}
 
       <div className="flex gap-x-2 text-xs justify-end mt-4">
-        <button onClick={applyFilter} className="gray-button">
+        <button onClick={applyFilter} className="primary-button">
           {content.common.filteren}
         </button>
-        <button onClick={() => props.setOpenFilter(false)} className="gray-button">
+        <button onClick={() => props.setOpenFilter(false)} className="secondary-button">
           {content.common.annuleren}
         </button>
       </div>

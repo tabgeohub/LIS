@@ -1,6 +1,6 @@
 import Graphic from "@arcgis/core/Graphic";
-import SimpleFillSymbol from "@arcgis/core/symbols/SimpleFillSymbol";
 import Circle from "@arcgis/core/geometry/Circle";
+import { BLUE_BUFFER_SYMBOL } from "@helpers/ArcGISHelpers/bufferPointsOnLayerCore";
 import { bufferCenterPoint } from "./bufferCenterPoint";
 
 type BufferPoint = {
@@ -26,10 +26,7 @@ export function addPointBufferGraphic(input: {
   input.graphicsLayer.add(
     new Graphic({
       geometry: circle,
-      symbol: new SimpleFillSymbol({
-        color: [0, 0, 255, 0.2],
-        outline: { color: [0, 0, 255], width: 2 },
-      }),
+      symbol: BLUE_BUFFER_SYMBOL,
       attributes: { id: input.point.id },
     })
   );

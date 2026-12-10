@@ -48,19 +48,24 @@ export default function Buttons() {
 
   return (
     <WizardButtonBar
-      className=""
+      className="flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row"
       buttons={[
         {
           label: labels.filteren,
-          onClick: withLog("User clicked 'Filter' button", () => setOpenFilter(true)),
+          variant: "secondary",
+          onClick: withLog("User clicked 'Filter' button", () =>
+            setOpenFilter(true)
+          ),
         },
         {
           label: labels.volgende,
+          variant: "primary",
           onClick: withLog("User clicked 'Next' button", handleNext),
           disabled: !selectedPlan,
         },
         {
           label: labels.annuleren,
+          variant: "quiet",
           onClick: withLog("User clicked 'Cancel' button", handleCancel),
         },
       ]}

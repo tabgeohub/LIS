@@ -1,14 +1,28 @@
-export type WizardButtonConfig = {
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-  hidden?: boolean;
-};
+import {
+  resolveWizardButtonClass,
+  type WizardButtonConfig,
+} from "./resolveWizardButtonClass";
+
+export type { WizardButtonConfig, WizardButtonVariant } from "./resolveWizardButtonClass";
 
 type WizardButtonBarProps = {
   buttons: WizardButtonConfig[];
   className?: string;
 };
+
+function renderButtons(buttons: WizardButtonConfig[]) {
+  return buttons.map((button) => (
+    <button
+      key={button.label}
+      type="button"
+      className={resolveWizardButtonClass(button)}
+      disabled={button.disabled}
+      onClick={button.onClick}
+    >
+      {button.label}
+    </button>
+  ));
+}
 
 export default function WizardButtonBar({
   buttons,
@@ -21,36 +35,8 @@ export default function WizardButtonBar({
   }
 
   if (!className) {
-    return (
-      <>
-        {visibleButtons.map((button) => (
-          <button
-            key={button.label}
-            type="button"
-            className="gray-button"
-            disabled={button.disabled}
-            onClick={button.onClick}
-          >
-            {button.label}
-          </button>
-        ))}
-      </>
-    );
+    return <>{renderButtons(visibleButtons)}</>;
   }
 
-  return (
-    <div className={className}>
-      {visibleButtons.map((button) => (
-        <button
-          key={button.label}
-          type="button"
-          className="gray-button"
-          disabled={button.disabled}
-          onClick={button.onClick}
-        >
-          {button.label}
-        </button>
-      ))}
-    </div>
-  );
+  return <div className={className}>{renderButtons(visibleButtons)}</div>;
 }

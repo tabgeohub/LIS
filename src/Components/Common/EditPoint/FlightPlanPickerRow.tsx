@@ -14,8 +14,10 @@ export function FlightPlanPickerRow(input: {
   return (
     <div
       onClick={input.onSelect}
-      className={`text-[14px] px-5 py-1 cursor-pointer transition-all relative ${
-        input.selected ? "bg-gray-100" : "hover:bg-blue-100"
+      className={`relative cursor-pointer px-5 py-1 text-[14px] transition-colors duration-theme ${
+        input.selected
+          ? "border-l-2 border-primary bg-primary/10"
+          : "hover:bg-primary-muted"
       }`}
     >
       {input.showFinishedBadge && input.plan.is_finished && (
@@ -27,14 +29,14 @@ export function FlightPlanPickerRow(input: {
         <p>{input.plan.vluchtnummer}</p>
       </div>
 
-      <div className="flex gap-x-2 items-center text-gray-500">
+      <div className="flex items-center gap-x-2 text-text-muted">
         <p>datum: </p>
         <p className="capitalize">
           {dayjs(input.plan.datum).format("DD MMM YYYY")}
         </p>
       </div>
 
-      <div className="flex gap-x-2 items-center text-gray-500">
+      <div className="flex items-center gap-x-2 text-text-muted">
         <p>{input.additionalInfoLabel}: </p>
         <p>{input.plan.aanvullende}</p>
       </div>

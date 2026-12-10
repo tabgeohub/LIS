@@ -10,6 +10,8 @@ import { useResetFeatures } from "hooks/features/useResetFeatures";
 import useHandleClosePopUp from "Components/HomePage/hooks/popUpModal/useHandleClosePopUp";
 import useResetTabs from "Components/HomePage/hooks/tabs/useResetTabs";
 import CommonTabBtn from "./Common/CommonTabBtn";
+import RibbonGroup from "./Common/RibbonGroup";
+import { ribbonRowClass } from "./Common/ribbonStyles";
 import { useContent } from "hooks/useContent";
 import { handleToolsTabClick } from "./handleToolsTabClick";
 
@@ -26,37 +28,32 @@ export default function HeadButtonsTools() {
   const content = useContent();
 
   return (
-    <div className="flex gap-x-1">
-      <div className="border-gray-200 border-[1px] px-4 py-[1px] bg-white rounded-sm flex flex-col justify-between">
-        <div className="flex gap-[10px] pt-2">
-          {toolsTabs.map((item) => (
-            <CommonTabBtn
-              onClick={() => {
-                handleClose();
-                reset();
-                handleToolsTabClick({
-                  item,
-                  mapView,
-                  graphicsLayer,
-                  graphicsLayerHover,
-                  redGraphicsLayer,
-                  resetFeatures,
-                  setOpenExporter,
-                  setOpenUploader,
-                  setOpenBevragen,
-                  setSelectedTab,
-                  setOpenSideBar,
-                });
-              }}
-              item={item}
-            />
-          ))}
-        </div>
-
-        <p className="text-[10px] text-gray-400 tracking-normal text-center mt-2">
-          {content.tools.label}
-        </p>
-      </div>
+    <div className={ribbonRowClass}>
+      <RibbonGroup label={content.tools.label}>
+        {toolsTabs.map((item) => (
+          <CommonTabBtn
+            key={item.id}
+            onClick={() => {
+              handleClose();
+              reset();
+              handleToolsTabClick({
+                item,
+                mapView,
+                graphicsLayer,
+                graphicsLayerHover,
+                redGraphicsLayer,
+                resetFeatures,
+                setOpenExporter,
+                setOpenUploader,
+                setOpenBevragen,
+                setSelectedTab,
+                setOpenSideBar,
+              });
+            }}
+            item={item}
+          />
+        ))}
+      </RibbonGroup>
 
       <FilterTabs />
       <Uploaden openUploader={openUploader} setOpenUploader={setOpenUploader} />

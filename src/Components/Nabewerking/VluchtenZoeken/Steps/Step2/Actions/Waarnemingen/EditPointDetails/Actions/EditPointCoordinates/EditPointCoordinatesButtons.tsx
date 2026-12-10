@@ -27,7 +27,7 @@ export function EditPointCoordinatesButtons(
         {props.vorigeLabel}
       </button>
 
-      <button onClick={props.onSubmit} className="gray-button">
+      <button type="button" onClick={props.onSubmit} className="primary-button">
         {props.opslaanLabel}
       </button>
     </>

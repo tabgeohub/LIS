@@ -9,6 +9,7 @@ import { usePopUpState } from "hooks/zustand/ui";
 import useLogAction from "hooks/useLogAction";
 import { useAuth } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
+import PanelActionButtons from "Components/Common/PanelActionButtons";
 
 export default function PopupModal() {
   const logAction = useLogAction();
@@ -31,6 +32,7 @@ export default function PopupModal() {
   };
 
   const content = useContent();
+  const editTabs = content.bottomSection.editPointTabs;
 
   return (
     <ModalContainer openModal={openModal}>
@@ -38,78 +40,65 @@ export default function PopupModal() {
 
       {showDetials() && (
         <>
-          <div className="text-blue-500 text-sm font-medium mt-4">
-            <span
-              onClick={() => {
-                setSelectedBottomTab("editSelectedPoint");
-                setOpenSideBar(true);
+          <PanelActionButtons
+            className="mt-lis-row flex flex-wrap gap-lis-row"
+            actions={[
+              {
+                label: editTabs.editPoint,
+                variant: "secondary",
+                onClick: () => {
+                  setSelectedBottomTab("editSelectedPoint");
+                  setOpenSideBar(true);
+                  logAction({
+                    message: "User clicked 'Aandachtspunt wijzigen' button",
+                    step: "Pop-up Point Modal",
+                  });
+                },
+              },
+              {
+                label: editTabs.deletePoint,
+                variant: "danger",
+                onClick: () => {
+                  setSelectedBottomTab("deletePoint");
+                  setOpenSideBar(true);
+                  logAction({
+                    message: "User clicked 'Aandachtspunt verwijderen' button",
+                    step: "Pop-up Point Modal",
+                  });
+                },
+              },
+              {
+                label: editTabs.viewObservations,
+                variant: "secondary",
+                onClick: () => {
+                  setSelectedBottomTab("viewPlans");
+                  setOpenSideBar(true);
+                  logAction({
+                    message: "User clicked 'Waarnemingen bekijken' button",
+                    step: "Pop-up Point Modal",
+                  });
+                },
+              },
+              {
+                label: editTabs.addToPlan,
+                variant: "primary",
+                onClick: () => {
+                  setSelectedBottomTab("addToPlan");
+                  setOpenSideBar(true);
+                  logAction({
+                    message:
+                      "User clicked 'Aandachtspunt toevoegen aan vluchtplan' button",
+                    step: "Pop-up Point Modal",
+                  });
+                },
+              },
+            ]}
+          />
 
-                logAction({
-                  message: "User clicked 'Aandachtspunt wijzigen' button",
-                  step: "Pop-up Point Modal",
-                });
-              }}
-              className="cursor-pointer hover:text-blue-600 hover:underline hover:font-semibold transition-all"
-            >
-              {content.bottomSection.editPointTabs.editPoint}
-            </span>
+          <div className="my-lis-section h-px w-full bg-border" />
 
-            <span className="mx-2">-</span>
-
-            <span
-              onClick={() => {
-                setSelectedBottomTab("deletePoint");
-                setOpenSideBar(true);
-
-                logAction({
-                  message: "User clicked 'Aandachtspunt verwijderen' button",
-                  step: "Pop-up Point Modal",
-                });
-              }}
-              className="cursor-pointer hover:text-blue-600 hover:underline hover:font-semibold transition-all"
-            >
-              {content.bottomSection.editPointTabs.deletePoint}
-            </span>
-
-            <span className="mx-2">-</span>
-
-            <span
-              onClick={() => {
-                setSelectedBottomTab("viewPlans");
-                setOpenSideBar(true);
-
-                logAction({
-                  message: "User clicked 'Waarnemingen bekijken' button",
-                  step: "Pop-up Point Modal",
-                });
-              }}
-              className="cursor-pointer hover:text-blue-600 hover:underline hover:font-semibold transition-all"
-            >
-              {content.bottomSection.editPointTabs.viewObservations}{" "}
-            </span>
-
-            <span className="mx-2">-</span>
-
-            <span
-              onClick={() => {
-                setSelectedBottomTab("addToPlan");
-                setOpenSideBar(true);
-
-                logAction({
-                  message:
-                    "User clicked 'Aandachtspunt toevoegen aan vluchtplan' button",
-                  step: "Pop-up Point Modal",
-                });
-              }}
-              className="cursor-pointer hover:text-blue-600 hover:underline hover:font-semibold transition-all"
-            >
-              {content.bottomSection.editPointTabs.addToPlan}
-            </span>
-          </div>
-
-          <div className="bg-gray-400/50 w-full h-[1px] my-2" />
-
-          <p
+          <button
+            type="button"
             onClick={() => {
               setSelectedBottomTab("viewSelectedPointDetails");
               setSelectedTab("none");
@@ -120,15 +109,15 @@ export default function PopupModal() {
                 step: "Pop-up Point Modal",
               });
             }}
-            className="text-blue-500 text-sm font-medium mb-2 cursor-pointer hover:text-blue-600 hover:underline hover:font-semibold transition-all"
+            className="secondary-button mb-lis-row w-full"
           >
-            {content.bottomSection.editPointTabs.viewDetails}{" "}
-          </p>
+            {editTabs.viewDetails}
+          </button>
         </>
       )}
 
       {!showDetials() && (
-        <div className="text-red-500 text-sm font-medium mt-4 mb-4 mr-4">
+        <div className="mb-lis-section mr-lis-section mt-lis-section text-sm font-medium text-danger">
           {content.pointPopUp.notAllowed}{" "}
         </div>
       )}

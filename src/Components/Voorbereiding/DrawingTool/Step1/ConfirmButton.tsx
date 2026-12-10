@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { TbCheck } from "react-icons/tb";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
 import { classNames } from "helpers/dom/classNames";
@@ -29,8 +28,7 @@ export default function ConfirmButton({
 
       if (geometry.type === "polyline") {
         const polyline = geometry as Polyline;
-        // Polyline has paths - array of paths, each path is array of [longitude, latitude]
-        polyline.paths.forEach((path, pathIndex) => {
+        polyline.paths.forEach((path) => {
           const points = path.map((coord) => [coord[0], coord[1]]);
           allPoints.push({
             type: "line",
@@ -39,8 +37,7 @@ export default function ConfirmButton({
         });
       } else if (geometry.type === "polygon") {
         const polygon = geometry as Polygon;
-        // Polygon has rings - array of rings, each ring is array of [longitude, latitude]
-        polygon.rings.forEach((ring, ringIndex) => {
+        polygon.rings.forEach((ring) => {
           const points = ring.map((coord) => [coord[0], coord[1]]);
           allPoints.push({
             type: "polygon",
@@ -55,24 +52,22 @@ export default function ConfirmButton({
   };
 
   return (
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+    <button
+      type="button"
       onClick={handleConfirm}
       disabled={!hasGraphics}
       className={classNames(
-        "flex items-center justify-center gap-1.5",
-        "px-3 py-2 rounded",
-        "text-xs font-semibold",
-        "transition-all duration-200",
+        "flex items-center justify-center gap-1.5 rounded-control px-3 py-2 text-xs font-semibold",
+        "transition-colors duration-theme ease-theme",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         hasGraphics
-          ? "bg-primary hover:bg-primary/90 text-white shadow-md hover:shadow-lg cursor-pointer"
-          : "bg-gray-200 text-gray-400 cursor-not-allowed"
+          ? "cursor-pointer bg-primary text-white hover:bg-primary-hover"
+          : "cursor-not-allowed bg-field-disabled text-text-disabled opacity-[0.45]"
       )}
       title={hasGraphics ? "Tekeningen opslaan" : "Geen tekeningen om op te slaan"}
     >
       <TbCheck className="h-3.5 w-3.5" />
       <span>Opslaan</span>
-    </motion.button>
+    </button>
   );
 }

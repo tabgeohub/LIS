@@ -4,10 +4,15 @@ import { useFinishedPlansState } from "Components/Nabewerking/VluchtenZoeken/use
 import { useHandleClearFinishedPlan } from "hooks/handleCancel/useHandleClearFinishedPlan";
 import { useResetFeatures } from "hooks/features/useResetFeatures";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
+import { PANEL_ACTION_ROW_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import { clearFinishedPlanStep2Layers } from "./clearFinishedPlanStep2Layers";
 import { runFinishedPlanStep2ExitCleanup } from "./runFinishedPlanStep2ExitCleanup";
 
+/**
+ * Nabewerking hotspot action row — explicit iOS button hierarchy:
+ * Waarnemingen = primary CTA; middle actions = secondary; Annuleren = quiet.
+ */
 export default function Buttons({
   setAction,
 }: {
@@ -61,32 +66,37 @@ export default function Buttons({
 
   return (
     <WizardButtonBar
-      className="mt-10 text-xs flex flex-wrap text-[12px] justify-end gap-2"
+      className={`${PANEL_ACTION_ROW_CLASS} border-t border-border pt-lis-section`}
       buttons={[
         {
           label: labels.vorige,
+          variant: "secondary",
           onClick: withLog("User clicked 'Previous' button", handlePrevious),
         },
         {
           label: step2.waarnemingenBtn,
+          variant: "primary",
           onClick: withLog("User clicked 'Waarnemingen' button", () =>
             setAction("waarnemingen")
           ),
         },
         {
           label: step2.vluchtBewerken,
+          variant: "secondary",
           onClick: withLog("User clicked 'Vlucht bewerken' button", () =>
             setAction("vluchtBewerken")
           ),
         },
         {
           label: step2.vliegrouteExporteren,
+          variant: "secondary",
           onClick: withLog("User clicked 'Vliegroute exporteren' button", () =>
             setAction("vliegroute")
           ),
         },
         {
           label: labels.annuleren,
+          variant: "quiet",
           onClick: handleCancel,
         },
       ]}

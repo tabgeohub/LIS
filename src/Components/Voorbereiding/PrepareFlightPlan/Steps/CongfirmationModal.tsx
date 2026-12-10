@@ -1,5 +1,6 @@
 import Modal from "Components/Common/Modal";
 import ConfirmModalChrome from "Components/Common/ConfirmModalChrome";
+import { modalPanelChromeHostClass } from "Components/Common/modalStyles";
 import { useContent } from "hooks/useContent";
 import useLogAction from "hooks/useLogAction";
 import { FlightPlanType } from "Types";
@@ -21,7 +22,7 @@ export default function CongfirmationModal({
 
   return (
     <Modal
-      className="w-full max-w-md rounded bg-white shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+      className={modalPanelChromeHostClass}
       isOpen={openModal}
       setIsOpen={setOpenModal}
     >
@@ -40,7 +41,7 @@ export default function CongfirmationModal({
                   step: "Confirm modal",
                 });
               }}
-              className="gray-button"
+              className="primary-button"
             >
               {modal.ok}
             </button>
@@ -53,14 +54,14 @@ export default function CongfirmationModal({
                   step: "Confirm modal",
                 });
               }}
-              className="gray-button"
+              className="secondary-button"
             >
               {modal.annuleren}
             </button>
           </>
         }
       >
-        <p className="text-[14px] text-gray-700">
+        <p className="text-sm text-text">
           {modal.messageP1} <strong>{selectedPlan?.vluchtnummer}</strong>{" "}
           {modal.messageP2}
         </p>

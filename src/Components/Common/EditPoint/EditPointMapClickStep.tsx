@@ -29,29 +29,29 @@ export default function EditPointMapClickStep({
         {instructionText}
       </p>
 
-      <div className="bg-gray-100 group cursor-pointer hover:bg-primary border transition-all duration-300 w-[35px] aspect-square border-gray-200 rounded-lg flex items-center justify-center mt-4">
-        <div className="bg-primary group-hover:bg-gray-100 border w-2 h-2 rounded-full transition-all duration-300" />
+      <div className="mt-4 flex aspect-square w-[35px] cursor-pointer items-center justify-center rounded-control border border-border bg-surface transition-all duration-theme group hover:border-primary hover:bg-primary">
+        <div className="h-2 w-2 rounded-full border border-border bg-primary transition-all duration-theme group-hover:bg-white" />
       </div>
 
-      <div className="flex justify-end gap-x-1 text-[12px] mt-6">
-        <button onClick={onSave} className="gray-button">
+      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+        <button onClick={onSave} className="primary-button">
           {saveLabel}
         </button>
 
-        <button onClick={onEnterCoordinates} className="gray-button">
+        <button onClick={onEnterCoordinates} className="secondary-button">
           {enterCoordinatesLabel}
         </button>
 
-        <button onClick={onCancel} className="gray-button">
+        <button onClick={onCancel} className="secondary-button">
           {cancelLabel}
         </button>
       </div>
 
       {isLoading && (
-        <div className="absolute h-full w-full top-0 left-0 bg-gray-100 opacity-50 z-10 flex justify-center items-center">
+        <div className="absolute left-0 top-0 z-10 flex h-full w-full items-center justify-center bg-surface/50 opacity-50">
           <div className="flex flex-col items-center justify-center">
-            <CgSpinner className="animate-spin text-blue-500 text-6xl" />
-            <p className="text-gray-500 text-sm">{loadingText}</p>
+            <CgSpinner className="animate-spin text-6xl text-primary" />
+            <p className="text-sm text-text-muted">{loadingText}</p>
           </div>
         </div>
       )}

@@ -1,12 +1,13 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import type { MutableRefObject } from "react";
 import { LoginBannerCard } from "./LoginBannerCard";
 import type { LoginBannerTheme } from "./LoginBannerTheme";
+import { lisFade, lisTransition } from "@helpers/motion/lisMotion";
 
 const overlayVariants = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  exit: { opacity: 0, transition: { duration: 0.4 } },
+  initial: lisFade.initial,
+  animate: lisFade.animate,
+  exit: { opacity: 0, transition: lisTransition },
 };
 
 export function LoginBannerOverlay(props: {
@@ -24,8 +25,8 @@ export function LoginBannerOverlay(props: {
       exit="exit"
       variants={overlayVariants}
     >
-      <div className="absolute inset-0 bg-white/65 backdrop-blur-xl" />
-      <div className="absolute inset-0 bg-[radial-gradient(1000px_600px_at_50%_-10%,rgba(255,255,255,0.6),transparent_70%)]" />
+      <div className="absolute inset-0 bg-overlay" />
+      <div className="absolute inset-0 bg-surface/40 backdrop-blur-[2px]" />
       <div className="relative z-10 flex min-h-screen items-center justify-center p-4">
         <LoginBannerCard
           theme={props.theme}

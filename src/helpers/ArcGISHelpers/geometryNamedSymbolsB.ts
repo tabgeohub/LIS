@@ -1,4 +1,9 @@
 import type { GeometrySymbolOptions } from "./geometryGraphicTypes";
+import {
+  LIS_POLYGON_FILL,
+  LIS_POLYGON_OUTLINE,
+  LIS_POLYGON_OUTLINE_WIDTH,
+} from "./presentationSymbology";
 
 export const GEOMETRY_SELECTION_SYMBOL: GeometrySymbolOptions = {
   fillColor: [0, 0, 0, 0],
@@ -17,9 +22,9 @@ export const GEOMETRY_REPORT_SYMBOL: GeometrySymbolOptions = {
 };
 
 export const DEFAULT_GEOMETRY_SYMBOL: Required<GeometrySymbolOptions> = {
-  fillColor: [0, 0, 0, 0],
-  outlineColor: [0, 0, 255, 1],
-  lineColor: [0, 0, 255, 1],
-  outlineWidth: 2,
-  lineWidth: 3,
+  fillColor: LIS_POLYGON_FILL,
+  outlineColor: LIS_POLYGON_OUTLINE,
+  lineColor: LIS_POLYGON_OUTLINE,
+  outlineWidth: LIS_POLYGON_OUTLINE_WIDTH,
+  lineWidth: LIS_POLYGON_OUTLINE_WIDTH,
 };

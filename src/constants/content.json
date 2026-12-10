@@ -19,7 +19,8 @@
         "cta": "Uitloggen"
       },
       "logOutModal": {
-        "title": "Weet je zeker dat je wilt uitloggen?",
+        "title": "Uitloggen",
+        "body": "Weet je zeker dat je wilt uitloggen? Je sessie wordt beëindigd.",
         "annuleren": "Annuleren",
         "uitloggen": "Uitloggen"
       }
@@ -407,12 +408,12 @@
   "nabewerking": {
     "label": "Nabewerking",
     "tabs": {
-      "vluchtZoeken": "Vluchten Zoeken",
+      "vluchtZoeken": "Vluchten zoeken",
       "waarnemings": "Waarnemingsrapport aanmaken",
-      "vluchtplanStatus": "Vluchtplan Status aanpassen"
+      "vluchtplanStatus": "Vluchtplanstatus aanpassen"
     },
     "vluchtenZoeken": {
-      "headerText": "Vluchten Zoeken",
+      "headerText": "Vluchten zoeken",
       "step1": {
         "text": "Selecteer een vlucht om te bekijken. Gebruik de 'Filter resultaten' balk om een vluchtplan te zoeken. Gebruik de 'Filteren' knop om te filteren op periode.",
         "noPlans": "Er zijn geen vluchtplannen om te bekijken."

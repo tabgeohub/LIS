@@ -1,4 +1,11 @@
 import { KeycloakUser } from "hooks/zustand/ui";
+import {
+  dashboardActionLinkClass,
+  dashboardDangerLinkClass,
+  dashboardTableCellClass,
+  dashboardTableHeadClass,
+  dashboardWarningLinkClass,
+} from "../dashboardStyles";
 
 type TableProps = {
   users: KeycloakUser[];
@@ -15,76 +22,74 @@ export default function Table({
 }: TableProps) {
   if (users.length === 0) {
     return (
-      <div className="text-center py-8">
-        <p className="text-gray-500">No users found</p>
+      <div className="py-8 text-center">
+        <p className="text-sm text-text-muted">No users found</p>
       </div>
     );
   }
 
   return (
     <div className="overflow-x-auto">
-      <table className="min-w-full divide-y divide-gray-200">
-        <thead className="bg-gray-50">
+      <table className="min-w-full divide-y divide-border">
+        <thead>
           <tr>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Username
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Email
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Roles
-            </th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Enabled
-            </th>
-            <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Username</th>
+            <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Email</th>
+            <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Roles</th>
+            <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Enabled</th>
+            <th className={`px-6 py-3 text-right ${dashboardTableHeadClass}`}>
               Actions
             </th>
           </tr>
         </thead>
-        <tbody className="bg-white divide-y divide-gray-200">
+        <tbody className="divide-y divide-border bg-white">
           {users.map((user) => (
-            <tr key={user.id} className="hover:bg-gray-50">
-              <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+            <tr
+              key={user.id}
+              className="transition-colors duration-theme hover:bg-primary-muted"
+            >
+              <td className={`${dashboardTableCellClass} font-medium`}>
                 {user.username || "N/A"}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <td className={`${dashboardTableCellClass} text-text-muted`}>
                 {user.email || "N/A"}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <td className={`${dashboardTableCellClass} text-text-muted`}>
                 {user.realmRoles && user.realmRoles.length > 0
                   ? user.realmRoles.join(", ")
                   : "No roles"}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <td className={dashboardTableCellClass}>
                 {user.enabled ? (
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                  <span className="inline-flex rounded-control bg-primary-muted px-2 text-xs font-semibold leading-5 text-primary">
                     Yes
                   </span>
                 ) : (
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                  <span className="inline-flex rounded-control bg-danger/10 px-2 text-xs font-semibold leading-5 text-danger">
                     No
                   </span>
                 )}
               </td>
-              <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                <div className="flex justify-end gap-2">
+              <td className="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+                <div className="flex justify-end gap-3">
                   <button
+                    type="button"
                     onClick={() => onEditUser(user)}
-                    className="text-blue-600 hover:text-blue-900"
+                    className={dashboardActionLinkClass}
                   >
                     Edit
                   </button>
                   <button
+                    type="button"
                     onClick={() => onResetPassword(user)}
-                    className="text-yellow-600 hover:text-yellow-900"
+                    className={dashboardWarningLinkClass}
                   >
                     Reset Password
                   </button>
                   <button
+                    type="button"
                     onClick={() => onDeleteUser(user)}
-                    className="text-red-600 hover:text-red-900"
+                    className={dashboardDangerLinkClass}
                   >
                     Delete
                   </button>
@@ -97,4 +102,3 @@ export default function Table({
     </div>
   );
 }
-

@@ -22,7 +22,7 @@ export default function DefaultPointItem(
       className={`flex items-start cursor-pointer gap-x-2 py-2 my-1 px-2 transition-all duration-300 ${
         props.isSelected
           ? "bg-gray-200 shadow-sm rounded"
-          : "hover:bg-blue-100 shadow-sm rounded"
+          : "rounded shadow-sm hover:bg-primary-muted"
       }`}
       onClick={props.onItemClick}
     >
@@ -36,7 +36,7 @@ export default function DefaultPointItem(
             readOnly
           />
         )}
-        <FaMapMarkedAlt className="size-6 text-blue-500" />
+        <FaMapMarkedAlt className="size-6 text-primary" />
       </div>
       <div className="flex flex-col ml-6 text-[10px]">
         <div className="flex gap-x-1 font-medium">

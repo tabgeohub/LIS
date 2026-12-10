@@ -11,6 +11,7 @@ import {
   attachSketchCreateHandler,
   geometryTypeForTool,
 } from "../helpers/drawingToolSketch";
+import { lisFade, lisTransitionFast } from "@helpers/motion/lisMotion";
 
 interface OptionsProps {
   selectedTool: "line" | "polygon" | null;
@@ -114,33 +115,28 @@ export default function Options({
         return (
           <motion.button
             key={tool.id}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.2, delay: index * 0.05 }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            type="button"
+            {...lisFade}
+            transition={{ ...lisTransitionFast, delay: index * 0.04 }}
             onClick={() => handleDrawingTool(tool.id)}
             className={classNames(
               "relative flex flex-col items-center justify-center gap-1.5",
-              "p-3 rounded-xl border-2 transition-all duration-200",
+              "rounded-control border-2 p-3 transition-colors duration-theme ease-theme",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
               isSelected
-                ? "bg-primary border-primary text-white shadow-lg shadow-primary/20"
-                : "bg-white border-gray-200 text-gray-700 hover:border-primary/50 hover:bg-primary/5"
+                ? "border-primary bg-primary text-white shadow-sm"
+                : "border-border bg-white text-text hover:border-primary/40 hover:bg-primary-muted"
             )}
           >
-            {isSelected && (
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-white rounded-full"
-              />
-            )}
+            {isSelected ? (
+              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
+            ) : null}
 
             <div
               className={classNames(
-                "flex items-center justify-center w-8 h-8 rounded-lg",
-                "transition-colors duration-200",
-                isSelected ? "bg-white/20" : "bg-gray-100 group-hover:bg-primary/10"
+                "flex h-8 w-8 items-center justify-center rounded-control",
+                "transition-colors duration-theme",
+                isSelected ? "bg-white/20" : "bg-surface-sunken"
               )}
             >
               <Icon
@@ -154,7 +150,7 @@ export default function Options({
             <span
               className={classNames(
                 "text-xs font-semibold",
-                isSelected ? "text-white" : "text-gray-800"
+                isSelected ? "text-white" : "text-text"
               )}
             >
               {tool.label}

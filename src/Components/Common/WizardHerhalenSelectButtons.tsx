@@ -12,12 +12,20 @@ export default function WizardHerhalenSelectButtons({
   const content = useContent();
 
   return (
-    <div className="text-[13px] flex text-blue-500 items-center gap-x-2 mt-2 font-medium">
-      <button type="button" onClick={onSelectAll}>
+    <div className="mt-2 flex items-center gap-x-2 text-[13px] font-medium text-primary">
+      <button
+        type="button"
+        onClick={onSelectAll}
+        className="transition-colors duration-theme hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
         {content.common.selecteerAlle}
       </button>
-      <div className="h-[16px] w-[1px] bg-blue-300" />
-      <button type="button" onClick={onSelectNone}>
+      <div className="h-4 w-px bg-primary/30" />
+      <button
+        type="button"
+        onClick={onSelectNone}
+        className="transition-colors duration-theme hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
         {content.common.selecteerGeen}
       </button>
     </div>

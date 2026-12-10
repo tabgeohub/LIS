@@ -3,6 +3,11 @@ import SimpleLineSymbol from "@arcgis/core/symbols/SimpleLineSymbol";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
 import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import { CURRENTLY_DRAWING_ATTRIBUTE } from "./drawingToolMapCleanup";
+import {
+  LIS_POLYGON_FILL,
+  LIS_POLYGON_OUTLINE,
+  LIS_POLYGON_OUTLINE_WIDTH,
+} from "@helpers/ArcGISHelpers/presentationSymbology";
 
 function symbolForTool(
   tool: string
@@ -15,12 +20,18 @@ function symbolForTool(
     });
   }
   if (tool === "line") {
-    return new SimpleLineSymbol({ color: [0, 0, 255, 1], width: 3 });
+    return new SimpleLineSymbol({
+      color: LIS_POLYGON_OUTLINE,
+      width: LIS_POLYGON_OUTLINE_WIDTH,
+    });
   }
   if (tool === "polygon") {
     return new SimpleFillSymbol({
-      color: [0, 0, 0, 0],
-      outline: { color: [0, 0, 255, 1], width: 2 },
+      color: LIS_POLYGON_FILL,
+      outline: {
+        color: LIS_POLYGON_OUTLINE,
+        width: LIS_POLYGON_OUTLINE_WIDTH,
+      },
     });
   }
   return null;

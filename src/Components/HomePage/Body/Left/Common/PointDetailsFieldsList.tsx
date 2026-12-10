@@ -23,13 +23,13 @@ export default function PointDetailsFieldsList({
   point: EnrichedPointType | undefined;
 }) {
   return (
-    <div className="space-y-2">
+    <dl className="space-y-2">
       {POINT_DETAIL_FIELDS.map((field) => (
         <div key={field}>
-          <p className="text-gray-500 text-[12px]">{field}</p>
-          <p>{point?.[field]}</p>
+          <dt className="text-xs font-medium text-shell-caption">{field}</dt>
+          <dd className="text-sm text-shell-text">{point?.[field]}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }

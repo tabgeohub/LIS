@@ -2,6 +2,7 @@ import Point from "@arcgis/core/geometry/Point";
 import Graphic from "@arcgis/core/Graphic";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
 import type { PathPoint } from "./pathPlanUtils";
+import { LIS_MARKER_BLUE } from "@helpers/ArcGISHelpers/presentationSymbology";
 
 const SELECTED_PATH_ATTR = "selected-path-point";
 
@@ -23,8 +24,8 @@ export function addSelectedPathHighlight(
         latitude: point.latitude,
       }),
       symbol: new SimpleMarkerSymbol({
-        color: "blue",
-        outline: { color: "black", width: 0.5 },
+        color: LIS_MARKER_BLUE,
+        outline: { color: "black", width: 1.5 },
         size: "8px",
       }),
       attributes: { title: SELECTED_PATH_ATTR },

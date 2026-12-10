@@ -21,6 +21,5 @@ export const pages: {
   {
     label: content.layout.pages.at(3)!,
     value: "timeslider",
-    new: true,
   },
 ];

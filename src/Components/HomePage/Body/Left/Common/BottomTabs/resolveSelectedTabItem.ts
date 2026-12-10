@@ -23,7 +23,7 @@ export function resolveSelectedTabItem(
     },
     {
       id: "aandachtspuntenFilteren",
-      label: "Aandachtspuntent filteren",
+      label: content.layout.filterSection.filterBtnTab,
       icon: TbFilterQuestion,
       disabled: false,
     },

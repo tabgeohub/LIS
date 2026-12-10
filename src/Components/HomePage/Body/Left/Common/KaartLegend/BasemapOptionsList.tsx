@@ -14,10 +14,13 @@ export function BasemapOptionRow(props: {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }) {
   const { item, usedPlace, basemap, ondergrond, onChange } = props;
+  const selected = basemap === item.id;
+
   return (
     <div
       className={classNames(
-        "flex items-center px-3 py-1 hover:bg-gray-100",
+        "flex items-center px-3 py-1.5 transition-colors duration-[120ms] motion-reduce:transition-none",
+        selected ? "bg-shell-selected" : "hover:bg-shell-hover",
         usedPlace === "Kaartlagen" && "pl-14"
       )}
     >
@@ -25,7 +28,10 @@ export function BasemapOptionRow(props: {
         <img
           src={BASEMAP_THUMBNAILS[item.id]}
           alt={`${item.label} preview`}
-          className="h-6 w-6 rounded border mr-2 shrink-0 object-cover"
+          className={classNames(
+            "mr-2 h-6 w-6 shrink-0 rounded-control border object-cover",
+            selected ? "border-primary" : "border-border"
+          )}
           draggable={false}
         />
       )}
@@ -34,12 +40,18 @@ export function BasemapOptionRow(props: {
         data-id={item.id}
         type="radio"
         name="basemap"
-        checked={basemap === item.id}
+        checked={selected}
         disabled={!ondergrond}
         onChange={onChange}
-        className="h-[12px] w-[12px] cursor-pointer"
+        className="checkboxClass !h-3 !w-3"
       />
-      <label htmlFor={item.id} className="ml-2 cursor-pointer select-none">
+      <label
+        htmlFor={item.id}
+        className={classNames(
+          "ml-2 cursor-pointer select-none text-sm",
+          selected ? "font-semibold text-shell-selected-text" : "text-shell-text"
+        )}
+      >
         {item.label}
       </label>
     </div>
@@ -53,7 +65,7 @@ export function BasemapOptionsList(props: {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }) {
   return (
-    <div className="space-y-1 pl-4 mt-3">
+    <div className="mt-2 space-y-0.5 pl-2">
       {BASEMAP_OPTIONS.map((item) => (
         <BasemapOptionRow key={item.id} item={item} {...props} />
       ))}

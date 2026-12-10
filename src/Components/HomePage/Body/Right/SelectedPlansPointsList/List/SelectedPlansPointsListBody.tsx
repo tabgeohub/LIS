@@ -30,7 +30,7 @@ export default function SelectedPlansPointsListBody({
   };
 
   return (
-    <div className="divide-y divide-gray-200">
+    <div className="divide-y divide-border">
       {items.map((item) => {
         const isOpen = expandedRowKey === item.key;
 

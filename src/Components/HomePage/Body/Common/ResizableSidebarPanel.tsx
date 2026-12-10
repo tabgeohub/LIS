@@ -3,6 +3,11 @@ import {
   ResizeHandleSide,
   useResizableSidebar,
 } from "Components/HomePage/hooks/layout/useResizableSidebar";
+import {
+  LIS_MOTION_DURATION,
+  LIS_MOTION_DURATION_FAST,
+  lisEase,
+} from "@helpers/motion/lisMotion";
 
 const RESIZE_HANDLE_TITLE = "Versleep om de breedte van het paneel aan te passen";
 
@@ -43,15 +48,22 @@ export default function ResizableSidebarPanel({
             animate={{
               width: sidebarWidthPx,
               opacity: 1,
-              transition: { duration: 0.25 },
+              transition: { duration: LIS_MOTION_DURATION, ease: lisEase },
             }}
-            exit={{ width: 0, opacity: 0, transition: { duration: 0.2 } }}
+            exit={{
+              width: 0,
+              opacity: 0,
+              transition: { duration: LIS_MOTION_DURATION_FAST, ease: lisEase },
+            }}
           >
             {children}
 
             <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label={RESIZE_HANDLE_TITLE}
               onMouseDown={(e) => onResizeMouseDown(e.clientX)}
-              className={`absolute top-0 ${handlePositionClass} h-full w-1 cursor-ew-resize bg-transparent hover:bg-primary/30 transition-colors`}
+              className={`absolute top-0 ${handlePositionClass} z-10 h-full w-1.5 cursor-ew-resize bg-transparent transition-colors duration-theme hover:bg-primary/35 active:bg-primary/50`}
               title={RESIZE_HANDLE_TITLE}
             />
           </motion.div>

@@ -2,11 +2,9 @@ import type { PathPointType } from "hooks/zustand/ui";
 
 function DetailRow(input: { label: string; value: string }) {
   return (
-    <p className="grid grid-cols-2">
-      <span className="text-[12px] text-gray-600">{input.label}</span>
-      <span className="font-semibold text-gray-700 text-[13px]">
-        {input.value}
-      </span>
+    <p className="grid grid-cols-2 gap-x-2 py-0.5">
+      <span className="text-[12px] text-text-muted">{input.label}</span>
+      <span className="text-[13px] font-semibold text-text">{input.value}</span>
     </p>
   );
 }
