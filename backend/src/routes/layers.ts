@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { lstat } from "node:fs/promises";
 import { openVersionedPackage, readCatalog } from "./mapPackageStorage";
 import path from "node:path";
-import { pipeline } from "node:stream/promises";
+import { PackageClientDisconnected, sendMapPackage } from "./mapPackageResponse";
 import { requireSessionAuthWithError } from "../helpers/auth/requireSessionAuth";
 import {
   getSessionRealmRoles,
@@ -146,30 +146,22 @@ router.get<{ sha256?: string; filename?: string }>(["/layers.json", "/packages/:
 
     try {
       const stats = await file.stat();
-      if (!stats.isFile()) {
+      if (!stats.isFile() || !Number.isSafeInteger(stats.size) || stats.size <= 0) {
         reportLayerFailure(res, operation, "LAYER_PACKAGE_MISSING");
         sendLayerError(res, "LAYER_PACKAGE_MISSING");
         return;
       }
-      res.type("application/octet-stream").set("Content-Length", String(stats.size));
-      if (req.method === "HEAD") {
-        res.end();
-        return;
-      }
-
       operation = "stream_package";
-      await pipeline(file.createReadStream({ autoClose: false }), res);
+      await sendMapPackage(req, res, file, stats.size, layer.sha256);
     } finally {
       await file.close();
     }
   } catch (error) {
-    if (operation === "stream_package" && (error as NodeJS.ErrnoException)?.code === "ERR_STREAM_PREMATURE_CLOSE") {
-      return;
-    }
+    if (operation === "stream_package" && error instanceof PackageClientDisconnected) return;
     const code = operation === "validate_catalog" ? "LAYER_CATALOG_INVALID" : "LAYER_STORAGE_UNAVAILABLE";
     reportLayerFailure(res, operation, code, error);
     if (!res.headersSent && !res.destroyed) {
-      res.removeHeader("Content-Length");
+      for (const header of ["Content-Length", "Content-Range", "Accept-Ranges", "ETag", "Content-Type"]) res.removeHeader(header);
       sendLayerError(res, code);
     }
   }
