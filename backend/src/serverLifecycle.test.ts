@@ -77,7 +77,7 @@ function waitForOutput(
 function requestProbe(port: number): Promise<{ statusCode: number; body: string }> {
   return new Promise((resolve, reject) => {
     const req = http.get(
-      `http://127.0.0.1:${port}/api/ios/bootstrap/probe`,
+      `http://127.0.0.1:${port}/`,
       (res) => {
         let body = "";
         res.setEncoding("utf8");
@@ -122,12 +122,7 @@ async function run() {
     await waitForOutput(child, `Server is running on port ${port}`);
     const probe = await requestProbe(port);
     assert.equal(probe.statusCode, 200);
-    assert.deepEqual(JSON.parse(probe.body), {
-      service: "lis-backend",
-      version: 1,
-      status: "ready",
-      scope: "bootstrap-only",
-    });
+    assert.equal(probe.body, "LIS Backend is running!");
   } finally {
     child.kill("SIGTERM");
     const stopped = await waitForExit(child);
@@ -136,7 +131,8 @@ async function run() {
 
   const missingEnvironment = { ...process.env };
   for (const key of Object.keys(requiredEnvironment)) {
-    delete missingEnvironment[key];
+    // An empty variable prevents dotenv from filling it from a developer's .env.
+    missingEnvironment[key] = "";
   }
   const failedStart = startServer({
     ...missingEnvironment,
@@ -145,13 +141,34 @@ async function run() {
     AUTH2_RATE_LIMIT_STORE: "memory",
     NODE_ENV: "test",
   });
-  const failureOutput = await waitForOutput(
-    failedStart,
-    "Missing required environment variables"
-  );
-  const failure = await waitForExit(failedStart);
-  assert.equal(failure.code, 1);
-  assert.equal(failureOutput.includes("server-lifecycle-test-secret"), false);
+  try {
+    const failureOutput = await waitForOutput(
+      failedStart,
+      "Missing required environment variables"
+    );
+    const failure = await waitForExit(failedStart);
+    assert.equal(failure.code, 1);
+    assert.equal(failureOutput.includes("server-lifecycle-test-secret"), false);
+  } finally {
+    if (failedStart.exitCode === null) failedStart.kill("SIGTERM");
+  }
+
+  const missingRedis = startServer({
+    ...process.env,
+    ...requiredEnvironment,
+    PORT: String(port),
+    SESSION_STORE: "redis",
+    REDIS_URL: "",
+    AUTH2_RATE_LIMIT_STORE: "memory",
+    NODE_ENV: "test",
+  });
+  try {
+    const redisFailure = await waitForOutput(missingRedis, "SESSION_STORE=redis requires REDIS_URL");
+    assert.equal((await waitForExit(missingRedis)).code, 1);
+    assert.equal(redisFailure.includes("Server is running"), false);
+  } finally {
+    if (missingRedis.exitCode === null) missingRedis.kill("SIGTERM");
+  }
 }
 
 run()

@@ -36,7 +36,13 @@ Environment:
 
 If the Express cookie expires before Keycloak refresh tokens, the client must log in again even if Keycloak would still accept a refresh.
 
-`/auth2/me` calls `ensureFreshSession`, which can refresh Keycloak tokens while the backend session cookie is still valid.
+/auth2/me can refresh Keycloak tokens while the backend session cookie is still valid. A temporary identity-provider or session-store failure returns HTTP 503 with code `AUTH_TEMPORARILY_UNAVAILABLE` and may include `Retry-After`. The response omits `authenticated`. For an expired or revoked login, the existing HTTP 401 and `authenticated: false` response still apply.
+
+Concurrent renewals share one refresh per session. Redis-backed deployments coordinate across workers through the same Redis database. Refresh updates require the current lease and authentication version. Both logout routes remove the session before revoking its latest refresh token and expire the cookie. The website keeps its redirect response and Auth2 keeps its success response.
+
+Roll all workers together when deploying the guarded store. Older workers can still write session snapshots without checking the authentication version.
+
+An explicit `SESSION_STORE=redis` requires reachable Redis at startup. Local environments that use the default memory store can keep their current configuration.
 
 ## Identity contract v2 — Keycloak-only accounts
 
@@ -87,4 +93,4 @@ create database users automatically. The existing routes are unchanged.
 
 ## Manual testing
 
-See [AUTH2_TEST_MATRIX.md](./AUTH2_TEST_MATRIX.md).
+See [AUTH2_TEST_MATRIX.md](./AUTH2_TEST_MATRIX.md). The `npm run test:auth2-ios-contract` suite exercises two Express workers. Set `LIS_TEST_REDIS_URL` to a disposable Redis instance to run the same suite against the Redis store. The test uses a unique key prefix and removes its keys on completion.

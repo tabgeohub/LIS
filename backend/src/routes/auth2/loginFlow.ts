@@ -10,10 +10,10 @@ import {
 type LoginCredentials = { username: string; password: string; otp?: string };
 
 export async function authenticateLogin(req: Request, credentials: LoginCredentials) {
-  const { client } = await getOidcClientFor(req);
+  const { client, profile } = await getOidcClientFor(req);
   const tokenSet = await attemptPasswordGrant({ client, ...credentials });
   const userInfo = await client.userinfo(tokenSet.access_token!);
-  await persistLoginSession({ req, tokenSet, userInfo });
+  await persistLoginSession({ req, tokenSet, userInfo, profile });
   return {
     username: userInfo.preferred_username || userInfo.email,
     name: userInfo.name,

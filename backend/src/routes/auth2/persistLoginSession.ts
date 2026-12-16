@@ -1,6 +1,6 @@
 import type { Request } from "express";
 import type { TokenSet, UserinfoResponse } from "openid-client";
-import { resolveProfile } from "../auth/authKeycloak/resolveProfile";
+import type { OidcProfile } from "../auth/oidcProfile";
 
 /**
  * Stores auth in the session after login. Regenerates the session id first to
@@ -10,8 +10,9 @@ export async function persistLoginSession(input: {
   req: Request;
   tokenSet: TokenSet;
   userInfo: UserinfoResponse;
+  profile: OidcProfile;
 }): Promise<void> {
-  const { req, tokenSet, userInfo } = input;
+  const { req, tokenSet, userInfo, profile } = input;
 
   await new Promise<void>((resolve, reject) => {
     req.session.regenerate((regenerateError) => {
@@ -24,8 +25,7 @@ export async function persistLoginSession(input: {
         tokenSet,
         userInfo,
       };
-      // @ts-ignore — oidcProfile used by getOidcClientFor on refresh/logout
-      req.session.oidcProfile = resolveProfile(req);
+      req.session.oidcProfile = profile;
 
       req.session.save((saveError) => {
         if (saveError) {
