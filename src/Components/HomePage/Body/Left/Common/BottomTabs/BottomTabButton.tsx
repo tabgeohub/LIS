@@ -17,6 +17,7 @@ export function BottomTabButton(props: {
   iconPath?: string;
   logMessage: string;
   logStep: string;
+  iconOnly?: boolean;
   activeWhen?: (selectedBottomTab: string) => boolean;
 }) {
   const { selectedBottomTab, setSelectedBottomTab } =
@@ -30,6 +31,8 @@ export function BottomTabButton(props: {
     <button
       type="button"
       className={bottomTabButtonClass(isActive)}
+      aria-label={props.iconOnly && typeof props.label === "string" ? props.label : undefined}
+      title={props.iconOnly && typeof props.label === "string" ? props.label : undefined}
       onClick={() => {
         setSelectedBottomTab(props.tabKey);
         logAction({
@@ -43,7 +46,7 @@ export function BottomTabButton(props: {
       ) : props.Icon ? (
         <props.Icon className={bottomTabIconClass} aria-hidden />
       ) : null}
-      <span className={bottomTabLabelClass}>{props.label}</span>
+      {!props.iconOnly && <span className={bottomTabLabelClass}>{props.label}</span>}
     </button>
   );
 }

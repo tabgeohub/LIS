@@ -1,3 +1,4 @@
+import { PanelHelpButton } from "../PanelHelp/PanelHelpButton";
 import {
   panelCloseButtonClass,
   panelSectionHeaderClass,
@@ -17,6 +18,7 @@ export function TabHeaderChrome({
     <div>
       {visible && (
         <div className={panelSectionHeaderClass}>
+          <PanelHelpButton />
           <h4 className={panelSectionTitleClass}>{title}</h4>
           <button
             type="button"

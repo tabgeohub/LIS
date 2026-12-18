@@ -3,6 +3,7 @@ import { useMapViewState } from "hooks/zustand/ui";
 import { useEffect } from "react";
 import useLogAction from "hooks/useLogAction";
 import { ParentItemRow } from "./ParentItemRow";
+import { registerOperationalLayer, resolveOperationalLayer } from "@helpers/ArcGISHelpers/operationalLayerRecovery";
 
 export const LayerItem = ({
   layer,
@@ -48,9 +49,12 @@ export const LayerItem = ({
     const existing = findLayerByTitle(layer.title);
 
     if (checked) {
+      if (existing) registerOperationalLayer(existing);
       // only add if a layer with the same title isn't already on the map
       if (!existing) {
-        map?.add(layer.layer);
+        const currentLayer = resolveOperationalLayer(layer.layer);
+        registerOperationalLayer(currentLayer);
+        map?.add(currentLayer);
 
         logAction({
           message: `User added layer '${layer.title}' to the map`,

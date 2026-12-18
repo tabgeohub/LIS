@@ -7,6 +7,10 @@ export const pages: {
   new?: boolean;
 }[] = [
   {
+    label: content.voorbereiding.creatieBoxLabel,
+    value: "creatie",
+  },
+  {
     label: content.layout.pages.at(0)!,
     value: "voorbereiding",
   },

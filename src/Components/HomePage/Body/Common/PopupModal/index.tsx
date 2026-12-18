@@ -10,6 +10,7 @@ import useLogAction from "hooks/useLogAction";
 import { useAuth } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
 import PanelActionButtons from "Components/Common/PanelActionButtons";
+import { pointActionIcons } from "Components/Common/pointActionIcons";
 
 export default function PopupModal() {
   const logAction = useLogAction();
@@ -41,11 +42,14 @@ export default function PopupModal() {
       {showDetials() && (
         <>
           <PanelActionButtons
-            className="mt-lis-row flex flex-wrap gap-lis-row"
+            appearance="light"
+            layout="stack"
+            className="mt-lis-row flex flex-col gap-1.5"
             actions={[
               {
                 label: editTabs.editPoint,
                 variant: "secondary",
+                iconPath: pointActionIcons.edit,
                 onClick: () => {
                   setSelectedBottomTab("editSelectedPoint");
                   setOpenSideBar(true);
@@ -58,6 +62,7 @@ export default function PopupModal() {
               {
                 label: editTabs.deletePoint,
                 variant: "danger",
+                iconPath: pointActionIcons.delete,
                 onClick: () => {
                   setSelectedBottomTab("deletePoint");
                   setOpenSideBar(true);
@@ -70,6 +75,7 @@ export default function PopupModal() {
               {
                 label: editTabs.viewObservations,
                 variant: "secondary",
+                iconPath: pointActionIcons.observations,
                 onClick: () => {
                   setSelectedBottomTab("viewPlans");
                   setOpenSideBar(true);
@@ -82,6 +88,7 @@ export default function PopupModal() {
               {
                 label: editTabs.addToPlan,
                 variant: "primary",
+                iconPath: pointActionIcons.addToPlan,
                 onClick: () => {
                   setSelectedBottomTab("addToPlan");
                   setOpenSideBar(true);
@@ -97,22 +104,28 @@ export default function PopupModal() {
 
           <div className="my-lis-section h-px w-full bg-border" />
 
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedBottomTab("viewSelectedPointDetails");
-              setSelectedTab("none");
-              setOpenSideBar(true);
+          <PanelActionButtons
+            appearance="light"
+            layout="stack"
+            className="mb-lis-row flex flex-col gap-1.5"
+            actions={[
+              {
+                label: editTabs.viewDetails,
+                variant: "secondary",
+                iconPath: pointActionIcons.details,
+                onClick: () => {
+                  setSelectedBottomTab("viewSelectedPointDetails");
+                  setSelectedTab("none");
+                  setOpenSideBar(true);
 
-              logAction({
-                message: "User clicked 'Toon objectdetails' button",
-                step: "Pop-up Point Modal",
-              });
-            }}
-            className="secondary-button mb-lis-row w-full"
-          >
-            {editTabs.viewDetails}
-          </button>
+                  logAction({
+                    message: "User clicked 'Toon objectdetails' button",
+                    step: "Pop-up Point Modal",
+                  });
+                },
+              },
+            ]}
+          />
         </>
       )}
 

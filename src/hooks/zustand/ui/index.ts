@@ -18,6 +18,7 @@ export { useOpenResultTab } from "./showResultTab";
 export { useOpenSearchedTab } from "./showSearchedTab";
 export { useStarredAll } from "./starredAll";
 export { useSelectedBottomTabState } from "./selectedBottomTabState";
+export { usePanelHelpState } from "./panelHelpState";
 export { usePathPointState } from "./pathPointState";
 export type { PathPointType } from "./pathPointState";
 export { useHoveredGraphicState } from "./hoveredGraphic";

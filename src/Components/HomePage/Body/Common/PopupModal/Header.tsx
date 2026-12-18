@@ -13,7 +13,7 @@ export default function Header({
   const handleClose = useHandleClosePopUp();
 
   return (
-    <div className={`${mapPopupHeaderClass} -mx-4 mb-lis-row px-lis-section`}>
+    <div className={`${mapPopupHeaderClass} -mx-lis-section mb-lis-row rounded-t-panel`}>
       <p className="min-w-0 flex-1 truncate text-base font-semibold text-text">
         {clickedPoint.id !== 0 && clickedPoint.omschrijving}
       </p>

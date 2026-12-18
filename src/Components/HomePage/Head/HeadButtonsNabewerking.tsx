@@ -10,6 +10,7 @@ import CommonTabBtn from "./Common/CommonTabBtn";
 import RibbonGroup from "./Common/RibbonGroup";
 import { ribbonRowClass } from "./Common/ribbonStyles";
 import { useContent } from "hooks/useContent";
+import { leaveViewPlanForNavigation } from "Components/Voorbereiding/ViewPlan/useViewPlanLeaveGuard";
 
 export default function HeadButtonsNabewerking() {
   const { setSelectedTab } = useTabState();
@@ -37,6 +38,7 @@ export default function HeadButtonsNabewerking() {
             item={item}
             onClick={() => {
               if (!item.disabled) {
+                if (!leaveViewPlanForNavigation()) return;
                 handleClose();
                 reset();
                 setSelectedTab(item.id);

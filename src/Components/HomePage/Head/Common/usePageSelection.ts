@@ -6,6 +6,7 @@ import { useTimesliderState } from "hooks/zustand/ui";
 import { clearRightListHover, removeTimesliderHighlights } from "@helpers/timeslider";
 import useLogAction from "hooks/useLogAction";
 import { PageType } from "Types";
+import { leaveViewPlanForNavigation } from "Components/Voorbereiding/ViewPlan/useViewPlanLeaveGuard";
 
 export function usePageSelection() {
   const tabs = useTabState();
@@ -26,6 +27,7 @@ export function usePageSelection() {
   };
 
   const selectPage = (page: PageType, label: string) => {
+    if (page === "timeslider" && !leaveViewPlanForNavigation()) return;
     if (tabs.selectedPage === "timeslider" && page !== "timeslider") {
       leaveTimeslider();
     }

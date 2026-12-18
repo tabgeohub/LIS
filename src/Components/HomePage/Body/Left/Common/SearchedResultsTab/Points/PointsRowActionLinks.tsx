@@ -1,4 +1,5 @@
 import PanelActionButtons from "Components/Common/PanelActionButtons";
+import { pointActionIcons } from "Components/Common/pointActionIcons";
 import { useContent } from "hooks/useContent";
 
 export function PointsRowActionLinks(props: {
@@ -10,11 +11,32 @@ export function PointsRowActionLinks(props: {
   const tabs = useContent().bottomSection.editPointTabs;
   return (
     <PanelActionButtons
+      appearance="light"
       actions={[
-        { label: tabs.editPoint, onClick: props.onEdit },
-        { label: tabs.deletePoint, onClick: props.onDelete, variant: "danger" },
-        { label: tabs.viewObservations, onClick: props.onViewPlans },
-        { label: tabs.addToPlan, onClick: props.onAddToPlan },
+        {
+          label: tabs.editPoint,
+          onClick: props.onEdit,
+          variant: "secondary",
+          iconPath: pointActionIcons.edit,
+        },
+        {
+          label: tabs.deletePoint,
+          onClick: props.onDelete,
+          variant: "danger",
+          iconPath: pointActionIcons.delete,
+        },
+        {
+          label: tabs.viewObservations,
+          onClick: props.onViewPlans,
+          variant: "secondary",
+          iconPath: pointActionIcons.observations,
+        },
+        {
+          label: tabs.addToPlan,
+          onClick: props.onAddToPlan,
+          variant: "primary",
+          iconPath: pointActionIcons.addToPlan,
+        },
       ]}
     />
   );

@@ -9,7 +9,7 @@ export function FiltersSectionFields(props: { userRole: string }) {
   const f = useFilterState();
 
   return (
-    <div className="mt-5 space-y-3">
+    <div className="space-y-lis-section">
       <FiltersSectionCoreFields userRole={props.userRole} />
       <PeriodeComp van={f.van} setVan={f.setVan} tot={f.tot} setTot={f.setTot} />
       <FilterSelect

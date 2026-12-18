@@ -11,10 +11,12 @@ import {
 } from "./lisIconRegistry";
 import LisIcon from "./LisIcon";
 import { classNames } from "helpers/dom/classNames";
+import { compactRibbonLabel } from "./ribbonCompactLabels";
 
 export type RibbonToolItem = {
   id: string;
   label: string;
+  compactLabel?: string;
   /** react-icons glyph kept as a fallback when no local SVG is registered. */
   icon?: IconType;
   iconSrc?: string;
@@ -44,6 +46,7 @@ export default function RibbonToolBtn({
   const danger = isDestructiveRibbonTool(item.id);
   const pressed = persistent && selected && !disabled;
   const Icon = item.icon;
+  const compactLabel = item.compactLabel ?? compactRibbonLabel(item.id);
   const relativePath =
     item.iconSrc?.replace(/^\/tabs-icons\//, "") ??
     lisIconRelativePathForId(item.id);
@@ -73,7 +76,7 @@ export default function RibbonToolBtn({
       {...(persistent ? { "aria-pressed": pressed } : {})}
     >
       {relativePath ? (
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+        <span className="lis-ribbon-icon-frame flex h-6 w-6 shrink-0 items-center justify-center">
           <LisIcon
             relativePath={relativePath}
             disabled={disabled}
@@ -89,7 +92,14 @@ export default function RibbonToolBtn({
           aria-hidden
         />
       ) : null}
-      <span className={ribbonToolLabelClass}>{item.label}</span>
+      <span className={ribbonToolLabelClass} aria-hidden="true">
+        {compactLabel && compactLabel !== item.label ? (
+          <>
+            <span className="lis-ribbon-label-full">{item.label}</span>
+            <span className="lis-ribbon-label-short">{compactLabel}</span>
+          </>
+        ) : item.label}
+      </span>
       {item.new ? <span className={ribbonNewBadgeClass}>new</span> : null}
     </button>
   );

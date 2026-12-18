@@ -5,6 +5,8 @@ import { useContent } from "hooks/useContent";
 import { useResetPointFilters } from "hooks/features/useResetPointFilters";
 import RibbonGroup from "./RibbonGroup";
 import RibbonToolBtn from "./RibbonToolBtn";
+import { compactRibbonLabel } from "./ribbonCompactLabels";
+import { leaveViewPlanForNavigation } from "Components/Voorbereiding/ViewPlan/useViewPlanLeaveGuard";
 
 export default function FilterTabs() {
   const { selectedTab, setSelectedTab } = useTabState();
@@ -26,10 +28,12 @@ export default function FilterTabs() {
         item={{
           id: "aandachtspuntenFilteren",
           label: content.layout.filterSection.filterBtnTab,
+          compactLabel: compactRibbonLabel("aandachtspuntenFilteren"),
           disabled: loggedOut,
         }}
         selected={selectedTab === "aandachtspuntenFilteren"}
         onClick={() => {
+          if (!leaveViewPlanForNavigation()) return;
           setSelectedTab("aandachtspuntenFilteren");
           setOpenSideBar(true);
         }}

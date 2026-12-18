@@ -1,7 +1,7 @@
 import { useConstSelectOptions } from "hooks/consts/useConstSelectOptions";
 import { useAuth } from "hooks/zustand/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import LogoutModal from "./LogoutModal";
 import { useLocation } from "react-router-dom";
 import useLogAction from "hooks/useLogAction";
@@ -40,9 +40,11 @@ function MenuLink({
 export default function UserList({
   isOpen,
   setIsOpen,
+  triggerRef,
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
+  triggerRef?: RefObject<HTMLButtonElement | null>;
 }) {
   const logAction = useLogAction();
 
@@ -64,12 +66,21 @@ export default function UserList({
       }
     }
 
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setIsOpen(false);
+      triggerRef?.current?.focus();
+    }
+
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleEscape);
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
@@ -92,6 +103,7 @@ export default function UserList({
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          key="user-menu"
           {...lisFade}
           onClick={() => setIsOpen(false)}
           className="fixed inset-0 z-20 grid cursor-pointer place-items-center p-8"
@@ -159,6 +171,7 @@ export default function UserList({
       )}
 
       <LogoutModal
+        key="logout-modal"
         setOpenList={setIsOpen}
         isOpen={openLogoutModal}
         setIsOpen={setOpenLogoutModal}

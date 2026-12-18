@@ -9,10 +9,10 @@ export default function KaartLegend() {
   return (
     <>
       {selectedBottomTab === "Kaartlagenlijst" && (
-        <div className="h-[93%]">
+        <div className="flex h-full min-h-0 flex-col">
           <Head />
 
-          <div className="h-full overflow-y-scroll thin-scrollbar overflow-x-hidden">
+          <div className="min-h-0 flex-1 overflow-y-auto thin-scrollbar overflow-x-hidden">
             <LayersList />
 
             <BasemapsList />

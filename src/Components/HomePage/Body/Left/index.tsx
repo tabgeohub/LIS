@@ -78,10 +78,10 @@ export default function Left({
         <>
           {selectedTab !== "aandachtspuntenFilteren" && (
             <>
-              <SelectedPointTabs />
-
               {selectedTab !== "bevragen" && <TabHeader />}
 
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+              <SelectedPointTabs />
               {selectedBottomTab !== "Kaartlagenlijst" &&
                 selectedBottomTab !== "viewSelectedPointDetails" &&
                 selectedBottomTab !== "editSelectedPoint" &&
@@ -91,28 +91,39 @@ export default function Left({
                 selectedBottomTab !== "addToPlan" &&
                 selectedBottomTab !== "result" &&
                 selectedBottomTab !== "searched" && (
-                  <>
-                    <div className="h-[100%]">
-                      {ContentComponent && (
-                        <ContentComponent
-                          vluchtnummer={vluchtnummer}
-                          setVluchtnummer={setVluchtnummer}
-                          basemapString={selectedBasemap}
-                        />
-                      )}
-                    </div>
-                  </>
+                  <div className="min-h-0 flex-1 overflow-hidden">
+                    {ContentComponent && (
+                      <ContentComponent
+                        vluchtnummer={vluchtnummer}
+                        setVluchtnummer={setVluchtnummer}
+                        basemapString={selectedBasemap}
+                      />
+                    )}
+                  </div>
                 )}
 
-              {selectedBottomTab === "result" && <ResultTab />}
+              {selectedBottomTab === "result" && (
+                <div className="min-h-0 flex-1 overflow-y-auto thin-scrollbar">
+                  <ResultTab />
+                </div>
+              )}
 
-              {selectedBottomTab === "searched" && <SearchedResultsTab />}
+              {selectedBottomTab === "searched" && (
+                <div className="min-h-0 flex-1 overflow-y-auto thin-scrollbar">
+                  <SearchedResultsTab />
+                </div>
+              )}
 
               <KaartLegend />
+              </div>
             </>
           )}
 
-          {selectedTab === "aandachtspuntenFilteren" && <FiltersSection />}
+          {selectedTab === "aandachtspuntenFilteren" && (
+            <div className="flex min-h-0 flex-1 flex-col">
+              <FiltersSection />
+            </div>
+          )}
         </>
       )}
     </Layout>

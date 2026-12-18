@@ -14,7 +14,7 @@ export const useTabState = create<{
   selectedTab: "none",
   setSelectedTab: (tab: TabType) => set({ selectedTab: tab }),
 
-  selectedPage: "voorbereiding",
+  selectedPage: "creatie",
   setSelectedPage: (selectedPage: PageType) => set({ selectedPage }),
 
   openBevragen: false,

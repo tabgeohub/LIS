@@ -29,7 +29,8 @@ function PopupDetails(input: {
   return (
     <motion.div
       {...lisFadeRight}
-      className={`absolute right-4 top-4 z-50 min-w-[220px] ${mapFloatingPanelClass}`}
+      style={{ overflowY: "auto" }}
+      className={`absolute right-14 top-3 z-50 w-[220px] max-w-[calc(100%-4.5rem)] max-h-[calc(100%-1rem)] overflow-y-auto ${mapFloatingPanelClass}`}
     >
       <PopupDetailsHeader onClose={input.onClose} />
       <div className="px-3 pb-3">

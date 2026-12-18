@@ -169,6 +169,60 @@ code {
     disabled:cursor-not-allowed disabled:opacity-[0.45];
 }
 
+/* Light panel/popup actions: outline and icon, no solid fill */
+.panel-action {
+  @apply inline-flex min-h-[34px] items-center justify-start gap-2 rounded-control border border-border bg-white px-2.5 py-1.5 text-left text-[12px] font-medium leading-4 text-text
+    transition-colors duration-theme ease-theme
+    hover:border-primary/30 hover:bg-primary-muted hover:text-primary
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
+    disabled:cursor-not-allowed disabled:opacity-[0.45];
+}
+
+.panel-action--primary {
+  @apply border-primary/25 bg-primary-muted text-shell-selected-text
+    hover:border-primary/40 hover:bg-shell-hover hover:text-primary-dark;
+}
+
+.panel-action--danger {
+  @apply border-danger/20 bg-white text-danger
+    hover:border-danger/35 hover:bg-danger/5 hover:text-danger;
+}
+
+/* Text-link row actions — no bordered box, for dense list rows */
+.panel-action-link {
+  @apply inline-flex items-center gap-1 rounded-control px-1 py-0.5 text-[12px] font-medium leading-4
+    transition-colors duration-theme ease-theme
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
+    disabled:cursor-not-allowed disabled:opacity-[0.45];
+}
+
+.panel-action-link--primary,
+.panel-action-link--secondary {
+  @apply text-primary hover:bg-primary-muted hover:text-primary-dark;
+}
+
+.panel-action-link--danger {
+  @apply text-danger hover:bg-danger/5;
+}
+
+/* Mask LIS bitmaps so link icons follow the button text color (e.g. red delete). */
+.panel-action-link .lis-icon-color {
+  display: none;
+}
+
+.panel-action-link .lis-icon-forced {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
 .react-datepicker-wrapper {
   width: 100% !important;
 }
@@ -400,8 +454,8 @@ code {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 @media (max-width: 1280px) {
@@ -455,9 +509,13 @@ code {
   outline-offset: 2px;
 }
 
-.lis-chrome-icon-btn[aria-expanded="true"] {
+.lis-chrome-icon-btn[aria-expanded="true"]:not(.lis-panel-toggle) {
   border-color: var(--lis-primary);
   background: var(--lis-shell-selected);
+}
+
+.lis-panel-toggle {
+  color: var(--lis-shell-label);
 }
 
 .lis-ribbon-scroll {
@@ -480,49 +538,37 @@ code {
 
 /* Existing ArcGIS zoom. Offset clears the side-panel toggle. */
 .mapView .esri-ui-top-left {
-  top: 48px;
+  top: 50px;
   left: 8px;
 }
 
-.mapView .esri-zoom.esri-widget {
+.mapView .esri-ui .esri-zoom.esri-widget {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  background: transparent;
+  overflow: hidden;
+  border: 1px solid var(--lis-shell-border);
+  border-radius: 6px;
+  background: #fff;
   box-shadow: none;
 }
 
-.mapView .esri-zoom .esri-widget--button {
+.mapView .esri-zoom calcite-button.esri-widget--button {
   width: 36px;
   height: 36px;
   margin: 0;
-  border: 1px solid var(--lis-shell-border);
-  border-radius: 6px;
-  background-color: #fff;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: var(--lis-map-icon-size) var(--lis-map-icon-size);
+  --calcite-button-background-color: #fff;
+  --calcite-button-border-color: transparent;
+  --calcite-button-corner-radius: 0;
+  --calcite-button-icon-color: var(--lis-shell-label);
+  --calcite-button-text-color: var(--lis-shell-label);
 }
 
-.mapView .esri-zoom .esri-widget--button:first-child {
-  background-image: url("/tabs-icons/map-controls/map-zoom-in.svg");
+.mapView .esri-zoom calcite-button.esri-widget--button + calcite-button.esri-widget--button {
+  border-top: 1px solid var(--lis-shell-border);
 }
 
-.mapView .esri-zoom .esri-widget--button:last-child {
-  background-image: url("/tabs-icons/map-controls/map-zoom-out.svg");
-}
-
-.mapView .esri-zoom .esri-widget--button > * {
-  opacity: 0;
-}
-
-.mapView .esri-zoom .esri-widget--button:hover {
-  background-color: var(--lis-shell-control-hover);
-}
-
-.mapView .esri-zoom .esri-widget--button:focus-visible {
-  outline: 2px solid #0d2e73;
-  outline-offset: 2px;
+.mapView .esri-zoom calcite-button.esri-widget--button:hover {
+  --calcite-button-background-color: var(--lis-shell-control-hover);
 }
 
 .mapView .esri-attribution {
@@ -537,4 +583,121 @@ code {
 .esri-view-surface * {
   scroll-margin: 0;
   scroll-padding: 0;
+}
+
+/* Compact ribbons use a single command row. Keep group names for screen readers. */
+.lis-compact-ribbon [role="group"] > p {
+  @apply sr-only;
+}
+
+.lis-compact-ribbon [role="group"] {
+  padding: 6px;
+}
+
+.lis-compact-ribbon .lis-ribbon-tool {
+  width: auto;
+  height: 36px;
+  flex-direction: row;
+  padding-inline: 9px;
+  gap: 5px;
+  color: var(--lis-shell-label);
+}
+
+.lis-compact-ribbon .lis-ribbon-tool:disabled {
+  color: var(--lis-shell-disabled);
+}
+
+.lis-compact-ribbon .lis-ribbon-tool[aria-pressed="true"] {
+  color: var(--lis-shell-selected-text);
+  border-color: transparent;
+}
+
+.lis-compact-ribbon .lis-ribbon-label {
+  display: block;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.lis-compact-ribbon .lis-ribbon-icon {
+  --lis-ribbon-icon-size: 18px;
+}
+
+.lis-ribbon-label-short {
+  display: none;
+}
+
+/* Scope to ribbon content so exiting Voorbereiding keeps compact labels during page switch. */
+@media (max-width: 1820px) {
+  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-label-full {
+    display: none;
+  }
+
+  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-label-short {
+    display: inline;
+  }
+
+  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-tool {
+    padding-inline: 5px;
+  }
+
+  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-icon-frame {
+    width: 18px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .lis-compact-ribbon [data-ribbon-page="voorbereiding"]
+    :is([data-ribbon-action="aandachtspuntenFilteren"], [data-ribbon-action="herstelFilter"]) .lis-ribbon-label {
+    display: none;
+  }
+}
+
+@media (max-width: 1210px) {
+  [data-ribbon-page="voorbereiding"] :is([data-ribbon-action="viewPlan"], [data-ribbon-action="templateFlights"]) .lis-ribbon-label {
+    display: none;
+  }
+}
+
+@media (max-width: 970px) {
+  [data-ribbon-page="voorbereiding"] :is([data-ribbon-action="addPoint"], [data-ribbon-action="reuseFlightPlan"]) .lis-ribbon-label {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .lis-compact-ribbon :is([data-ribbon-action="aandachtspuntenFilteren"], [data-ribbon-action="herstelFilter"]) .lis-ribbon-label {
+    display: none;
+  }
+
+  .lis-compact-ribbon .lis-ribbon-tool {
+    padding-inline: 6px;
+  }
+}
+
+.point-menu-item {
+  @apply flex min-h-9 w-full items-center gap-2 rounded-md px-2 py-2 text-left;
+}
+
+.point-menu-item[data-focus] {
+  @apply bg-slate-100;
+}
+
+.flight-plan-list {
+  @apply flex flex-col gap-2 bg-slate-50 p-2;
+}
+
+.flight-plan-card {
+  @apply flex min-w-0 shrink-0 items-start rounded-lg border border-slate-200 bg-white transition-colors motion-reduce:transition-none;
+}
+
+.flight-plan-card:hover {
+  @apply border-blue-300 bg-blue-50/40;
+}
+
+.flight-plan-card[data-selected="true"] {
+  @apply border-primary bg-blue-50;
+}
+
+.flight-plan-card:has(> input:focus-visible) {
+  @apply outline outline-2 outline-offset-1 outline-primary;
 }

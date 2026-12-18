@@ -21,8 +21,9 @@ describe("lis icon registry", () => {
     }
   });
 
-  it("maps the four navigation tabs in registry order", () => {
+  it("maps the five navigation tabs in registry order", () => {
     expect(Object.keys(LIS_PAGE_ICONS)).toEqual([
+      "creatie",
       "voorbereiding",
       "nabewerking",
       "tools",

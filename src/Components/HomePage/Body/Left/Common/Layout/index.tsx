@@ -19,7 +19,7 @@ export default function Layout({
     <ResizableSidebarPanel
       visible={openSideBar}
       bodyStyle={bodyStyle}
-      wrapperClassName="relative"
+      wrapperClassName="relative flex min-h-0 flex-col"
       panelClassName={leftPanelShellClass}
       handleSide="right"
       initialWidthRatio={0.3}

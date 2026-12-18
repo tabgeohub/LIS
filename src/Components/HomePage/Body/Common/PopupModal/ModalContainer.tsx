@@ -14,7 +14,7 @@ export default function ModalContainer({
         <motion.div {...lisFade}>
           <motion.div
             onClick={(e) => e.stopPropagation()}
-            className="absolute left-10 top-2 z-10 min-w-[350px] max-w-[450px] overflow-hidden rounded-panel border border-border bg-white px-lis-section py-lis-row text-text shadow-jubilation transition-colors duration-theme"
+            className="absolute left-2 right-2 top-2 z-10 max-h-[calc(100%-1rem)] max-w-[450px] overflow-y-auto rounded-panel border border-border bg-white px-lis-section pb-lis-row text-text shadow-jubilation transition-colors duration-theme"
           >
             {children}
           </motion.div>

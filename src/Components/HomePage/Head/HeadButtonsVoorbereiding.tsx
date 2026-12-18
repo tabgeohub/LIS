@@ -11,8 +11,18 @@ import CommonTabBtn from "./Common/CommonTabBtn";
 import RibbonGroup from "./Common/RibbonGroup";
 import { ribbonRowClass } from "./Common/ribbonStyles";
 import { useContent } from "hooks/useContent";
+import { leaveViewPlanForNavigation } from "Components/Voorbereiding/ViewPlan/useViewPlanLeaveGuard";
 
-export default function HeadButtonsVoorbereiding() {
+const creationTabs = voorbereidingTabs.filter(
+  ({ id }) => id === "enrichedAddPoint" || id === "tekengereedschap"
+);
+const planningTabs = voorbereidingTabs.filter((item) => !creationTabs.includes(item));
+
+export default function HeadButtonsVoorbereiding({
+  page,
+}: {
+  page: "creatie" | "voorbereiding";
+}) {
   const { setSelectedTab } = useTabState();
   const { setOpenSideBar } = useOpeSideBarState();
   const { user } = useAuth();
@@ -24,12 +34,13 @@ export default function HeadButtonsVoorbereiding() {
   const reset = useResetTabs();
 
   const content = useContent();
-
-  const primaryPairTabs = voorbereidingTabs.slice(0, 2);
-  const restVoorbereidingTabs = voorbereidingTabs.slice(2);
+  const isCreation = page === "creatie";
+  const items = isCreation ? creationTabs : planningTabs;
+  const label = isCreation ? content.voorbereiding.creatieBoxLabel : content.voorbereiding.label;
 
   const handleVoorbereidingTabClick = (item: (typeof voorbereidingTabs)[0]) => {
     if (!item.disabled && user.user_id !== 0) {
+      if (!leaveViewPlanForNavigation()) return;
       reset();
       handleClose();
       setSelectedTab(item.id);
@@ -42,19 +53,9 @@ export default function HeadButtonsVoorbereiding() {
   };
 
   return (
-    <div className={ribbonRowClass}>
-      <RibbonGroup label={content.voorbereiding.creatieBoxLabel}>
-        {primaryPairTabs.map((item) => (
-          <CommonTabBtn
-            key={item.id}
-            item={item}
-            onClick={() => handleVoorbereidingTabClick(item)}
-          />
-        ))}
-      </RibbonGroup>
-
-      <RibbonGroup label={content.voorbereiding.label}>
-        {restVoorbereidingTabs.map((item) => (
+    <div className={ribbonRowClass} data-ribbon-page={page}>
+      <RibbonGroup label={label}>
+        {items.map((item) => (
           <CommonTabBtn
             key={item.id}
             item={item}

@@ -12,32 +12,26 @@ export default function PeriodeComp({
   setTot: (value: string) => void;
 }) {
   return (
-    <div className="relative rounded border border-gray-600 p-2">
-      <p className="absolute bg-white labelClass -top-3 left-4 text-[12px] px-0.5">
+    <fieldset className="space-y-lis-row rounded-control border border-border bg-surface px-lis-section py-lis-section">
+      <legend className="px-1 text-xs font-semibold tracking-wide text-text-muted">
         Periode
-      </p>
-
-      <div className="space-y-2 my-3">
-        <div className="border border-gray-600 rounded p-0.5">
-          <FilterInput
-            minToday={false}
-            label="Van"
-            value={van}
-            setValue={setVan}
-            type="date"
-          />
-        </div>
-
-        <div className="border border-gray-600 rounded p-0.5">
-          <FilterInput
-            label="Tot"
-            minToday={false}
-            value={tot}
-            setValue={setTot}
-            type="date"
-          />
-        </div>
-      </div>
-    </div>
+      </legend>
+      <FilterInput
+        minToday={false}
+        label="Van"
+        value={van}
+        setValue={setVan}
+        type="date"
+        inputClassName="w-full"
+      />
+      <FilterInput
+        minToday={false}
+        label="Tot"
+        value={tot}
+        setValue={setTot}
+        type="date"
+        inputClassName="w-full"
+      />
+    </fieldset>
   );
 }

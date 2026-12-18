@@ -12,11 +12,30 @@ export function FiltersSectionCoreFields(props: { userRole: string }) {
   const c = useContent().layout.filterSection;
   const f = useFilterState();
   return (
-    <>
-      <FilterInput label={c.naamAandachtspunt} value={f.naamAandachtspunt} setValue={f.setNaamAandachtspunt} />
-      <FilterSelect label={c.regio} value={f.regio} setValue={f.setRegio} options={mapRegiosForUserRole(regios, props.userRole)} />
-      <FilterSelect label={c.activiteit} value={f.activiteit} setValue={f.setActiviteit} options={activities} />
-      <FilterSelect label={c.organisatie} value={f.organisatie} setValue={f.setOrganisatie} options={organizations} />
-    </>
+    <div className="space-y-lis-section">
+      <FilterInput
+        label={c.naamAandachtspunt}
+        value={f.naamAandachtspunt}
+        setValue={f.setNaamAandachtspunt}
+      />
+      <FilterSelect
+        label={c.regio}
+        value={f.regio}
+        setValue={f.setRegio}
+        options={mapRegiosForUserRole(regios, props.userRole)}
+      />
+      <FilterSelect
+        label={c.activiteit}
+        value={f.activiteit}
+        setValue={f.setActiviteit}
+        options={activities}
+      />
+      <FilterSelect
+        label={c.organisatie}
+        value={f.organisatie}
+        setValue={f.setOrganisatie}
+        options={organizations}
+      />
+    </div>
   );
 }

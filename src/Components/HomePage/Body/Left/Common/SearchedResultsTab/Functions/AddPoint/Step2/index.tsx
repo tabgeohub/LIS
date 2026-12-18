@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Buttons from "./Buttons";
 import { EnrichedPointType, FlightPlanType } from "Types";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function Step2({
   setStep,
@@ -18,6 +19,7 @@ export default function Step2({
   const [filteredPlans, setFilteredPlans] =
     useState<FlightPlanType[]>(flightPlansData);
   const [selectedPlan, setSelectedPlan] = useState<FlightPlanType>();
+  usePanelHelp("Selecteer een vluchtplan");
 
   useEffect(() => {
     setFilteredPlans(
@@ -28,7 +30,6 @@ export default function Step2({
   return (
     <div>
       <div className="mt-2 px-2 pb-2 border-b-[2px] border-gray-100">
-        <div className="text-sm text-gray-500">Selecteer een vluchtplan</div>
         <input
           className="text-[10px] text-gray-500 border-[2px] border-gray-300 rounded-md px-2 py-1 w-full"
           type="text"

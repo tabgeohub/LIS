@@ -11,7 +11,7 @@ export default function HoveredPointPopup() {
       {hovered && (
         <motion.div
           {...lisFadeRight}
-          className={`absolute right-3 top-3 z-[10001] ${mapHoverChipClass}`}
+          className={`absolute right-14 top-3 z-[10001] ${mapHoverChipClass}`}
         >
           <p className="text-xs text-text-muted">
             {hovered.point?.type === "geometry"

@@ -12,10 +12,23 @@ import {
   mapPopupHeaderClass,
 } from "../../MapViewComp/mapChromeStyles";
 import { lisFadeUp } from "@helpers/motion/lisMotion";
+import { useMapViewState } from "hooks/zustand/ui";
 
 export default function FeatureLayerPopup() {
   const { popupData, closePopup } = useFeatureLayerPopup();
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const mapView = useMapViewState((state) => state.mapView);
+  const [bounds, setBounds] = useState({ width: 400, height: 500 });
+
+  useEffect(() => {
+    const container = mapView?.container;
+    if (!(container instanceof HTMLElement)) return;
+    const update = () => setBounds({ width: container.clientWidth, height: container.clientHeight });
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    update();
+    return () => observer.disconnect();
+  }, [mapView]);
 
   useEffect(() => {
     if (!popupData) return;
@@ -33,10 +46,12 @@ export default function FeatureLayerPopup() {
     <AnimatePresence>
       <motion.div
         {...lisFadeUp}
-        className={`absolute z-[10000] flex max-h-[500px] min-w-[300px] max-w-[400px] flex-col ${mapFloatingPanelClass}`}
+        className={`absolute z-[10000] flex flex-col ${mapFloatingPanelClass}`}
         style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
+          width: Math.min(400, Math.max(0, bounds.width - 16)),
+          maxHeight: Math.max(0, bounds.height - 16),
+          left: Math.max(8, Math.min(position.x, bounds.width - Math.min(400, Math.max(0, bounds.width - 16)) - 8)),
+          top: Math.max(8, Math.min(position.y, bounds.height - 56)),
         }}
         onClick={(e) => e.stopPropagation()}
       >

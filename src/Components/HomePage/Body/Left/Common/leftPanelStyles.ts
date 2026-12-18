@@ -3,22 +3,22 @@ import { classNames } from "helpers/dom/classNames";
 /** Left/right drawer chrome — iOS panel/rail surfaces, desktop sidebar density. */
 
 export const leftPanelShellClass =
-  "relative !h-[91%] overflow-hidden border-r border-border bg-white";
+  "relative flex min-h-0 flex-1 flex-col overflow-hidden border-r border-border bg-white";
 
 export const leftPanelFooterClass =
-  "absolute bottom-0 left-0 flex w-full !h-[8%] items-stretch border-t border-border bg-surface-sunken";
+  "flex h-12 w-full shrink-0 items-stretch overflow-x-auto border-t border-border bg-surface-sunken";
 
 export const rightPanelShellClass =
-  "relative !h-full overflow-hidden border-l border-border bg-white shadow-sm";
+  "relative flex min-h-0 flex-1 flex-col overflow-hidden border-l border-border bg-white shadow-sm";
 
 export const panelSectionHeaderClass =
-  "relative flex min-h-[48px] items-center justify-center border-b border-shell-border bg-shell-ribbon px-10 py-2";
+  "relative z-20 flex min-h-[36px] items-center justify-center border-b border-shell-border bg-shell-ribbon px-10 py-1";
 
 /** Default padding for scrollable panel body content under the header rail. */
 export const panelBodyClass = "space-y-lis-section p-lis-section";
 
 export const panelSectionTitleClass =
-  "truncate text-lg font-semibold leading-6 text-shell-text";
+  "truncate text-xs font-semibold leading-4 text-shell-text";
 
 export const panelSectionDividerClass =
   "mt-2 h-px w-full bg-border";

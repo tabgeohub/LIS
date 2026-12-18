@@ -14,6 +14,7 @@ import RibbonGroup from "./Common/RibbonGroup";
 import { ribbonRowClass } from "./Common/ribbonStyles";
 import { useContent } from "hooks/useContent";
 import { handleToolsTabClick } from "./handleToolsTabClick";
+import { leaveViewPlanForNavigation } from "Components/Voorbereiding/ViewPlan/useViewPlanLeaveGuard";
 
 export default function HeadButtonsTools() {
   const { setSelectedTab, setOpenBevragen } = useTabState();
@@ -34,6 +35,7 @@ export default function HeadButtonsTools() {
           <CommonTabBtn
             key={item.id}
             onClick={() => {
+              if (!leaveViewPlanForNavigation()) return;
               handleClose();
               reset();
               handleToolsTabClick({

@@ -40,8 +40,8 @@ export default function HeadButtonsTimeslider() {
   });
 
   return (
-    <div className="flex w-full items-center px-3">
-      <div className="flex min-h-[76px] w-full items-center px-2 py-1">
+    <div className="flex h-[108px] w-full items-center px-3">
+      <div className="flex h-full w-full items-center px-2 py-1">
         <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <TimesliderDateField
             variant="from"

@@ -7,12 +7,15 @@ import { useResetFeatures } from "hooks/features/useResetFeatures";
 import { useResetPointFilters } from "hooks/features/useResetPointFilters";
 import { handleTabHeaderClose } from "./handleTabHeaderClose";
 import { resolveTabHeaderText } from "./resolveTabHeaderText";
+import { canLeaveViewPlan } from "Components/Voorbereiding/ViewPlan/useViewPlanLeaveGuard";
+import { useOpenTable } from "hooks/zustand/ui";
 
 export function useTabHeaderModel() {
   const { selectedTab, setSelectedTab } = useTabState();
   const { graphicsLayerHover, graphicsLayer, yellowGraphicsLayer } =
     useMapViewState();
-  const { setSelectedIndex } = useViewPlanState();
+  const { setSelectedIndex, setSelectedPlan, setStep } = useViewPlanState();
+  const { setOpenTable, setPointsTable, setGeometriesTable } = useOpenTable();
   const { resetFeatures } = useResetFeatures();
   const { resetPointFilters } = useResetPointFilters();
   const content = useContent();
@@ -24,7 +27,15 @@ export function useTabHeaderModel() {
       selectedBottomTab !== "result" &&
       selectedBottomTab !== "searched",
     title: resolveTabHeaderText(selectedTab, content),
-    onClose: () =>
+    onClose: () => {
+      if (selectedTab === "viewPlan" && !canLeaveViewPlan()) return;
+      if (selectedTab === "viewPlan") {
+        setOpenTable(false);
+        setPointsTable([]);
+        setGeometriesTable([]);
+        setSelectedPlan(null);
+        setStep(1);
+      }
       handleTabHeaderClose({
         selectedTab,
         setSelectedTab,
@@ -34,6 +45,7 @@ export function useTabHeaderModel() {
         graphicsLayer,
         graphicsLayerHover,
         yellowGraphicsLayer,
-      }),
+      });
+    },
   };
 }

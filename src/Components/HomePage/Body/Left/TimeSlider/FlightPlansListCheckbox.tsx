@@ -1,4 +1,3 @@
-import { LuWaypoints } from "react-icons/lu";
 import FlightPlanSummary from "Components/Common/FlightPlanSummary";
 import { useTimesliderFlightPlans } from "./useTimesliderFlightPlans";
 
@@ -33,32 +32,23 @@ export default function FlightPlansListCheckbox() {
           Deselecteer alle
         </button>
       </div>
-      <div className="divide-y-2 border-t border-gray-200 mt-1">
+      <div className="flight-plan-list mt-1">
         {state.plans.map((plan) => (
           <label
             key={plan.id}
-            className="p-2 hover:bg-gray-100 transition-all relative flex items-start gap-2 cursor-pointer"
+            data-selected={selectedIds.has(plan.id)}
+            className="flight-plan-card cursor-pointer gap-2 p-3"
           >
             <input
               type="checkbox"
               checked={selectedIds.has(plan.id)}
               onChange={() => state.togglePlan(plan.id)}
-              className="mt-1.5 shrink-0"
+              className="mt-1.5 shrink-0 accent-primary"
             />
-            <div className="flex-1 min-w-0 relative">
-              <FlightPlanSummary
-                plan={plan}
-                dateFormat="DD/MM/YYYY"
-                trailing={
-                  <div className="absolute mt-4 bottom-0 right-4">
-                    <LuWaypoints className="size-4 text-gray-500" />
-                    <span className="absolute bottom-2 -right-3 bg-[#3B82F6] rounded-full px-1 text-white text-[10px]">
-                      {(plan.points_data?.length || 0) + (plan.geometries?.length || 0)}
-                    </span>
-                  </div>
-                }
-              />
-            </div>
+            <FlightPlanSummary
+              plan={plan}
+              count={(plan.points_data?.length ?? 0) + (plan.geometries?.length ?? 0)}
+            />
           </label>
         ))}
       </div>

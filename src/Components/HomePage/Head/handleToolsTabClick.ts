@@ -22,7 +22,14 @@ type HandleToolsTabClickInput = {
   setOpenSideBar: (v: boolean) => void;
 };
 
+/** Modal / one-shot tools must close any open left panel first. */
+function closeSidePanel(input: HandleToolsTabClickInput) {
+  input.setSelectedTab("none");
+  input.setOpenSideBar(false);
+}
+
 export function goToStartgebied(input: HandleToolsTabClickInput) {
+  closeSidePanel(input);
   input.resetFeatures();
   input.graphicsLayer?.removeAll();
   input.graphicsLayerHover?.removeAll();
@@ -46,9 +53,18 @@ const TOOL_TAB_ACTIONS: Partial<
   Record<ToolsTabsType, (input: HandleToolsTabClickInput) => void>
 > = {
   startgebied: goToStartgebied,
-  exporteer: (input) => input.setOpenExporter(true),
-  uploaden: (input) => input.setOpenUploader(true),
-  bevragen: (input) => input.setOpenBevragen(true),
+  exporteer: (input) => {
+    closeSidePanel(input);
+    input.setOpenExporter(true);
+  },
+  uploaden: (input) => {
+    closeSidePanel(input);
+    input.setOpenUploader(true);
+  },
+  bevragen: (input) => {
+    closeSidePanel(input);
+    input.setOpenBevragen(true);
+  },
 };
 
 export function handleToolsTabClick(input: HandleToolsTabClickInput) {

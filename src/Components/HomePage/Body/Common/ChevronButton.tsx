@@ -1,6 +1,5 @@
 import useLogAction from "hooks/useLogAction";
-import LisIcon from "Components/HomePage/Head/Common/LisIcon";
-import { LIS_MAP_CONTROL_ICONS } from "Components/HomePage/Head/Common/lisIconRegistry";
+import { useWorkspacePanels } from "./WorkspacePanelContext";
 
 export default function ChevronButton({
   setOpenSideBar,
@@ -10,7 +9,10 @@ export default function ChevronButton({
   openSideBar: boolean;
 }) {
   const logAction = useLogAction();
-  const label = openSideBar ? "Zijpaneel inklappen" : "Zijpaneel uitklappen";
+  const { needsSwitch } = useWorkspacePanels();
+  const label = needsSwitch && openSideBar
+    ? "Zijpaneel inklappen om ruimte voor de kaart te maken"
+    : openSideBar ? "Zijpaneel inklappen" : "Zijpaneel uitklappen";
 
   return (
     <button
@@ -18,7 +20,7 @@ export default function ChevronButton({
       aria-expanded={openSideBar}
       aria-label={label}
       title={label}
-      className="lis-chrome-icon-btn absolute left-2 top-2 z-10"
+      className="lis-chrome-icon-btn lis-panel-toggle absolute left-2 top-2 z-10"
       onClick={() => {
         setOpenSideBar(!openSideBar);
         logAction({
@@ -28,10 +30,20 @@ export default function ChevronButton({
         });
       }}
     >
-      <LisIcon
-        relativePath={LIS_MAP_CONTROL_ICONS.panelToggle}
-            className="h-[18px] w-[18px]"
-      />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className={`h-4 w-4 transition-transform duration-150 motion-reduce:transition-none ${openSideBar ? "rotate-180" : ""}`}
+      >
+        <path
+          d="M9 6l6 6-6 6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
     </button>
   );
 }

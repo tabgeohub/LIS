@@ -6,6 +6,7 @@
 export const LIS_ICON_ROOT = "/tabs-icons";
 
 export const LIS_PAGE_ICONS = {
+  creatie: "voorbereiding/voorbereiding-aandachtspunt-aanmaken.svg",
   voorbereiding: "navigation/tab-voorbereiding.svg",
   nabewerking: "navigation/tab-nabewerking.svg",
   tools: "navigation/tab-tools.svg",
@@ -32,6 +33,9 @@ export const LIS_ACTION_ICONS = {
   editGeometry: "tools/tools-geometrie-bewerken.svg",
   aandachtspuntenFilteren: "shared/filter-aandachtspunten.svg",
   herstelFilter: "shared/filter-herstel.svg",
+  editPoint: "shared/point-edit.svg",
+  viewPointDetails: "map-controls/map-legend.svg",
+  deleteGeometry: "shared/geometry-delete.svg",
 } as const;
 
 export const LIS_MAP_CONTROL_ICONS = {

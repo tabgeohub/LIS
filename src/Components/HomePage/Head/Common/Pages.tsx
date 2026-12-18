@@ -16,7 +16,7 @@ export default function Pages() {
   );
 
   return (
-    <div className="flex w-full items-center justify-between border-b border-shell-border bg-white">
+    <div className="flex h-11 w-full items-center justify-between border-b border-shell-border bg-white">
       <div
         className="flex min-w-0 items-stretch gap-x-1 overflow-x-auto px-2"
         role="tablist"
@@ -40,12 +40,13 @@ export default function Pages() {
               role="tab"
               id={`lis-page-tab-${tab.value}`}
               aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
               aria-controls="lis-ribbon"
               disabled={!canSelectPage}
               key={tab.value}
               onClick={() => selectPage(tab.value, tab.label)}
               className={classNames(
-                "relative inline-flex h-11 shrink-0 items-center border-b-2 px-4 text-sm font-medium leading-5 transition-colors duration-[120ms] motion-reduce:transition-none",
+                "relative inline-flex h-11 shrink-0 items-center border-b-2 px-2 lg:px-4 text-sm font-medium leading-5 transition-colors duration-[120ms] motion-reduce:transition-none",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0D2E73]",
                 "disabled:cursor-not-allowed disabled:text-shell-disabled",
                 isActive

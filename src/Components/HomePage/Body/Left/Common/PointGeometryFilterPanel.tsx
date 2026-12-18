@@ -31,7 +31,8 @@ export default function PointGeometryFilterPanel({
   setOpenFilter: (value: boolean) => void;
   setFilteredPoints: (value: EnrichedPointType[]) => void;
   setFilteredGeometries?: (value: Geometry[]) => void;
-  herhalen: boolean;
+  /** Pass `null` to ignore recurring/non-recurring when filtering points. */
+  herhalen: boolean | null;
   labels: PointGeometryFilterLabels;
   closeBeforeFilter?: boolean;
 }) {

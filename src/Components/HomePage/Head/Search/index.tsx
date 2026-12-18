@@ -29,7 +29,7 @@ export default function Search() {
   }
 
   return (
-    <form onSubmit={handleSearch} className="min-w-[200px]">
+    <form onSubmit={handleSearch} className="w-48 min-w-0 max-w-sm">
       <div className="relative w-full max-w-sm">
         <label htmlFor="lis-header-search" className="sr-only">
           Zoeken

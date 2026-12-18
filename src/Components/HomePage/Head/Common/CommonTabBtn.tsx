@@ -7,9 +7,11 @@ import { isPersistentRibbonTool } from "./lisIconRegistry";
 export default function CommonTabBtn({
   item,
   onClick,
+  className,
 }: {
   item: RibbonToolItem;
   onClick: () => void;
+  className?: string;
 }) {
   const { selectedTab } = useTabState();
   const { resetFeatures } = useResetFeatures();
@@ -21,6 +23,7 @@ export default function CommonTabBtn({
       item={item}
       persistent={persistent}
       selected={persistent && selectedTab === item.id}
+      className={className}
       onClick={() => {
         if (item.disabled) return;
         onClick();

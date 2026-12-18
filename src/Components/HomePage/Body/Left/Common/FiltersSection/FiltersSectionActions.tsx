@@ -10,8 +10,9 @@ export function FiltersSectionActions() {
   const f = useFilterState();
 
   return (
-    <div className="flex justify-end gap-x-1 text-[12px] mt-6">
+    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border bg-white px-lis-section py-lis-row">
       <button
+        type="button"
         onClick={() =>
           fetchPoints({
             naamAandachtspunt: f.naamAandachtspunt,
@@ -23,11 +24,15 @@ export function FiltersSectionActions() {
             regio: f.regio,
           })
         }
-        className="gray-button"
+        className="primary-button"
       >
         {content.common.filteren}
       </button>
-      <button onClick={resetPointFilters} className="gray-button">
+      <button
+        type="button"
+        onClick={resetPointFilters}
+        className="quiet-button"
+      >
         {content.common.annuleren}
       </button>
     </div>

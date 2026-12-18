@@ -5,6 +5,7 @@ describe("ribbon tool states", () => {
   it("keeps the ribbon horizontally scrollable", () => {
     expect(ribbonScrollClass).toContain("overflow-x-auto");
     expect(ribbonScrollClass).not.toContain("overflow-x-hidden");
+    expect(ribbonScrollClass).toContain("h-[108px]");
   });
 
   it("does not show a disabled tool as selected", () => {
@@ -29,12 +30,13 @@ describe("ribbon tool states", () => {
     expect(danger).not.toContain("bg-shell-selected");
   });
 
-  it("sizes a tool to its label instead of clipping it", () => {
+  it("keeps each tool narrow so the full ribbon can stay visible", () => {
     const className = ribbonToolBtnClass({ selected: false });
-    expect(className).toContain("w-max");
-    expect(className).toContain("min-w-[88px]");
+    expect(className).toContain("w-[120px]");
+    expect(className).toContain("h-[80px]");
+    expect(className).toContain("px-1");
     expect(className).not.toContain("line-clamp");
-    expect(className).not.toContain("w-[100px]");
+    expect(className).not.toContain("w-max");
   });
 
   it("exposes a loading cursor without enabling the tool", () => {

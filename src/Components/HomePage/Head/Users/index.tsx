@@ -1,5 +1,5 @@
 import { useAuth } from "hooks/zustand/ui";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FaUser } from "react-icons/fa";
 import UserList from "./UserList";
 import useLogAction from "hooks/useLogAction";
@@ -9,6 +9,7 @@ export default function Users() {
   const logAction = useLogAction();
 
   const [openList, setOpenList] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const { user } = useAuth();
 
@@ -32,6 +33,7 @@ export default function Users() {
         </button>
       ) : (
         <button
+          ref={menuButtonRef}
           type="button"
           aria-expanded={openList}
           aria-haspopup="menu"
@@ -51,7 +53,7 @@ export default function Users() {
         </button>
       )}
 
-      <UserList isOpen={openList} setIsOpen={setOpenList} />
+      <UserList isOpen={openList} setIsOpen={setOpenList} triggerRef={menuButtonRef} />
     </div>
   );
 }

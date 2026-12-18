@@ -6,11 +6,14 @@ import { useEffect } from "react";
 import { useAuth } from "hooks/zustand/ui";
 import { FiltersSectionFields } from "./FiltersSectionFields";
 import { FiltersSectionActions } from "./FiltersSectionActions";
+import { usePanelHelp } from "../PanelHelp/usePanelHelp";
+import { panelBodyClass } from "../leftPanelStyles";
 
 export default function FiltersSection() {
   const { setRegio } = useFilterState();
   const content = useContent();
   const { user } = useAuth();
+  usePanelHelp(content.layout.filterSection.text);
 
   useEffect(() => {
     if (!user.role || user.role === "admin") return setRegio("");
@@ -18,15 +21,12 @@ export default function FiltersSection() {
   }, [user.role]);
 
   return (
-    <>
+    <div className="flex min-h-0 flex-1 flex-col bg-white">
       <TabHeader />
-      <div className="px-1 py-4 h-full">
-        <p className="text-[12px]">{content.layout.filterSection.text}</p>
-        <div className="max-h-[90%] px-1 overflow-y-auto thin-scrollbar">
-          <FiltersSectionFields userRole={user.role ?? ""} />
-          <FiltersSectionActions />
-        </div>
+      <div className={`min-h-0 flex-1 overflow-y-auto thin-scrollbar ${panelBodyClass}`}>
+        <FiltersSectionFields userRole={user.role ?? ""} />
       </div>
-    </>
+      <FiltersSectionActions />
+    </div>
   );
 }

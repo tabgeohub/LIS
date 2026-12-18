@@ -7,6 +7,7 @@ export default function KaartlagenlijstTab() {
       tabKey="Kaartlagenlijst"
       label="Kaartlagenlijst"
       iconPath={LIS_MAP_CONTROL_ICONS.layers}
+      iconOnly
       logMessage="User clicked on 'KaartlagenlijstTab' in the 'BottomTabs' component"
       logStep="BottomTabs"
     />

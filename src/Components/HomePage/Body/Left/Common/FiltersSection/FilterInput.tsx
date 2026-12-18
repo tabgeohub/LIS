@@ -9,7 +9,7 @@ type FilterInputProps = Omit<InputCompProps, "nativeDate" | "min"> & {
 
 export function FilterInput({
   minToday = true,
-  inputClassName = "!w-[75%]",
+  inputClassName = "w-full",
   ...props
 }: FilterInputProps) {
   const today = minToday ? new Date().toISOString().split("T")[0] : "";
