@@ -6,21 +6,42 @@ import Bevragen from "Components/HomePageTools/Bevragen";
 import HoveredPointPopup from "./HoveredPointPopup";
 import { MapTopMessageBanner } from "./MapTopMessageBanner";
 import { MapPathPointPopup } from "./MapPathPointPopup";
+import { MapHealthNotice } from "./MapHealthNotice";
 import type { useMapViewCompModel } from "./useMapViewCompModel";
+import { useWorkspacePanels } from "../Common/WorkspacePanelContext";
+import { useTabState } from "hooks/zustand/ui";
 
 type Model = ReturnType<typeof useMapViewCompModel>;
 
 export function MapViewOverlays(model: Model) {
+  const { rightAvailable, rightVisible, setRightVisible, needsSwitch } = useWorkspacePanels();
+  const openBevragen = useTabState((state) => state.openBevragen);
   return (
     <>
+      <MapHealthNotice />
       <ChevronButton
         setOpenSideBar={model.setOpenSideBar}
         openSideBar={model.openSideBar}
       />
       <MapFullscreenButton />
+      {rightAvailable && (
+        <button type="button" aria-expanded={rightVisible}
+          aria-label={rightVisible ? "Rechterpaneel inklappen" : "Rechterpaneel uitklappen"}
+          title={needsSwitch
+            ? (rightVisible ? "Rechterpaneel inklappen om ruimte voor de kaart te maken" : "Rechterpaneel uitklappen")
+            : (rightVisible ? "Rechterpaneel inklappen" : "Rechterpaneel uitklappen")}
+          className="lis-chrome-icon-btn absolute right-3 top-14 z-10"
+          onClick={() => setRightVisible(!rightVisible)}>
+          <span aria-hidden="true">{rightVisible ? "›" : "‹"}</span>
+        </button>
+      )}
       <PopupModal />
       <FeatureLayerPopup />
-      <Bevragen />
+      {openBevragen && (
+        <div className="absolute left-14 right-14 top-14 z-20 max-h-[calc(100%-5rem)] max-w-md overflow-y-auto rounded-md border border-border bg-white shadow-md">
+          <Bevragen />
+        </div>
+      )}
       <HoveredPointPopup />
       <MapTopMessageBanner
         topMessage={model.topMessage}

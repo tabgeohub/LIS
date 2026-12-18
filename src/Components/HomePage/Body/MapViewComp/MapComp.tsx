@@ -15,7 +15,7 @@ export default function MapComp({
   mapDiv: RefObject<HTMLDivElement>;
 }) {
   const { user } = useAuth();
-  const { map, mapView } = useMapViewState();
+  const { mapView } = useMapViewState();
 
   useMapInitialization(mapDiv);
   useRenderPoints();
@@ -23,15 +23,10 @@ export default function MapComp({
   useMapHoverHighlight();
 
   useEffect(() => {
-    if (user.user_id !== 0) return;
-    map?.removeAll();
-  }, [user.user_id]);
-
-  useEffect(() => {
     if (user.user_id === 0 || !mapView) return;
 
     const timer = window.setTimeout(() => {
-      mapView.goTo(resolveUserRegionGoTo(user.role));
+      void mapView.goTo(resolveUserRegionGoTo(user.role)).catch(() => {});
     }, 1000);
 
     return () => window.clearTimeout(timer);

@@ -9,8 +9,9 @@ export function MapViewBottomSection(model: Model) {
   return (
     <div
       ref={panel.bottomContainerRef}
+      id="lis-bottom-panel"
       className="flex w-full min-w-0 shrink-0 flex-col overflow-hidden border-t border-border bg-white"
-      style={{ height: `${panel.panelVh}vh` }}
+      style={{ height: panel.tableHeight }}
     >
       <Bottom
         vluchtnummer={model.vluchtnummer}

@@ -16,7 +16,7 @@ export function MapViewCompView(model: Model) {
       initial="semiVisible"
       animate="visible"
       exit="semiVisible"
-      className="relative h-full min-w-0 flex-1 overflow-hidden flex flex-col"
+      className="relative h-full min-h-0 min-w-0 flex-1 overflow-hidden flex flex-col"
     >
       <MapViewMapSection {...model} />
       <MapViewBottomSection {...model} />

@@ -1,9 +1,9 @@
-import { useOpenTable } from "hooks/zustand/ui";
-import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
+import { useOpenTable, useTabState } from "hooks/zustand/ui";
 import { IoMdArrowDropdown, IoMdArrowDropup } from "react-icons/io";
 import { BsTextParagraph } from "react-icons/bs";
 import { IoClose } from "react-icons/io5";
 import { useOpenAllTable } from "hooks/zustand/ui";
+import { useCloseBottomTable } from "./useCloseBottomTable";
 
 export default function Head({
   vluchtnummer,
@@ -14,30 +14,36 @@ export default function Head({
   showTableDiv: boolean;
   setShowTableDiv: (showTableDiv: boolean) => void;
 }) {
-  const { pointsTable, setPointsTable, setOpenTable, view } = useOpenTable();
-  const { setSelectedIndex } = useViewPlanState();
+  const { pointsTable, geometriesTable, view } = useOpenTable();
+  const { selectedTab } = useTabState();
+  const isViewPlan = selectedTab === "viewPlan";
+  const closeTable = useCloseBottomTable();
   const { openAllTable, setOpenAllTable } = useOpenAllTable();
 
   return (
     <div className="min-w-0 max-w-full overflow-hidden">
-      <div className="relative flex items-center justify-center py-2 border-[1px] min-w-0">
-        <h4 className="text-md text-gray-400">
-          Aandachtspunten vluchtplan '{vluchtnummer}' ({pointsTable.length})
+      <div className="flex min-w-0 items-center justify-between gap-2 border-b border-border px-3 py-1.5">
+        <h4 className="min-w-0 truncate text-sm font-medium text-slate-600">
+          {isViewPlan ? `Onderdelen · ${vluchtnummer} (${pointsTable.length + (geometriesTable?.length ?? 0)})` : `Aandachtspunten vluchtplan '${vluchtnummer}' (${pointsTable.length})`}
         </h4>
         <div className="flex gap-x-2">
           <button
+            type="button"
+            aria-label={showTableDiv ? "Tabelacties sluiten" : "Tabelacties openen"}
             onClick={() => {
               setShowTableDiv(!showTableDiv);
             }}
-            className="bg-transparent text-gray-500 text-lg font-bold absolute right-16 top-[50%] translate-y-[-50%]"
+            className="quiet-button p-1 text-gray-500"
           >
             <BsTextParagraph />
           </button>
           <button
+            type="button"
+            aria-label={openAllTable ? "Tabel verkleinen" : "Tabel vergroten"}
             onClick={() => {
               setOpenAllTable(!openAllTable);
             }}
-            className="bg-transparent text-gray-500 text-lg font-bold absolute right-8 top-[50%] translate-y-[-50%]"
+            className="quiet-button p-1 text-gray-500"
           >
             {openAllTable ? (
               <IoMdArrowDropdown className="text-2xl" />
@@ -46,19 +52,17 @@ export default function Head({
             )}
           </button>
           <button
-            onClick={() => {
-              setOpenTable(false);
-              setPointsTable([]);
-              setSelectedIndex(0);
-            }}
-            className="bg-transparent text-gray-500 text-lg font-bold absolute right-2 top-[50%] translate-y-[-50%]"
+            type="button"
+            aria-label="Tabel sluiten"
+            onClick={closeTable}
+            className="quiet-button p-1 text-gray-500"
           >
             <IoClose />
           </button>
         </div>
       </div>
 
-      {view === "points" && <div className="bg-gray-100 w-full h-8" />}
+      {view === "points" && !isViewPlan && <div className="bg-gray-100 w-full h-8" />}
     </div>
   );
 }

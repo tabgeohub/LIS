@@ -1,17 +1,20 @@
 import { useEffect } from "react";
 import { attachBottomPanelResizeListeners } from "./bottomPanelResize";
 import type { useBottomPanelState } from "./useBottomPanelState";
+import type { BottomPanelLayout } from "./bottomPanelSizing";
 
 export function useBottomPanelDragListeners(input: {
   dragRef: ReturnType<typeof useBottomPanelState>["dragRef"];
-  setPanelVh: (vh: number) => void;
+  layoutRef: { current: BottomPanelLayout | null };
+  setPanelFraction: (fraction: number) => void;
 }) {
   useEffect(
     () =>
       attachBottomPanelResizeListeners({
         dragRef: input.dragRef,
-        setPanelVh: input.setPanelVh,
+        layoutRef: input.layoutRef,
+        setPanelFraction: input.setPanelFraction,
       }),
-    [input.dragRef, input.setPanelVh]
+    [input.dragRef, input.layoutRef, input.setPanelFraction]
   );
 }

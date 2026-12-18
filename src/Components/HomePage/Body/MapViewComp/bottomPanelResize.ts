@@ -1,68 +1,75 @@
+import { fractionForTableHeight, type BottomPanelLayout } from "./bottomPanelSizing";
+
 export type BottomPanelDragState = {
   dragging: boolean;
+  pointerId: number | null;
   startY: number;
-  startVh: number;
+  startTableHeight: number;
+  previousUserSelect: string;
 };
 
-export function clampPanelVh(input: {
-  v: number;
-  min?: number;
-  max?: number;
-}) {
-  const min = input.min ?? 20;
-  const max = input.max ?? 90;
-  return Math.max(min, Math.min(max, input.v));
-}
-
-export function computePanelVhFromDrag(input: {
-  drag: BottomPanelDragState;
+export function fractionFromDrag(input: {
+  startY: number;
+  startTableHeight: number;
   clientY: number;
-  innerHeight: number;
-}) {
-  const deltaY = input.clientY - input.drag.startY;
-  const deltaVh = (deltaY / input.innerHeight) * 100;
-  return clampPanelVh({ v: input.drag.startVh - deltaVh });
+  layout: BottomPanelLayout;
+}): number {
+  return fractionForTableHeight(input.startTableHeight + input.startY - input.clientY, input.layout);
 }
 
 export function beginBottomPanelDrag(input: {
   dragRef: { current: BottomPanelDragState };
+  pointerId: number;
   clientY: number;
-  panelVh: number;
+  tableHeight: number;
 }) {
-  input.dragRef.current.dragging = true;
-  input.dragRef.current.startY = input.clientY;
-  input.dragRef.current.startVh = input.panelVh;
+  const drag = input.dragRef.current;
+  if (drag.dragging) return;
+  drag.dragging = true;
+  drag.pointerId = input.pointerId;
+  drag.startY = input.clientY;
+  drag.startTableHeight = input.tableHeight;
+  drag.previousUserSelect = document.body.style.userSelect;
   document.body.style.userSelect = "none";
 }
 
 export function endBottomPanelDrag(dragRef: { current: BottomPanelDragState }) {
-  if (!dragRef.current.dragging) return;
-  dragRef.current.dragging = false;
-  document.body.style.userSelect = "";
+  const drag = dragRef.current;
+  if (!drag.dragging) return;
+  drag.dragging = false;
+  drag.pointerId = null;
+  document.body.style.userSelect = drag.previousUserSelect;
 }
 
-/** Attach window listeners for bottom panel resize; returns cleanup. */
 export function attachBottomPanelResizeListeners(input: {
   dragRef: { current: BottomPanelDragState };
-  setPanelVh: (vh: number) => void;
+  layoutRef: { current: BottomPanelLayout | null };
+  setPanelFraction: (fraction: number) => void;
 }) {
-  const onMove = (e: MouseEvent) => {
-    if (!input.dragRef.current.dragging) return;
-    input.setPanelVh(
-      computePanelVhFromDrag({
-        drag: input.dragRef.current,
-        clientY: e.clientY,
-        innerHeight: window.innerHeight,
-      })
-    );
+  const onMove = (event: PointerEvent) => {
+    const drag = input.dragRef.current;
+    const layout = input.layoutRef.current;
+    if (!drag.dragging || drag.pointerId !== event.pointerId || !layout) return;
+    input.setPanelFraction(fractionFromDrag({
+      startY: drag.startY,
+      startTableHeight: drag.startTableHeight,
+      clientY: event.clientY,
+      layout,
+    }));
   };
-
-  const onUp = () => endBottomPanelDrag(input.dragRef);
-
-  window.addEventListener("mousemove", onMove);
-  window.addEventListener("mouseup", onUp);
+  const onEnd = (event: PointerEvent) => {
+    if (input.dragRef.current.pointerId === event.pointerId) endBottomPanelDrag(input.dragRef);
+  };
+  const onBlur = () => endBottomPanelDrag(input.dragRef);
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onEnd);
+  window.addEventListener("pointercancel", onEnd);
+  window.addEventListener("blur", onBlur);
   return () => {
-    window.removeEventListener("mousemove", onMove);
-    window.removeEventListener("mouseup", onUp);
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onEnd);
+    window.removeEventListener("pointercancel", onEnd);
+    window.removeEventListener("blur", onBlur);
+    endBottomPanelDrag(input.dragRef);
   };
 }

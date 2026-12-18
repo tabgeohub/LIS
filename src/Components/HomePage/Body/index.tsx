@@ -3,6 +3,7 @@ import Left from "./Left";
 import MapViewComp from "./MapViewComp";
 import Right from "./Right";
 import NotLoggedInWarning from "./Common/NotLoggedInWarning";
+import { WorkspacePanels } from "./Common/WorkspacePanelContext";
 
 export default function Body({
   bodyStyle,
@@ -14,7 +15,7 @@ export default function Body({
   const [vluchtnummer, setVluchtnummer] = useState("");
 
   return (
-    <div className="flex h-full overflow-hidden relative">
+    <WorkspacePanels>
       <Left
         vluchtnummer={vluchtnummer}
         setVluchtnummer={setVluchtnummer}
@@ -28,6 +29,6 @@ export default function Body({
       <Right bodyStyle={bodyStyle} />
 
       <NotLoggedInWarning />
-    </div>
+    </WorkspacePanels>
   );
 }

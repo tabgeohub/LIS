@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { COMPACT_PANEL_FRACTION, EXPANDED_PANEL_FRACTION } from "./bottomPanelSizing";
 
 export function observeBottomContainerSize(input: {
   element: HTMLDivElement;
@@ -14,18 +15,18 @@ export function observeBottomContainerSize(input: {
   return () => observer.disconnect();
 }
 
-export function useSyncPanelVh(
+export function useSyncPanelFraction(
   openAllTable: boolean,
-  setPanelVh: (vh: number) => void
+  setPanelFraction: (fraction: number) => void,
+  compactFraction = COMPACT_PANEL_FRACTION
 ) {
   useEffect(() => {
-    setPanelVh(openAllTable ? 90 : 55);
-  }, [openAllTable, setPanelVh]);
+    setPanelFraction(openAllTable ? EXPANDED_PANEL_FRACTION : compactFraction);
+  }, [openAllTable, setPanelFraction, compactFraction]);
 }
 
 export function useBottomContainerSize(input: {
   openTable: boolean;
-  panelVh: number;
   bottomContainerRef: React.RefObject<HTMLDivElement | null>;
   setBottomDimensions: (size: { width: number; height: number }) => void;
 }) {
@@ -40,5 +41,5 @@ export function useBottomContainerSize(input: {
       element,
       setSize: input.setBottomDimensions,
     });
-  }, [input.openTable, input.panelVh, input.bottomContainerRef, input.setBottomDimensions]);
+  }, [input.openTable, input.bottomContainerRef, input.setBottomDimensions]);
 }

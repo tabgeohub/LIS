@@ -6,6 +6,7 @@ import { useMapViewState } from "hooks/zustand/ui";
 import { usePathPointState } from "hooks/zustand/ui";
 import useFeatureLayerLabels from "hooks/hover-click/useFeatureLayerLabels";
 import { useMapViewBottomPanel } from "./useMapViewBottomPanel";
+import { useTabState } from "hooks/zustand/ui";
 
 export type MapViewCompProps = {
   mapDiv: RefObject<HTMLDivElement>;
@@ -19,7 +20,10 @@ export function useMapViewCompModel(props: MapViewCompProps) {
   const { openAllTable } = useOpenAllTable();
   const { selectedPathPoint, setSelectedPathPoint } = usePathPointState();
   useFeatureLayerLabels();
-  const panel = useMapViewBottomPanel({ openTable, openAllTable });
+  const { selectedTab } = useTabState();
+  const panel = useMapViewBottomPanel({
+    openTable, openAllTable, compactFraction: selectedTab === "viewPlan" ? 0.38 : undefined,
+  });
   return {
     ...props,
     openSideBar,
