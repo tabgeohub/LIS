@@ -2,7 +2,7 @@ import { Router, type Response } from "express";
 import { randomUUID } from "node:crypto";
 import { lstat } from "node:fs/promises";
 import path from "node:path";
-import { pipeline } from "node:stream/promises";
+import { PackageClientDisconnected, sendMapPackage } from "./mapPackageResponse";
 import { requireSessionAuthWithError } from "../helpers/auth/requireSessionAuth";
 import { getSessionRealmRoles, pickRegioRoleFromRealmRoles } from "../helpers/queries/shared/resolveRegioFilter";
 import { openVersionedPackage, readCatalog } from "./mapPackageStorage";
@@ -107,22 +107,17 @@ router.get<{ sha256?: string; filename?: string }>(["/basemaps.json", "/packages
     try {
       const stats = await file.stat();
       if (!stats.isFile() || stats.size !== entry.size_bytes) throw new Error("Basemap size differs from the catalog.");
-      res.type("application/octet-stream").set("Content-Length", String(stats.size));
-      if (req.method === "HEAD") {
-        res.end();
-        return;
-      }
       operation = "stream_package";
-      await pipeline(file.createReadStream({ autoClose: false }), res);
+      await sendMapPackage(req, res, file, stats.size, entry.sha256);
     } finally {
       await file.close();
     }
   } catch (error) {
-    if (operation === "stream_package" && (error as NodeJS.ErrnoException)?.code === "ERR_STREAM_PREMATURE_CLOSE") return;
+    if (operation === "stream_package" && error instanceof PackageClientDisconnected) return;
     const code = operation === "validate_catalog" ? "BASEMAP_CATALOG_INVALID" : "BASEMAP_STORAGE_UNAVAILABLE";
     logFailure(code);
     if (!res.headersSent && !res.destroyed) {
-      res.removeHeader("Content-Length");
+      for (const header of ["Content-Length", "Content-Range", "Accept-Ranges", "ETag", "Content-Type"]) res.removeHeader(header);
       sendError(res, code);
     }
   }

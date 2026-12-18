@@ -9,6 +9,7 @@ import express from "express";
 import session from "express-session";
 import { TokenSet } from "openid-client";
 import layersRouter from "./layers";
+import { checkRangeResponses, checkPackageDenied } from "./mapPackageResponse.testHelper";
 
 function fixture(name: string, regions: string[], content: string) {
   const bytes = Buffer.from(content);
@@ -122,6 +123,13 @@ test("layers catalog API", async (t) => {
     await assertLayerError(denied, 403, "LAYER_ACCESS_DENIED", "A LIS region or admin role is required.");
   });
 
+  const packageURL = baseUrl + "/api/layers/" + nn.entry.url;
+  await checkPackageDenied(packageURL, 401);
+  await checkPackageDenied(packageURL, 403, otherCookie);
+  await checkPackageDenied(packageURL.replace(/packages\/[a-f0-9]+/, "packages/" + "b".repeat(64)), 404, cookie);
+  await checkPackageDenied(packageURL, 404, mnCookie);
+  await t.test("range responses", () => checkRangeResponses(`${baseUrl}/api/layers/${nn.entry.url}`, cookie, nn.bytes, nn.entry.sha256));
+
   await t.test("streams the authorized package version and denies out-of-region direct requests", async () => {
     for (const [pkg, account] of [[nn, cookie], [mn, mnCookie], [mn, adminCookie], [nn, adminCookie]] as const) {
       const response = await getPackage(pkg.entry.url, account);
@@ -143,6 +151,32 @@ test("layers catalog API", async (t) => {
     await assertLayerError(noRole, 403, "LAYER_ACCESS_DENIED", "A LIS region or admin role is required.");
   });
 
+  await t.test("a disconnected client does not break the next ranged stream", async () => {
+    const large = fixture("large.tpkx", ["NN"], "0123456789abcdef".repeat(256 * 1024));
+    const folder = path.join(layersPath, "layers_tpkx", large.entry.sha256);
+    const file = path.join(folder, large.entry.name);
+    await mkdir(folder);
+    await writeFile(file, large.bytes);
+    await writeFile(catalogPath, JSON.stringify({ layers: [large.entry] }));
+    try {
+      const controller = new AbortController();
+      const url = new URL(large.entry.url, catalogUrl);
+      const response = await fetch(url, { headers: { cookie }, signal: controller.signal });
+      assert.equal(response.status, 200);
+      const reader = response.body!.getReader();
+      const first = await reader.read();
+      assert(first.value && first.value.byteLength > 0 && first.value.byteLength < large.bytes.length);
+      controller.abort();
+      const offset = 70_001;
+      const rest = await fetch(url, { headers: { cookie, range: "bytes=" + offset + "-" } });
+      assert.equal(rest.status, 206);
+      assert.deepEqual(Buffer.from(await rest.arrayBuffer()), large.bytes.subarray(offset));
+      await rename(file, file + ".closed");
+    } finally {
+      await writeFile(catalogPath, catalog);
+    }
+  });
+
   await t.test("rejects unlisted versions, symlinked package paths, and an incompatible catalog", async () => {
     const retained = fixture(nn.entry.name, ["NN"], "older package");
     const retainedPath = path.join(layersPath, "layers_tpkx", retained.entry.sha256);
@@ -155,6 +189,7 @@ test("layers catalog API", async (t) => {
     const movedPath = `${versionPath}-moved`;
     await rename(versionPath, movedPath);
     await symlink(movedPath, versionPath, process.platform === "win32" ? "junction" : "dir");
+    await checkPackageDenied(packageURL, 404, cookie);
     const linked = await getPackage(nn.entry.url, cookie);
     const missingId = await assertLayerError(linked, 404, "LAYER_PACKAGE_MISSING", "A published layer package is missing.");
     assertLogged(missingId, "open_package", "LAYER_PACKAGE_MISSING");
@@ -163,6 +198,7 @@ test("layers catalog API", async (t) => {
     const invalid = await getCatalog(adminCookie);
     const invalidId = await assertLayerError(invalid, 503, "LAYER_CATALOG_INVALID", "Layer catalog is invalid.");
     assertLogged(invalidId, "validate_catalog", "LAYER_CATALOG_INVALID");
+    await checkPackageDenied(packageURL, 503, cookie);
     const invalidPackage = await getPackage(mn.entry.url, adminCookie);
     await assertLayerError(invalidPackage, 503, "LAYER_CATALOG_INVALID", "Layer catalog is invalid.");
     await writeFile(catalogPath, catalog);

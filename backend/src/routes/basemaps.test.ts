@@ -9,6 +9,7 @@ import express from "express";
 import session from "express-session";
 import { TokenSet } from "openid-client";
 import basemapsRouter from "./basemaps";
+import { checkRangeResponses, checkPackageDenied } from "./mapPackageResponse.testHelper";
 
 const bytes = Buffer.from("offline topo package");
 const name = "topovector.tpkx";
@@ -85,6 +86,11 @@ test("basemaps catalog and packages", async (t) => {
     assert.deepEqual(await (await getCatalog(sessionCookie)).json(), { basemaps: [entry] });
   }
 
+  const packageURL = baseUrl + "/api/basemaps/" + entry.url;
+  await checkPackageDenied(packageURL, 401);
+  await checkPackageDenied(packageURL, 403, otherCookie);
+  await checkPackageDenied(packageURL.replace(/packages\/[a-f0-9]+/, "packages/" + "b".repeat(64)), 404, cookie);
+  await checkRangeResponses(`${baseUrl}/api/basemaps/${entry.url}`, cookie, bytes, sha256);
   const head = await getPackage(entry.url, cookie, "HEAD");
   assert.equal(head.status, 200);
   assert.equal(head.headers.get("content-length"), String(bytes.length));
@@ -96,13 +102,16 @@ test("basemaps catalog and packages", async (t) => {
   assert.equal((await getPackage(`packages/${sha256}/%2e%2e%2f${name}`, cookie)).status, 404);
 
   await writeFile(packagePath, "different length");
+  await checkPackageDenied(packageURL, 503, cookie);
   assert.equal((await getPackage(entry.url, cookie, "HEAD")).status, 503);
   await rm(packagePath);
+  await checkPackageDenied(packageURL, 404, cookie);
   const missing = await getPackage(entry.url, cookie);
   assert.equal(missing.status, 404);
   assert.equal((await missing.json() as { code: string }).code, "BASEMAP_PACKAGE_MISSING");
 
   await writeFile(catalogPath, JSON.stringify({ basemaps: [{ ...entry, url: "https://other.example/package" }] }));
+  await checkPackageDenied(packageURL, 503, cookie);
   const invalid = await getCatalog();
   assert.equal(invalid.status, 503);
   assert.equal((await invalid.json() as { code: string }).code, "BASEMAP_CATALOG_INVALID");

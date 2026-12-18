@@ -12,9 +12,6 @@ export function isRedisUrlConfigured(): boolean {
 }
 
 export function shouldUseRedisForSessions(): boolean {
-  if (!isRedisUrlConfigured()) {
-    return false;
-  }
   return process.env.SESSION_STORE?.trim().toLowerCase() === "redis";
 }
 
@@ -49,7 +46,7 @@ export async function getRedisClient(): Promise<RedisClientType | null> {
   if (!connectPromise) {
     connectPromise = (async () => {
       try {
-        const client = await connectRedisClient(process.env.REDIS_URL);
+        const client = await connectRedisClient(process.env.REDIS_URL, shouldUseRedisForSessions());
         if (client) {
           redisClient = client;
           logRedisConnected({

@@ -1,5 +1,7 @@
 import session from "express-session";
-import { RedisStore } from "connect-redis";
+import { CoordinatedSessionStore } from "./coordinatedSessionStore";
+import { MemorySessionStorage } from "./memorySessionStorage";
+import { RedisSessionStorage } from "./redisSessionStorage";
 import {
   getRedisClient,
   shouldUseRedisForSessions,
@@ -32,11 +34,7 @@ async function attachRedisSessionStore(
   if (!redisClient) return false;
 
   const ttlSec = Math.ceil(sessionCookieMaxAge / 1000);
-  options.store = new RedisStore({
-    client: redisClient,
-    prefix: "lis:sess:",
-    ttl: ttlSec,
-  });
+  options.store = new CoordinatedSessionStore(new RedisSessionStorage(redisClient), sessionCookieMaxAge);
   console.warn(
     JSON.stringify({
       type: "lis.session",
@@ -49,31 +47,20 @@ async function attachRedisSessionStore(
   return true;
 }
 
-function logSessionStoreFallback(event: string, reason?: string): void {
-  const payload: Record<string, string> = {
-    type: "lis.session",
-    event,
-    ts: new Date().toISOString(),
-  };
-  if (reason) payload.reason = reason;
-  if (event === "store.redis_fallback_memory") {
-    console.error(JSON.stringify(payload));
-    return;
-  }
-  console.warn(JSON.stringify(payload));
-}
-
 export async function attachSessionStore(
   options: session.SessionOptions,
   sessionCookieMaxAge: number
 ): Promise<void> {
-  if (shouldUseRedisForSessions()) {
-    if (await attachRedisSessionStore(options, sessionCookieMaxAge)) return;
-    logSessionStoreFallback(
-      "store.redis_fallback_memory",
-      "SESSION_STORE=redis but Redis connection failed"
-    );
+  if (!shouldUseRedisForSessions()) {
+    options.store = new CoordinatedSessionStore(new MemorySessionStorage(), sessionCookieMaxAge);
+    console.warn(JSON.stringify({ type: "lis.session", event: "store.memory" }));
     return;
   }
-  logSessionStoreFallback("store.memory");
+
+  if (!process.env.REDIS_URL?.trim()) {
+    throw new Error("SESSION_STORE=redis requires REDIS_URL");
+  }
+  if (!(await attachRedisSessionStore(options, sessionCookieMaxAge))) {
+    throw new Error("SESSION_STORE=redis requires an available Redis session store");
+  }
 }

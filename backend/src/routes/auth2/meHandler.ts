@@ -1,5 +1,6 @@
 import type { RequestHandler } from "express";
 import { ensureFreshSession } from "../../helpers/auth/ensureFreshSession";
+import { sendAuthenticationUnavailable } from "../../helpers/auth/sendAuthenticationUnavailable";
 import {
   buildAuth2MeBody,
   unauthenticatedMeBody,
@@ -12,7 +13,11 @@ function formatAccessTokenExpiry(expiresAtSec: number | undefined): string | nul
 
 export const meHandler: RequestHandler = async (req, res) => {
   const sessionResult = await ensureFreshSession(req);
-  const auth = req.session.auth;
+  if (!sessionResult.ok && sessionResult.reason === "temporarily_unavailable") {
+    return sendAuthenticationUnavailable(res, sessionResult.retryAfterSeconds);
+  }
+
+  const auth = req.session?.auth;
 
   if (!sessionResult.ok || !auth?.tokenSet?.access_token) {
     return res.status(401).json({

@@ -1,6 +1,6 @@
-type Profile = "public" | "intranet";
+export type OidcProfile = "public" | "intranet";
 
-export function toOidcProfile(hostLike: string): Profile {
+export function toOidcProfile(hostLike: string): OidcProfile {
   return (hostLike || "").toLowerCase().includes(".intranet.")
     ? "intranet"
     : "public";
@@ -23,10 +23,10 @@ function readRequestHostCandidates(req: {
 }
 
 export function resolveOidcRequestProfile(req: {
-  session?: { oidcProfile?: Profile };
+  session?: { oidcProfile?: OidcProfile };
   get?: (name: string) => string | undefined;
   headers?: Record<string, unknown>;
-}): Profile {
+}): OidcProfile {
   const sessionProfile = req.session?.oidcProfile;
   if (sessionProfile) return sessionProfile;
   return toOidcProfile(readRequestHostCandidates(req));

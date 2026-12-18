@@ -5,7 +5,7 @@
  *     tags:
  *       - Auth2
  *     summary: Verify credentials (step 1) without creating a session
- *     description: Part of the Keycloak-backed auth2 flow. When AUTH2_REQUIRE_CLIENT_HEADER is enabled, requires x-lis-client: desktop or ios. Rate-limited.
+ *     description: "Part of the Keycloak-backed auth2 flow. When AUTH2_REQUIRE_CLIENT_HEADER is enabled, requires x-lis-client: desktop or ios. Rate-limited."
  *     security: []
  *     parameters:
  *       - in: header
@@ -45,7 +45,7 @@
  *     tags:
  *       - Auth2
  *     summary: Complete login and establish session
- *     description: Completes the auth2 login (password and/or OTP step). When AUTH2_REQUIRE_CLIENT_HEADER is enabled, requires x-lis-client: desktop or ios. Rate-limited.
+ *     description: "Completes the auth2 login (password and/or OTP step). When AUTH2_REQUIRE_CLIENT_HEADER is enabled, requires x-lis-client: desktop or ios. Rate-limited."
  *     security: []
  *     parameters:
  *       - in: header
@@ -97,6 +97,8 @@
  *         description: Current user profile and roles
  *       401:
  *         description: Not authenticated
+ *       503:
+ *         description: Temporary authentication failure (AUTH_TEMPORARILY_UNAVAILABLE)
  */
 
 /**
