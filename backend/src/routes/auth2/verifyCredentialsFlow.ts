@@ -1,5 +1,7 @@
 import type { Request } from "express";
 import { getOidcClientFor } from "../auth/oidc";
+import { getOrCreateOidcClient } from "../auth/oidcClientCache";
+import { isIosClient } from "./authClientHeader";
 import { attemptPasswordGrant, classifyGrantFailure } from "./grantHelpers";
 import type { KeycloakUserLookupResult } from "./keycloakUserLookup";
 import { persistLoginSession } from "./persistLoginSession";
@@ -57,7 +59,7 @@ export async function authenticatePasswordCredentials(input: {
   username: string;
   password: string;
 }) {
-  const { client, profile } = await getOidcClientFor(input.req);
+  const { client, profile } = isIosClient(input.req) ? await getOrCreateOidcClient("public") : await getOidcClientFor(input.req);
   const tokenSet = await attemptPasswordGrant({
     client,
     username: input.username,

@@ -4,13 +4,23 @@ import { getOidcClientFor } from "../../routes/auth/oidc";
 import { logAuthSecurityEvent } from "../../routes/auth2/authSecurityLog";
 import { CoordinatedSessionStore } from "../session/coordinatedSessionStore";
 import { withDeadline } from "./withDeadline";
+import { OIDC_PROFILES } from "../../routes/auth/oidcProfiles";
+import { decodeJwtPayload } from "../../routes/auth/jwt";
 
 export async function revokeSessionRefreshToken(req: Request, session: SessionData): Promise<void> {
   const token = session.auth?.tokenSet?.refresh_token;
   if (!token) return;
+  const binding = session.auth?.oidcBinding;
+  if (binding && (OIDC_PROFILES[binding.profile].issuer !== binding.issuer || OIDC_PROFILES[binding.profile].clientId !== binding.clientId)) return;
+  if (!binding) {
+    const claims = decodeJwtPayload<{ iss?: string; azp?: string }>(session.auth?.tokenSet.access_token ?? "");
+    const profile = session.oidcProfile;
+    if (!profile || !claims?.iss || !claims.azp ||
+        OIDC_PROFILES[profile].issuer !== claims.iss || OIDC_PROFILES[profile].clientId !== claims.azp) return;
+  }
   try {
     await withDeadline(async () => {
-      const { client } = await getOidcClientFor({ session, get: req.get.bind(req), headers: req.headers });
+      const { client } = await getOidcClientFor({ session: { ...session, oidcProfile: binding?.profile ?? session.oidcProfile }, get: req.get.bind(req), headers: req.headers });
       await client.revoke(token, "refresh_token");
     }, 3_000);
   } catch {

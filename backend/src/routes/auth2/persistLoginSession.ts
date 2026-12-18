@@ -1,6 +1,7 @@
 import type { Request } from "express";
 import type { TokenSet, UserinfoResponse } from "openid-client";
 import type { OidcProfile } from "../auth/oidcProfile";
+import { OIDC_PROFILES } from "../auth/oidcProfiles";
 
 /**
  * Stores auth in the session after login. Regenerates the session id first to
@@ -24,6 +25,7 @@ export async function persistLoginSession(input: {
       req.session.auth = {
         tokenSet,
         userInfo,
+        oidcBinding: { profile, issuer: OIDC_PROFILES[profile].issuer, clientId: OIDC_PROFILES[profile].clientId },
       };
       req.session.oidcProfile = profile;
 
