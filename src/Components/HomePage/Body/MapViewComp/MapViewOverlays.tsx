@@ -10,6 +10,7 @@ import { MapHealthNotice } from "./MapHealthNotice";
 import type { useMapViewCompModel } from "./useMapViewCompModel";
 import { useWorkspacePanels } from "../Common/WorkspacePanelContext";
 import { useTabState } from "hooks/zustand/ui";
+import { mapFloatingPanelClass } from "./mapChromeStyles";
 
 type Model = ReturnType<typeof useMapViewCompModel>;
 
@@ -38,7 +39,9 @@ export function MapViewOverlays(model: Model) {
       <PopupModal />
       <FeatureLayerPopup />
       {openBevragen && (
-        <div className="absolute left-14 right-14 top-14 z-20 max-h-[calc(100%-5rem)] max-w-md overflow-y-auto rounded-md border border-border bg-white shadow-md">
+        <div
+          className={`absolute left-14 right-14 top-14 z-20 max-h-[calc(100%-5rem)] max-w-md overflow-y-auto ${mapFloatingPanelClass}`}
+        >
           <Bevragen />
         </div>
       )}

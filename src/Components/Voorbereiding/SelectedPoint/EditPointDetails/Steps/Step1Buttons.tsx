@@ -67,10 +67,13 @@ export default function Buttons({
 
   return (
     <>
-      <div className="flex justify-end gap-x-1 text-[12px] mt-6">
-        <button className="gray-button">Verwijderen</button>
+      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+        <button type="button" className="danger-button">
+          Verwijderen
+        </button>
 
         <button
+          type="button"
           onClick={() => {
             setStep(2);
 
@@ -79,12 +82,13 @@ export default function Buttons({
               step: "Edit point details - Step 1",
             });
           }}
-          className="gray-button"
+          className="secondary-button"
         >
           Geometrie aanpassen
         </button>
 
         <button
+          type="button"
           onClick={() => {
             handleSubmit(values as EnrichedPointType);
 
@@ -93,12 +97,13 @@ export default function Buttons({
               step: "Edit point details - Step 1",
             });
           }}
-          className="gray-button"
+          className="primary-button"
+          disabled={loading}
         >
           Opslaan
         </button>
 
-        <button className="gray-button" type="button" onClick={handleClose}>
+        <button type="button" className="quiet-button" onClick={handleClose}>
           Annuleren
         </button>
       </div>

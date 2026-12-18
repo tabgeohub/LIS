@@ -29,18 +29,24 @@ export default function Header({
     useMapViewState();
 
   return (
-    <div className="relative flex justify-center text-sm py-2 text-gray-500 border-b-[1px] border-gray-100">
+    <div className="relative flex justify-center border-b border-border py-2 text-sm text-text-muted">
       <div>Aandachtspunten: ({pointsData.length})</div>
-      <div className="gap-x-2 absolute right-2 top-1">
-        <button className="bg-transparent text-gray-500 text-lg font-bold mr-2">
+      <div className="absolute right-2 top-1 gap-x-2">
+        <button
+          type="button"
+          className="mr-2 bg-transparent text-lg font-bold text-text-muted"
+        >
           <BsTextParagraph
             className="mt-2"
             onClick={() => setOpenListPointDiv(!openListPointDiv)}
           />
         </button>
       </div>
-      <div className="gap-x-2 absolute left-2 top-1">
-        <button className="bg-transparent text-gray-500 text-lg font-bold">
+      <div className="absolute left-2 top-1 gap-x-2">
+        <button
+          type="button"
+          className="bg-transparent text-lg font-bold text-text-muted"
+        >
           <IoIosArrowBack className="mt-2" onClick={back} />
         </button>
       </div>

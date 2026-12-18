@@ -25,7 +25,10 @@ export function useTabHeaderModel() {
     visible:
       selectedTab !== "none" &&
       selectedBottomTab !== "result" &&
-      selectedBottomTab !== "searched",
+      selectedBottomTab !== "searched" &&
+      // These views render their own shell header + close/help.
+      selectedBottomTab !== "addToPlan" &&
+      selectedBottomTab !== "viewSelectedPointDetails",
     title: resolveTabHeaderText(selectedTab, content),
     onClose: () => {
       if (selectedTab === "viewPlan" && !canLeaveViewPlan()) return;

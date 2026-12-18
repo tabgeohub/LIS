@@ -31,14 +31,14 @@ export function resolveWizardButtonClass(button: {
 
   const label = button.label.trim().toLowerCase();
 
-  if (/verwijder|delete|uitlog/.test(label)) return "danger-button";
+  if (/verwijder|delete|uitlog|ontkoppel/.test(label)) return "danger-button";
 
   // Cancel/dismiss stays visually quiet so it does not compete with CTAs
   if (/annuleer|cancel/.test(label)) return "quiet-button";
 
   // Forward / commit actions — not cancel/back
   if (
-    /volgende|opslaan|save|filteren|bevestig|toevoegen|aanmaken|\bja\b|herstel|zoeken|doorgaan|toepassen|uitvoeren|starten/.test(
+    /volgende|opslaan|save|wijzig|filteren|bevestig|toevoegen|aanmaken|\bja\b|herstel|zoeken|doorgaan|toepassen|uitvoeren|starten|exporteer|update punt/.test(
       label
     )
   ) {

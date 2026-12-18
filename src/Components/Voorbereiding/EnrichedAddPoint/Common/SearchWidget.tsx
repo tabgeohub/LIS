@@ -43,7 +43,11 @@ export default function SearchWidget() {
 
   return (
     <div>
-      <button onClick={toggleSearchVisibility} className="gray-button">
+      <button
+        type="button"
+        onClick={toggleSearchVisibility}
+        className="secondary-button"
+      >
         <IoSearch className="text-lg" />
       </button>
       <div

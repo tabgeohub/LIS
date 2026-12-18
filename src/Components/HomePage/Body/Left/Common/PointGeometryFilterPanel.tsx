@@ -84,11 +84,15 @@ export default function PointGeometryFilterPanel({
         </>
       )}
 
-      <div className="flex justify-end gap-x-1 text-[12px] mt-6">
-        <button onClick={applyFilter} className="gray-button">
+      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+        <button type="button" onClick={applyFilter} className="primary-button">
           {labels.apply}
         </button>
-        <button onClick={() => setOpenFilter(false)} className="gray-button">
+        <button
+          type="button"
+          onClick={() => setOpenFilter(false)}
+          className="quiet-button"
+        >
           {labels.cancel}
         </button>
       </div>

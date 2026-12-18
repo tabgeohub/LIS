@@ -23,7 +23,7 @@ export default function LoadingPhase({
         <p className="text-[12px] text-gray-600">{zippingStatus.slice(6)}</p>
         <button
           type="button"
-          className="gray-button"
+          className="secondary-button"
           onClick={() => {
             setZippingStatus("");
             setStep(2);

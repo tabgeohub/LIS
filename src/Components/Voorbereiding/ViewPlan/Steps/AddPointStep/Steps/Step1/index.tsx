@@ -37,6 +37,7 @@ export default function Step1({
         <SearchWidget />
         <div className="flex gap-x-1 text-[12px]">
           <button
+            type="button"
             onClick={() => {
               setStep(2);
 
@@ -45,12 +46,13 @@ export default function Step1({
                 step: "First step",
               });
             }}
-            className="gray-button"
+            className="secondary-button"
           >
             {content.common.vorige}
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setAddPointStep(2);
               logAction({
@@ -58,12 +60,13 @@ export default function Step1({
                 step: "First step",
               });
             }}
-            className="gray-button"
+            className="secondary-button"
           >
             {content.common.invoeren}
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setShowText(true);
 
@@ -72,12 +75,13 @@ export default function Step1({
                 step: "First step",
               });
             }}
-            className="gray-button"
+            className="primary-button"
           >
             {content.common.volgende}
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setStep(1);
 
@@ -87,7 +91,7 @@ export default function Step1({
                 step: "First step",
               });
             }}
-            className="gray-button"
+            className="quiet-button"
           >
             {content.common.annuleren}
           </button>

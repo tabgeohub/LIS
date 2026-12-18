@@ -117,10 +117,10 @@ export default function FlightPlansTable({
                 key={index}
                 className={`relative px-2 py-6 ${
                   isStarred
-                    ? "bg-blue-100"
+                    ? "bg-primary-muted"
                     : index % 2 === 0
-                    ? "bg-white hover:bg-gray-100"
-                    : "bg-gray-100 hover:bg-gray-200"
+                    ? "bg-white hover:bg-primary-muted"
+                    : "bg-surface hover:bg-primary-muted"
                 }`}
                 onMouseEnter={() => HoveredPlan(plan)}
                 onMouseLeave={() => graphicsLayerHover?.removeAll()}
@@ -129,7 +129,7 @@ export default function FlightPlansTable({
                   <div className="flex items-center gap-1">
                     <FaStar
                       className={`cursor-pointer text-xl ${
-                        isStarred ? "text-blue-500" : "text-gray-400"
+                        isStarred ? "text-primary" : "text-text-muted"
                       }`}
                       onClick={(e) => {
                         e.stopPropagation();

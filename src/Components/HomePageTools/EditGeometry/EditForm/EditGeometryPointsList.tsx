@@ -41,7 +41,7 @@ export default function EditGeometryPointsList({
               onClick={() => onEditPoint(p.id)}
               onMouseEnter={() => onVertexHover?.(p.id)}
               onMouseLeave={() => onVertexHover?.(null)}
-              className="w-full text-left px-2 py-2.5 hover:bg-gray-50 flex items-start gap-2 transition-colors"
+              className="flex w-full items-start gap-2 px-2 py-2.5 text-left transition-colors hover:bg-primary-muted"
             >
               <FaMapPin className="size-4 text-primary mt-0.5 shrink-0" />
               <div className="min-w-0 flex-1">

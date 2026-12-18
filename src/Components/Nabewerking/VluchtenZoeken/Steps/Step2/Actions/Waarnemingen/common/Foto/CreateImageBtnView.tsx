@@ -7,7 +7,10 @@ export function CreateImageBtnView(props: {
   const content = useContent();
   return (
     <>
-      <label className="gray-button flex items-center" htmlFor={props.fileInputId}>
+      <label
+        className="secondary-button flex items-center"
+        htmlFor={props.fileInputId}
+      >
         <span>
           {
             content.nabewerking.vluchtenZoeken.step2.waarnemingen

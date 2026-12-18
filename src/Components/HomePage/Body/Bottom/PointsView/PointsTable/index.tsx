@@ -62,10 +62,10 @@ export default function PointsTable({
                 key={index}
                 className={`relative px-2 py-6 ${
                   isStarred
-                    ? "bg-blue-100"
+                    ? "bg-primary-muted"
                     : index % 2 === 0
-                    ? "bg-white hover:bg-gray-100"
-                    : "bg-gray-100 hover:bg-gray-200"
+                    ? "bg-white hover:bg-primary-muted"
+                    : "bg-surface hover:bg-primary-muted"
                 }`}
                 onMouseEnter={() => hoverPoint(point)}
                 onMouseLeave={clearHover}
@@ -83,7 +83,7 @@ export default function PointsTable({
                     >
                       <FaStar
                         className={`block h-4 w-4 shrink-0 ${
-                          isStarred ? "text-blue-500" : "text-gray-400"
+                          isStarred ? "text-primary" : "text-text-muted"
                         }`}
                       />
                     </button>

@@ -74,24 +74,29 @@ export default function Step2({
         }}
       />
 
-      <div className="flex justify-end gap-x-1 text-[12px] mt-6">
-        <button onClick={() => setAddPointStep(1)} className="gray-button">
+      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+        <button
+          type="button"
+          onClick={() => setAddPointStep(1)}
+          className="secondary-button"
+        >
           {content.common.vorige}
         </button>
 
-        <button onClick={handleUpdate} className="gray-button">
+        <button type="button" onClick={handleUpdate} className="secondary-button">
           {content.common.update}
         </button>
 
         <button
+          type="button"
           onClick={() => setAddPointStep(3)}
           disabled={coords.xCoord === 0 && coords.yCoord === 0}
-          className="gray-button"
+          className="primary-button"
         >
           {content.common.volgende}
         </button>
 
-        <button onClick={handleCancel} className="gray-button">
+        <button type="button" onClick={handleCancel} className="quiet-button">
           {content.common.annuleren}
         </button>
       </div>

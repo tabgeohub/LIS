@@ -54,8 +54,9 @@ export default function RemovePoint() {
 
   return (
     <button
+      type="button"
       onClick={() => removePoint(pointsTable[clickedPoint].id.toString())}
-      className="gray-button"
+      className="danger-button"
     >
       {content.voorbereiding.vluchtplanInformatie.editPointStep.ontkoppelen}
     </button>

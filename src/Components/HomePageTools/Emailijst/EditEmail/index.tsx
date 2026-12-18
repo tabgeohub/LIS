@@ -58,8 +58,8 @@ export default function EditEmail({
         />
       </div>
 
-      <div className="flex items-center justify-end gap-x-2 mt-4 mr-4">
-        <button type="button" onClick={handleUpdate} className="gray-button">
+      <div className="mr-4 mt-4 flex items-center justify-end gap-x-2">
+        <button type="button" onClick={handleUpdate} className="primary-button">
           {content.common.wijzigen}
         </button>
         <button
@@ -71,7 +71,7 @@ export default function EditEmail({
               step: "Emailijst - Edit email",
             });
           }}
-          className="gray-button"
+          className="quiet-button"
         >
           {content.common.annuleren}
         </button>

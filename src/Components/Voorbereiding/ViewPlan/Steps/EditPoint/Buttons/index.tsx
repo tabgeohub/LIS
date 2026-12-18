@@ -10,8 +10,12 @@ export default function Buttons(fields: EditPointDetailFields) {
   const content = useContent();
 
   return (
-    <div className="flex justify-end gap-x-1 text-[12px] mt-6 px-2">
-      <button onClick={() => setStep(2)} className="gray-button">
+    <div className="mt-6 flex justify-end gap-x-1 px-2 text-[12px]">
+      <button
+        type="button"
+        onClick={() => setStep(2)}
+        className="secondary-button"
+      >
         {content.common.vorige}
       </button>
 

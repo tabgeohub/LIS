@@ -76,8 +76,8 @@ export default function DeletePoint() {
           {labels.confirm}
         </p>
 
-        <div className="flex justify-end gap-x-1 text-[12px] mt-6">
-          <button type="button" onClick={handleSubmit} className="gray-button">
+        <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+          <button type="button" onClick={handleSubmit} className="danger-button">
             {labels.delete}
           </button>
 
@@ -90,7 +90,7 @@ export default function DeletePoint() {
                 step: "Delete point",
               });
             }}
-            className="gray-button"
+            className="quiet-button"
           >
             {labels.cancel}
           </button>

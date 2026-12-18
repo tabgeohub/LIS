@@ -57,16 +57,18 @@ export default function AddEmail({
         />
       </div>
 
-      <div className="flex items-center justify-end gap-x-2 mt-4 mr-4">
+      <div className="mr-4 mt-4 flex items-center justify-end gap-x-2">
         <button
+          type="button"
           disabled={emailToAdd === ""}
           onClick={handleCreate}
-          className="gray-button"
+          className="primary-button"
         >
           {content.common.toevoegen}
         </button>
 
         <button
+          type="button"
           onClick={() => {
             setStep("list");
 
@@ -75,7 +77,7 @@ export default function AddEmail({
               step: "Emailijst - Add email",
             });
           }}
-          className="gray-button"
+          className="quiet-button"
         >
           {content.common.annuleren}
         </button>

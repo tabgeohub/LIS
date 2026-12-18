@@ -64,7 +64,7 @@ export function EditFormPointsListScreen(props: {
         <button
           type="button"
           onClick={props.backToMetadata}
-          className="gray-button inline-flex items-center gap-1.5"
+          className="secondary-button inline-flex items-center gap-1.5"
         >
           <IoIosArrowBack className="size-4 shrink-0" aria-hidden />
           Terug naar geometrie
@@ -95,12 +95,12 @@ export function EditFormPointEditScreen(props: {
         <button
           type="button"
           onClick={props.backToPointsList}
-          className="gray-button inline-flex items-center gap-1.5"
+          className="secondary-button inline-flex items-center gap-1.5"
         >
           <IoIosArrowBack className="size-4 shrink-0" aria-hidden />
           Terug naar punten
         </button>
-        <button type="submit" className="gray-button">
+        <button type="submit" className="primary-button">
           {props.isUpdatingPoint ? "Updaten..." : "Update punt"}
         </button>
       </FormFooterBar>

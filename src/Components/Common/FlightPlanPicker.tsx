@@ -99,11 +99,11 @@ export default function FlightPlanPicker({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-slate-50">
+    <div className="flex h-full min-h-0 flex-col bg-surface">
       <div className="shrink-0 border-b border-border bg-white px-3 pb-1.5 pt-2">
         <div className="flex items-center gap-1.5">
-          <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
-            <FiSearch aria-hidden className="shrink-0 text-slate-500" />
+          <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-control border border-border px-2 focus-within:border-primary">
+            <FiSearch aria-hidden className="shrink-0 text-text-muted" />
             <input
               type="search"
               aria-label="Zoek een vluchtplan"
@@ -120,13 +120,13 @@ export default function FlightPlanPicker({
             type="button"
             title={common.kaartfilter}
             aria-label={common.kaartfilter}
-            className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+            className="grid size-9 place-items-center rounded-control text-text-muted hover:bg-primary-muted hover:text-primary"
             onClick={() => setOpenFilter(true)}
           >
             <FiFilter aria-hidden />
           </button>
         </div>
-        <p role="status" className="mt-1.5 text-right text-xs text-slate-500">
+        <p role="status" className="mt-1.5 text-right text-xs text-text-muted">
           {!isPending && !isError && (
             <>{plans.length} {plans.length === 1 ? "resultaat" : "resultaten"}</>
           )}
@@ -136,7 +136,7 @@ export default function FlightPlanPicker({
       <div className="flight-plan-list thin-scrollbar min-h-0 flex-1 overflow-y-auto !gap-1.5">
         {isPending && <FlightPlanPlaceholders />}
         {isError && (
-          <div role="alert" className="p-3 text-center text-sm text-slate-600">
+          <div role="alert" className="p-3 text-center text-sm text-text-muted">
             Vluchtplannen laden is niet gelukt.
             <button type="button" className="quiet-button" onClick={() => refetch()}>
               Opnieuw proberen
@@ -144,7 +144,7 @@ export default function FlightPlanPicker({
           </div>
         )}
         {!isPending && !isError && !plans.length && (
-          <p className="p-4 text-center text-sm text-slate-500">
+          <p className="p-4 text-center text-sm text-text-muted">
             {search.trim() ? "Geen vluchtplannen gevonden." : "Geen vluchtplannen beschikbaar."}
           </p>
         )}

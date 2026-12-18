@@ -34,6 +34,7 @@ export default function DeleteEmailModal({
 
         <div className="mt-4 flex justify-end gap-x-2 pr-4">
           <button
+            type="button"
             onClick={() => {
               setOpen(false);
 
@@ -42,12 +43,13 @@ export default function DeleteEmailModal({
                 step: "Emailijst - Delete email",
               });
             }}
-            className="gray-button"
+            className="quiet-button"
           >
             {content.common.annuleren}
           </button>
 
           <button
+            type="button"
             onClick={() => {
               deleteData({ id: selectedEmail.id, onSuccess: () => {
                 setOpen(false);
@@ -59,7 +61,7 @@ export default function DeleteEmailModal({
                 step: "Emailijst - Delete email",
               });
             }}
-            className="gray-button"
+            className="danger-button"
           >
             {content.common.verwijderen}
           </button>

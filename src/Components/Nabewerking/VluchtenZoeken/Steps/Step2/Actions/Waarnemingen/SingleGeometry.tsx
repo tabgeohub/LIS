@@ -25,7 +25,7 @@ export default function SingleGeometry({
     <div
       onMouseEnter={() => handleHoveredGeometry(geometry)}
       onMouseLeave={handleRemoveHoveredGeometry}
-      className={`p-1.5 relative ${selected ? "bg-gray-100" : "hover:bg-gray-50"} transition-all cursor-pointer`}
+      className={`relative cursor-pointer p-1.5 transition-colors ${selected ? "bg-primary-muted" : "hover:bg-primary-muted"}`}
       onClick={() => {
         setSelectedGeometry(geometry);
         logAction({

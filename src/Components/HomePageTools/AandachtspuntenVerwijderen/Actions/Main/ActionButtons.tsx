@@ -5,7 +5,8 @@ import { useContent } from "hooks/useContent";
 import { useDeletePointState } from "../../state/useDeletePointState";
 import type { EnrichedPointType } from "Types";
 
-const iconButton = "grid size-8 shrink-0 place-items-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-blue-700 focus-visible:outline-blue-700";
+const iconButton =
+  "grid size-8 shrink-0 place-items-center rounded-control text-text-muted hover:bg-primary-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
 
 export default function ActionButtons({ point }: { point: EnrichedPointType }) {
   const { setMainStep, setSelectedPoint, setSelectedPoints } = useDeletePointState();
@@ -37,7 +38,7 @@ export default function ActionButtons({ point }: { point: EnrichedPointType }) {
           <FiMoreHorizontal size={18} aria-hidden />
         </MenuButton>
         <MenuItems anchor="bottom end" modal={false}
-          className="z-[100] w-60 max-w-[calc(100vw-16px)] rounded-lg border border-slate-200 bg-white p-1 text-[13px] text-slate-700 shadow-lg outline-none [--anchor-gap:4px]">
+          className="z-[100] w-60 max-w-[calc(100vw-16px)] rounded-control border border-border bg-white p-1 text-[13px] text-text shadow-sm outline-none [--anchor-gap:4px]">
           <MenuItem>
             <button type="button" onClick={() => open("viewPlans")} className="point-menu-item">
               <FiEye aria-hidden />{btns.waarnemingenBekijken}
@@ -48,9 +49,9 @@ export default function ActionButtons({ point }: { point: EnrichedPointType }) {
               <FiPlus aria-hidden />Toevoegen aan vluchtplan
             </button>
           </MenuItem>
-          <div className="my-1 border-t border-slate-200" />
+          <div className="my-1 border-t border-border" />
           <MenuItem>
-            <button type="button" onClick={() => open("deletePoint")} className="point-menu-item text-red-700">
+            <button type="button" onClick={() => open("deletePoint")} className="point-menu-item text-danger">
               <FiTrash2 aria-hidden />{btns.aandachtspuntVerwijderen}
             </button>
           </MenuItem>

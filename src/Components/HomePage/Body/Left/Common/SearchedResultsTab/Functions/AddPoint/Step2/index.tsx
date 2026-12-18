@@ -42,7 +42,7 @@ export default function Step2({
       {filteredPlans.map((plan, index) => (
         <div
           key={index}
-          className="flex justify-between px-2 py-2 border-b-[2px] border-gray-100 text-sm hover:bg-blue-100 cursor-pointer"
+          className="flex cursor-pointer justify-between border-b-2 border-border px-2 py-2 text-sm hover:bg-primary-muted"
           onClick={() => setSelectedPlan(plan)}
         >
           <div>{plan.vluchtnummer}</div>

@@ -46,12 +46,17 @@ export default function DeletePoint() {
           {content.tools.aandachtspuntenVerwijderen.deletePoint.title}
         </p>
 
-        <div className="flex justify-end gap-x-1 text-[12px] mt-6">
-          <button onClick={handleSubmit} className="gray-button">
+        <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+          <button
+            type="button"
+            onClick={handleSubmit}
+            className="danger-button"
+          >
             {content.common.verwijderen}
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setMainStep("main");
 
@@ -60,7 +65,7 @@ export default function DeletePoint() {
                 step: "Delete point",
               });
             }}
-            className="gray-button"
+            className="quiet-button"
           >
             {content.common.annuleren}
           </button>

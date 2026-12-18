@@ -15,14 +15,14 @@ function MenuItem({
 }: MenuItemProps) {
   return (
     <div
-      className="flex items-start gap-3 p-2 hover:bg-gray-100 cursor-pointer border-b"
+      className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
       onClick={onClick}
     >
       <div>{icon}</div>
 
       <div>
-        <p className="text-[14px] font-semibold text-gray-800">{title}</p>
-        <p className="text-[12px] text-gray-500">{description}</p>
+        <p className="text-[14px] font-semibold text-text">{title}</p>
+        <p className="text-[12px] text-text-muted">{description}</p>
       </div>
     </div>
   );

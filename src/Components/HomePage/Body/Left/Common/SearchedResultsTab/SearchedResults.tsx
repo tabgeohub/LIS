@@ -78,9 +78,9 @@ export default function SearchedResults({
       </div>
 
       {flightPlansData?.length > 0 && (
-        <div className="relative flex justify-between px-2 py-[2px] text-sm border-b-[1px] border-gray-100 hover:bg-blue-100">
+        <div className="relative flex justify-between border-b border-border px-2 py-[2px] text-sm hover:bg-primary-muted">
           <div className="flex gap-x-2">
-            <FaMapMarkedAlt className="text-blue-400 text-lg" />
+            <FaMapMarkedAlt className="text-lg text-primary" />
             <div>({flightPlansData.length}) Vluchtplan</div>
           </div>
 
@@ -133,9 +133,9 @@ export default function SearchedResults({
       )}
 
       {pointsData?.length > 0 && (
-        <div className="relative flex justify-between px-2 py-[2px] text-sm border-b-[1px] border-gray-100 hover:bg-blue-100">
+        <div className="relative flex justify-between border-b border-border px-2 py-[2px] text-sm hover:bg-primary-muted">
           <div className="flex gap-x-2">
-            <FaMapMarkedAlt className="text-blue-400 text-lg" />
+            <FaMapMarkedAlt className="text-lg text-primary" />
             <div>({pointsData.length}) Aandachtspunten</div>
           </div>
           <div className="relative flex gap-x-2 my-auto">

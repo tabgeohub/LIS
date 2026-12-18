@@ -16,17 +16,17 @@ export default function TabsComp({
   ];
 
   return (
-    <div className="bg-gray-200">
+    <div className="bg-surface">
       <div className="flex gap-x-0.5">
         {tabsList.map((tab) => (
           <div
             key={tab.value}
             onClick={() => onTabChange(tab.value)}
             className={classNames(
-              "flex justify-between px-2 py-1 text-xs border border-gray-300 rounded-t-lg cursor-pointer",
+              "flex cursor-pointer justify-between rounded-t-lg border border-border px-2 py-1 text-xs",
               activeTab === tab.value
-                ? "bg-white text-black"
-                : "bg-gray-200 text-gray-700"
+                ? "bg-white text-text"
+                : "bg-surface text-text-muted hover:bg-primary-muted"
             )}
           >
             <p>{tab.label}</p>

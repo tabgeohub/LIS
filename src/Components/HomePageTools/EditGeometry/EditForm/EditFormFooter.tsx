@@ -19,7 +19,7 @@ export default function EditFormFooter({
       <button
         type="button"
         onClick={onCancel}
-        className="gray-button"
+        className="quiet-button"
         disabled={isSaving}
       >
         {annulerenLabel}
@@ -28,13 +28,13 @@ export default function EditFormFooter({
       <button
         type="button"
         onClick={openPointsEditor}
-        className="gray-button"
+        className="secondary-button"
         disabled={isSaving}
       >
         Punten bewerken
       </button>
 
-      <button type="submit" className="gray-button" disabled={isSaving}>
+      <button type="submit" className="primary-button" disabled={isSaving}>
         {isSaving ? "Opslaan..." : opslaanLabel}
       </button>
     </FormFooterBar>

@@ -40,7 +40,7 @@ export default function Step2({
       </div>
 
       <div className="flex justify-end">
-        <button onClick={handleCancel} className="gray-button">
+        <button type="button" onClick={handleCancel} className="quiet-button">
           {content.common.annuleren}
         </button>
       </div>

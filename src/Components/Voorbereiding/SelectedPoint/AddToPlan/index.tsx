@@ -21,19 +21,21 @@ export default function AddToPlan() {
   useAddToPlanSketch(step);
 
   return (
-    <div className="mt-2 p-1">
+    <div>
       <AddToPlanHeader
         onClose={() => {
           setSelectedTab("none");
           setSelectedBottomTab("Kaartlagenlijst");
         }}
       />
-      <AddToPlanSteps
-        step={step}
-        answer={answer}
-        setAnswer={setAnswer}
-        setStep={setStep}
-      />
+      <div className="p-lis-section">
+        <AddToPlanSteps
+          step={step}
+          answer={answer}
+          setAnswer={setAnswer}
+          setStep={setStep}
+        />
+      </div>
     </div>
   );
 }

@@ -84,8 +84,9 @@ export default function VliegrouteExporteren({
             )}
           </div>
 
-          <div className="flex justify-end gap-x-2 mt-6">
+          <div className="mt-6 flex justify-end gap-x-2">
             <button
+              type="button"
               onClick={() => {
                 setAction("none");
 
@@ -94,12 +95,13 @@ export default function VliegrouteExporteren({
                   step: "Second step - Export flight path",
                 });
               }}
-              className="gray-button"
+              className="secondary-button"
             >
               {content.common.vorige}
             </button>
 
             <button
+              type="button"
               onClick={() => {
                 exportFlightPath();
 
@@ -108,7 +110,7 @@ export default function VliegrouteExporteren({
                   step: "Second step - Export flight path",
                 });
               }}
-              className="gray-button"
+              className="primary-button"
             >
               {
                 content.nabewerking.vluchtenZoeken.step2.exportFlightPath
@@ -140,6 +142,7 @@ export default function VliegrouteExporteren({
 
           <div className="mt-lis-row flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row">
             <button
+              type="button"
               onClick={() => {
                 handleCopyLink();
 
@@ -148,7 +151,7 @@ export default function VliegrouteExporteren({
                   step: "Second step - Export flight path",
                 });
               }}
-              className="gray-button"
+              className="secondary-button"
             >
               {
                 content.nabewerking.vluchtenZoeken.step2.exportFlightPath
@@ -156,6 +159,7 @@ export default function VliegrouteExporteren({
               }
             </button>
             <button
+              type="button"
               onClick={() => {
                 setAction("none");
 
@@ -164,7 +168,7 @@ export default function VliegrouteExporteren({
                   step: "Second step - Export flight path",
                 });
               }}
-              className="gray-button"
+              className="quiet-button"
             >
               {content.common.vorige}
             </button>

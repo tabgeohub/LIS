@@ -6,7 +6,7 @@ import {
 export default function Head() {
   return (
     <div className={panelSectionHeaderClass}>
-      <h4 className={panelSectionTitleClass}>Kaartlagenlist</h4>
+      <h4 className={panelSectionTitleClass}>Kaartlagenlijst</h4>
     </div>
   );
 }

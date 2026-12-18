@@ -12,7 +12,7 @@ export function FotoPanelBackFooter(input: {
 }) {
   return (
     <div className="absolute bottom-0 left-0 flex w-full items-center justify-end gap-x-lis-row border-t border-border bg-white px-lis-section py-lis-row">
-      <button onClick={input.onBack} className="gray-button">
+      <button type="button" onClick={input.onBack} className="secondary-button">
         {input.vorigeLabel}
       </button>
     </div>
@@ -37,7 +37,7 @@ export function FotoPanelActionsFooter(input: {
         fileInputId={input.fileInputId}
         onAttachmentsUpdated={input.onAttachmentsUpdated}
       />
-      <button onClick={input.onBack} className="gray-button">
+      <button type="button" onClick={input.onBack} className="secondary-button">
         {input.vorigeLabel}
       </button>
     </div>

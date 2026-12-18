@@ -15,24 +15,24 @@ export default function Header({ setFilterTerm, count }: {
   usePanelHelp(list.header.replace("{pointsLength}", String(points.length)));
 
   return (
-    <div className="shrink-0 border-b border-slate-200 px-3 pt-3">
+    <div className="shrink-0 border-b border-border px-3 pt-3">
       <div className="flex items-center gap-1.5">
-        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-blue-600">
-          <FiSearch className="shrink-0 text-slate-500" aria-hidden />
+        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-control border border-border px-2 focus-within:border-primary">
+          <FiSearch className="shrink-0 text-text-muted" aria-hidden />
           <input type="search" aria-label="Filter resultaten" placeholder="Filter resultaten"
             onChange={(e) => setFilterTerm(e.target.value)}
             className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
         </label>
         <button type="button" title={content.common.kaartfilter} aria-label={content.common.kaartfilter}
-          className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+          className="grid size-9 place-items-center rounded-control text-text-muted hover:bg-primary-muted hover:text-primary"
           onClick={withLog("User clicked 'Filter' button", () => setMainStep("filter"))}>
           <FiFilter aria-hidden />
         </button>
       </div>
-      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 text-xs text-slate-500">
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 text-xs text-text-muted">
         <span role="status">{count} {count === 1 ? "resultaat" : "resultaten"}</span>
         {selectedPoints.length > 0 && (
-          <button type="button" className="min-h-8 text-blue-700 hover:underline" onClick={() => setSelectedPoints([])}>
+          <button type="button" className="min-h-8 text-primary hover:underline" onClick={() => setSelectedPoints([])}>
             {list.selecteerGeen}
           </button>
         )}

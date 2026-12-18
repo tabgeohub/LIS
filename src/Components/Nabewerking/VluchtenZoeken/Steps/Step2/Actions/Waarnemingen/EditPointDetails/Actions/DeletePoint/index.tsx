@@ -58,6 +58,7 @@ export default function DeletePoint({
   return (
     <>
       <button
+        type="button"
         onClick={() => {
           setOpen(true);
 
@@ -66,7 +67,7 @@ export default function DeletePoint({
             step: "Second step - Edit point",
           });
         }}
-        className="gray-button"
+        className="danger-button"
       >
         {content.common.verwijderen}
       </button>
@@ -87,6 +88,7 @@ export default function DeletePoint({
 
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button
+              type="button"
               onClick={() => {
                 setOpen(false);
 
@@ -95,16 +97,17 @@ export default function DeletePoint({
                   step: "Second step - Edit point",
                 });
               }}
-              className="gray-button"
+              className="quiet-button"
             >
               {content.common.annuleren}
             </button>
 
             <button
+              type="button"
               onClick={() => {
                 handleDelete();
               }}
-              className="gray-button"
+              className="danger-button"
             >
               {content.common.verwijderen}
             </button>

@@ -13,11 +13,19 @@ export default function Step1({
 
   return (
     <div>
-      <div className="flex justify-end mt-4 gap-x-2 px-2">
-        <button className="gray-button" onClick={() => setStep(2)}>
+      <div className="mt-4 flex justify-end gap-x-2 px-2">
+        <button
+          type="button"
+          className="primary-button"
+          onClick={() => setStep(2)}
+        >
           Toevoegen
         </button>
-        <button className="gray-button" onClick={() => setFase("all")}>
+        <button
+          type="button"
+          className="quiet-button"
+          onClick={() => setFase("all")}
+        >
           Annuleren
         </button>
       </div>

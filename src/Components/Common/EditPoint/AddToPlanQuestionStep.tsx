@@ -55,11 +55,11 @@ export default function AddToPlanQuestionStep({
       </div>
 
       <div className="flex justify-end gap-x-1 text-[12px] mt-6">
-        <button onClick={onNext} className="primary-button">
+        <button type="button" onClick={onNext} className="primary-button">
           {nextLabel}
         </button>
 
-        <button onClick={onCancel} className="secondary-button">
+        <button type="button" onClick={onCancel} className="quiet-button">
           {cancelLabel}
         </button>
       </div>

@@ -32,8 +32,8 @@ export default function SuccessPhase({
           onClick={onDirectDownload}
           disabled={isDownloading}
           aria-busy={isDownloading}
-          className={`gray-button flex items-center justify-between w-[210px] !px-3 !text-[14px] ${
-            isDownloading ? "opacity-70 cursor-not-allowed" : ""
+          className={`primary-button flex w-[210px] items-center justify-between !px-3 !text-[14px] ${
+            isDownloading ? "cursor-not-allowed opacity-70" : ""
           }`}
         >
           <span className="flex items-center gap-2">
@@ -69,8 +69,8 @@ export default function SuccessPhase({
         <button
           onClick={onCopyLink}
           disabled={!downloadInfo?.url}
-          className={`gray-button flex items-center justify-between w-[210px] !px-3 !text-[14px] ${
-            !downloadInfo?.url ? "opacity-50 cursor-not-allowed" : ""
+          className={`secondary-button flex w-[210px] items-center justify-between !px-3 !text-[14px] ${
+            !downloadInfo?.url ? "cursor-not-allowed opacity-50" : ""
           }`}
         >
           <span>
@@ -88,7 +88,7 @@ export default function SuccessPhase({
             step: "Third step",
           });
         }}
-        className="gray-button ml-auto"
+        className="quiet-button ml-auto"
       >
         {content.nabewerking.createReport.step3.done.buttons.close}
       </button>

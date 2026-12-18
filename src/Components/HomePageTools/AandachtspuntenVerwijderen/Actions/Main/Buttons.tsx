@@ -56,17 +56,17 @@ export default function Buttons() {
 
   return (
     <>
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-200 px-3 py-2 text-[13px] font-medium">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border px-3 py-2 text-[13px] font-medium">
         {selectedPoint && (
-          <span className="min-w-0 flex-1 truncate text-xs font-normal text-slate-600"
+          <span className="min-w-0 flex-1 truncate text-xs font-normal text-text-muted"
             title={selectedPoint.omschrijving}>{selectedPoint.omschrijving}</span>
         )}
-        <button type="button" className="h-9 rounded-md px-2 text-slate-600 hover:bg-slate-100"
+        <button type="button" className="quiet-button"
           onClick={withLog("User clicked 'Cancel' button", handleCancel)}>
           {labels.annuleren}
         </button>
         <button type="button"
-          className="h-9 rounded-md bg-red-700 px-3 text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+          className="danger-button"
           disabled={!selectedPoint || isDeleting}
           onClick={() => {
             setShowConfirmModal(true);

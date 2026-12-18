@@ -8,8 +8,8 @@ export function SelectedPointDetailsList({
     <div className="h-[50vh] overflow-y-scroll thin-scrollbar">
       {details.map((detail) => (
         <div key={detail.label} className="mt-3 -space-y-1">
-          <p className="text-xs text-gray-500 font-medium">{detail.label}</p>
-          <p className="text-base text-gray-700">{String(detail.value ?? "")}</p>
+          <p className="text-xs font-medium text-text-muted">{detail.label}</p>
+          <p className="text-base text-text">{String(detail.value ?? "")}</p>
         </div>
       ))}
     </div>

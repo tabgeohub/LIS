@@ -63,7 +63,7 @@ export default function ClickedPlan({
   return (
     <div>
       <div
-        className="flex items-start gap-3 p-2 hover:bg-gray-100 cursor-pointer border-b"
+        className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
         onClick={zoomToPoint}
       >
         <MdOutlineZoomIn className="text-primary text-2xl" />
@@ -79,7 +79,7 @@ export default function ClickedPlan({
       </div>
 
       <div
-        className="flex items-start gap-3 p-2 hover:bg-gray-100 cursor-pointer border-b"
+        className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
         onClick={goToPoint}
       >
         <MdOutlineZoomInMap className="text-primary text-2xl" />
@@ -94,7 +94,7 @@ export default function ClickedPlan({
       </div>
 
       <div
-        className="flex items-start gap-3 p-2 hover:bg-gray-100 cursor-pointer border-b"
+        className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
         onClick={removePoint}
       >
         <MdDelete className="text-primary text-2xl" />

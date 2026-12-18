@@ -122,7 +122,7 @@ export default function Form({
               step: "Second step - Form",
             });
           }}
-          className="gray-button !mt-10"
+          className="secondary-button !mt-10"
         >
           {
             content.nabewerking.vluchtenZoeken.step2.waarnemingen

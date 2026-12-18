@@ -109,8 +109,9 @@ export default function Step2Sub2({
         )}
       </div>
 
-      <div className="flex justify-end gap-x-1 text-[12px] mt-6">
+      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
         <button
+          type="button"
           onClick={() => {
             setSubStep(1);
 
@@ -119,12 +120,12 @@ export default function Step2Sub2({
               step: "Edit point details - Step 2",
             });
           }}
-          className="gray-button"
+          className="secondary-button"
         >
           Vorige
         </button>
 
-        <button className="gray-button" onClick={handleSubmit}>
+        <button type="button" className="primary-button" onClick={handleSubmit}>
           Opslaan
         </button>
       </div>

@@ -99,7 +99,7 @@ export default function List({
             onMouseEnter={() => HoveredPlan(plan)}
             onMouseLeave={() => handleMouseLeave(plan)}
           >
-            <div className="flex items-center justify-between border-b-[1px] border-gray-100 px-2 py-[2px] hover:bg-blue-100">
+            <div className="flex items-center justify-between border-b border-border px-2 py-[2px] hover:bg-primary-muted">
               <div className="relative flex items-center gap-2 text-sm font-medium text-gray-800">
                 <FaStar
                   className={`cursor-pointer ${
