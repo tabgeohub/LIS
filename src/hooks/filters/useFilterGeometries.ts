@@ -7,7 +7,7 @@ export function useFilterGeometries() {
   const { dbGeometries } = useGeometriesStore();
 
   return function filterGeometries(
-    herhalen: boolean,
+    herhalen: boolean | null,
     setFilteredGeometries: (value: Geometry[]) => void
   ) {
     setFilteredGeometries(

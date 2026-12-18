@@ -9,18 +9,17 @@ export default function Submit({
   activiteit,
   organisatie,
   specifiekLettenOp,
+  herhalen,
 }: EditPointDetailFields) {
-  const { clickedPoint, setStep, selectedPlan } = useViewPlanState();
-  const { pointsTable } = useOpenTable();
+  const { clickedPoint, setStep, selectedPlan, setSelectedPlan } = useViewPlanState();
+  const { pointsTable, setPointsTable } = useOpenTable();
 
-  const { update: updatePoint } = useUpdateData(
-    `/points/${pointsTable[clickedPoint].id}`
+  const { update: updatePoint, loading } = useUpdateData(
+    `/points/${pointsTable[clickedPoint]?.id}`
   );
 
   function handleSubmit() {
-    const pointToUpdate = selectedPlan?.points.find(
-      (p) => p.id === pointsTable[clickedPoint].id
-    );
+    const pointToUpdate = pointsTable[clickedPoint];
 
     if (!pointToUpdate) return;
 
@@ -33,7 +32,7 @@ export default function Submit({
         latitude: pointToUpdate.latitude,
         longitude: pointToUpdate.longitude,
         vertrouwelijk: pointToUpdate.vertrouwelijk,
-        herhalen: pointToUpdate.herhalen,
+        herhalen: herhalen ? 1 : 0,
         user_id: pointToUpdate.user_id,
         activiteit_id: activiteit,
         organisatie_id: organisatie,
@@ -41,6 +40,12 @@ export default function Submit({
         id: pointToUpdate.id,
       },
       onSuccess: () => {
+        const updated = { ...pointToUpdate, omschrijving, herhalen: herhalen ? 1 : 0, activiteit_id: activiteit,
+          organisatie_id: organisatie, specifiek_letten_op: specifiekLettenOp };
+        setPointsTable(pointsTable.map((point) => point.id === updated.id ? updated : point));
+        if (selectedPlan) setSelectedPlan({ ...selectedPlan,
+          points: selectedPlan.points.map((point) => point.id === updated.id ? updated : point),
+        });
         setStep(2);
       },
     });
@@ -49,7 +54,7 @@ export default function Submit({
   const content = useContent();
 
   return (
-    <button className="gray-button" onClick={handleSubmit}>
+    <button type="button" className="primary-button" disabled={loading} onClick={handleSubmit}>
       {content.common.opslaan}
     </button>
   );

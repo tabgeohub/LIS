@@ -3,11 +3,10 @@ import { useHandleCancel } from "hooks/handleCancel/useHandleCancel";
 import { useReuseFlightPlan } from "Components/Voorbereiding/ReuseFlightPlan/useReuseFlightPlan";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import { runWizardCleanup } from "hooks/wizard/useWizardCleanup";
-import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 
 export default function Buttons() {
   const { graphicsLayer } = useMapViewState();
-  const { setOpenFilter, clear, setStep, selectedPlan } = useReuseFlightPlan();
+  const { clear, setStep, selectedPlan } = useReuseFlightPlan();
   const handleCancel = useHandleCancel();
   const { withLog, labels, content } = useWizardButtons("First step");
 
@@ -18,28 +17,24 @@ export default function Buttons() {
   }
 
   return (
-    <WizardButtonBar
-      className=""
-      buttons={[
-        {
-          label: labels.filteren,
-          onClick: withLog(
-            "User clicked 'Filter' button",
-            () => setOpenFilter(true)
-          ),
-        },
-        {
-          label: content.voorbereiding.vluchtplanHergebruiken.step1.kopieerVluchtplan,
-          disabled: !selectedPlan,
-          onClick: withLog("User clicked 'Next' button", handleNext),
-        },
-        {
-          label: labels.annuleren,
-          onClick: withLog("User clicked 'Cancel' button", () =>
-            runWizardCleanup({ actions: [() => handleCancel(), clear] })
-          ),
-        },
-      ]}
-    />
+    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border bg-white p-2">
+      <button
+        type="button"
+        className="primary-button"
+        disabled={!selectedPlan}
+        onClick={withLog("User clicked 'Next' button", handleNext)}
+      >
+        {content.voorbereiding.vluchtplanHergebruiken.step1.kopieerVluchtplan}
+      </button>
+      <button
+        type="button"
+        className="quiet-button !px-2"
+        onClick={withLog("User clicked 'Cancel' button", () =>
+          runWizardCleanup({ actions: [() => handleCancel(), clear] })
+        )}
+      >
+        {labels.annuleren}
+      </button>
+    </div>
   );
 }

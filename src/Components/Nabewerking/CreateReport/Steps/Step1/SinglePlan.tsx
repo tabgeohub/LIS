@@ -1,3 +1,4 @@
+import FlightPlanClickableRow from "Components/Common/FlightPlanClickableRow";
 import { useCreateReportState } from "Components/Nabewerking/CreateReport/state/useCreateReportState";
 import { FinishedFlightPlanType } from "Types/finished_plans";
 import { useFinishedPlanMapHighlight } from "hooks/hover-click/useFinishedPlanMapHighlight";
@@ -11,16 +12,13 @@ export default function SinglePlan({ plan }: { plan: FinishedFlightPlanType }) {
   const onClick = useCreateReportPlanClick(plan, setSelectedPlan);
 
   return (
-    <div
+    <FlightPlanClickableRow
+      selected={selectedPlan?.id === plan.id}
       onMouseEnter={() => handleHover(plan)}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      className={`p-2 
-        ${plan.status === "in-progress" && "bg-neutral-200"}
-        ${selectedPlan === plan && "bg-gray-100"}
-        hover:cursor-pointer hover:bg-gray-100 relative`}
     >
-      <FlightPlanSummary plan={plan} />
-    </div>
+      <FlightPlanSummary plan={plan} showStatus />
+    </FlightPlanClickableRow>
   );
 }

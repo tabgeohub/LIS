@@ -1,4 +1,5 @@
 import { CgSpinner } from "react-icons/cg";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function EditPointMapClickStep({
   instructionText,
@@ -21,14 +22,10 @@ export default function EditPointMapClickStep({
   isLoading: boolean;
   loadingText: string;
 }) {
+  usePanelHelp(["Klik op de kaart", instructionText]);
+
   return (
     <div>
-      <p className="text-gray-800 leading-3 text-[12px]">Klik op de kaart</p>
-
-      <p className="text-gray-800 leading-3 text-[12px] mt-2">
-        {instructionText}
-      </p>
-
       <div className="mt-4 flex aspect-square w-[35px] cursor-pointer items-center justify-center rounded-control border border-border bg-surface transition-all duration-theme group hover:border-primary hover:bg-primary">
         <div className="h-2 w-2 rounded-full border border-border bg-primary transition-all duration-theme group-hover:bg-white" />
       </div>

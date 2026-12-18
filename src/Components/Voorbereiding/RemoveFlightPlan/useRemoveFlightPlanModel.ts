@@ -29,6 +29,7 @@ export function useRemoveFlightPlanModel() {
   return {
     setFilterTerm: store.setFilterTerm,
     openFilter: store.openFilter,
+    setOpenFilter: store.setOpenFilter,
     showAllPlans,
     setShowAllPlans,
     plans,

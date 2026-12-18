@@ -5,20 +5,17 @@ import type { StepContentViewProps } from "./stepContentViewProps";
 export function StepContentView(p: StepContentViewProps) {
   if (p.openFilter) {
     return (
-      <div className="p-1.5 h-full">
+      <div className="h-full p-1.5">
         <Filter
           herhalen={p.herhalen}
           setOpenFilter={p.setOpenFilter}
           setFilteredPoints={p.setFilteredPoints}
+          setFilteredGeometries={p.setFilteredGeometries}
         />
       </div>
     );
   }
-  const { openFilter: _o, setOpenFilter: _s, setFilteredPoints: _f, ...lists } =
-    p;
-  return (
-    <div className="p-1.5 h-full">
-      <StepContentLists {...lists} />
-    </div>
-  );
+
+  const { openFilter: _o, setFilteredPoints: _f, ...lists } = p;
+  return <StepContentLists {...lists} />;
 }

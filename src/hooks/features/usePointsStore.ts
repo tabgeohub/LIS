@@ -2,6 +2,7 @@ import { create } from "zustand";
 import axios from "axios";
 import { EnrichedPointType } from "Types";
 import { getBackEndUrl } from "@helpers/http/getBackEndUrl";
+import { getFeatureSessionGeneration } from "./sessionGeneration";
 
 type PointsFilters = {
   activiteit?: string;
@@ -94,12 +95,13 @@ async function loadPoints(input: {
   set: (partial: Partial<PointsState>) => void;
 }): Promise<void> {
   const { filters, set } = input;
+  const session = getFeatureSessionGeneration();
   try {
     const url = `${getBackEndUrl()}/api/points?hasGeometry=false`;
     const res = await axios.get<EnrichedPointType[]>(url, {
       params: buildPointsQueryParams(filters),
     });
-    set({ points: res.data, dbPoints: res.data });
+    if (session === getFeatureSessionGeneration()) set({ points: res.data, dbPoints: res.data });
   } catch (error) {
     console.error("Failed to fetch points:", error);
   }

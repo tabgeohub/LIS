@@ -1,7 +1,14 @@
-import PanelActionButtons from "Components/Common/PanelActionButtons";
+import PanelActionButtons, {
+  type PanelAction,
+} from "Components/Common/PanelActionButtons";
 
-type Action = { label: string; onClick: () => void };
-
-export function SelectedPointActions({ actions }: { actions: Action[] }) {
-  return <PanelActionButtons actions={actions} />;
+export function SelectedPointActions({ actions }: { actions: PanelAction[] }) {
+  return (
+    <PanelActionButtons
+      actions={actions}
+      appearance="light"
+      layout="stack"
+      className="mt-3 flex flex-col gap-1.5"
+    />
+  );
 }

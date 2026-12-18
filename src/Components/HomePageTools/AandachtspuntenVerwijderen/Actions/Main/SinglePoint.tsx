@@ -1,59 +1,25 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import { EnrichedPointType } from "Types";
+import type { EnrichedPointType } from "Types";
 import ActionButtons from "./ActionButtons";
-import usePointClick from "hooks/hover-click/usePointClick";
 import usePointHover from "hooks/hover-click/usePointHover";
-import { useDeletePointState } from "Components/HomePageTools/AandachtspuntenVerwijderen/state/useDeletePointState";
-import useLogAction from "hooks/useLogAction";
-import { useEffect } from "react";
+import { useDeletePointState } from "../../state/useDeletePointState";
 
 export default function SinglePoint({ point }: { point: EnrichedPointType }) {
-  const logAction = useLogAction();
-
   const { selectedPoints, setSelectedPoints } = useDeletePointState();
-
-  const handleSelectChange = () => {
-    // Radio button: select only this point
-    setSelectedPoints([point]);
-  };
-
-  usePointClick(selectedPoints);
   const { handleHoveredPoint, handleRemoveHoverePoint } = usePointHover();
-
-  useEffect(() => {
-    logAction({
-      message: "User is selecting points",
-      step: "Main step",
-      newData: {
-        points: selectedPoints,
-      },
-    });
-  }, [selectedPoints]);
+  const selected = selectedPoints[0]?.id === point.id;
 
   return (
     <div
       onMouseEnter={() => handleHoveredPoint(point)}
       onMouseLeave={handleRemoveHoverePoint}
-      onClick={() => {
-        setSelectedPoints([point]);
-      }}
-      className={`p-2 transition-all shadow ${selectedPoints.includes(point) ? "bg-gray-100" : "hover:bg-gray-50"
-        }`}
+      className={`flex items-center border-b border-slate-100 pl-3 pr-2 text-sm ${selected ? "bg-blue-50 text-blue-900" : "text-slate-800 hover:bg-slate-50"}`}
     >
-      <div className="flex items-center gap-x-1 cursor-pointer">
-        <input
-          id={`radio-${point.id}`}
-          type="radio"
-          name="selectedPoint"
-          checked={selectedPoints.length === 1 && selectedPoints[0]?.id === point.id}
-          onChange={handleSelectChange}
-          className="h-3 w-3 mt-0.5 cursor-pointer"
-        />
-        <label htmlFor={`radio-${point.id}`} className="text-gray-900 cursor-pointer text-[14px]">
-          {point.omschrijving}
-        </label>
-      </div>
-
+      <label className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-2">
+        <input type="radio" name="selectedPoint" checked={selected}
+          onChange={() => setSelectedPoints([point])}
+          className="size-3.5 shrink-0 cursor-pointer accent-blue-600" />
+        <span className="break-words min-w-0">{point.omschrijving}</span>
+      </label>
       <ActionButtons point={point} />
     </div>
   );

@@ -9,6 +9,7 @@ import {
   useDeletePointState,
 } from "Components/HomePageTools/AandachtspuntenVerwijderen/state/useDeletePointState";
 import { useState } from "react";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import { applyDeletePointCoordinatePatch } from "./applyDeletePointCoordinatePatch";
 
 export default function Step2Sub2({
@@ -17,6 +18,9 @@ export default function Step2Sub2({
 }: EditPointStep2Sub2Props) {
   const logAction = useLogAction();
   const content = useContent();
+  usePanelHelp(
+    content.tools.aandachtspuntenVerwijderen.editPoint.step2.coördinatenInvoeren
+  );
 
   const [coordinateSystem, setCoordinateSystem] = useState<string>("RD");
 
@@ -56,13 +60,6 @@ export default function Step2Sub2({
 
   return (
     <div>
-      <p className="text-gray-800 leading-3 text-[12px]">
-        {
-          content.tools.aandachtspuntenVerwijderen.editPoint.step2
-            .coördinatenInvoeren
-        }
-      </p>
-
       <div className="mt-6 space-y-3">
         <SelectComp
           value={coordinateSystem}

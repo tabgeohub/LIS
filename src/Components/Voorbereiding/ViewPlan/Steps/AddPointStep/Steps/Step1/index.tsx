@@ -5,6 +5,7 @@ import SearchWidget from "Components/Voorbereiding/EnrichedAddPoint/Common/Searc
 import CancelModal from "Components/Common/CancelModal";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
 
 export default function Step1({
@@ -22,12 +23,12 @@ export default function Step1({
   const logAction = useLogAction();
 
   const content = useContent();
+  usePanelHelp(
+    content.voorbereiding.vluchtplanInformatie.addPointStep.step1.text1
+  );
 
   return (
     <div>
-      <p className="text-gray-800 leading-3 text-[12px] h-full">
-        {content.voorbereiding.vluchtplanInformatie.addPointStep.step1.text1}
-      </p>
       <div className="bg-gray-100 group cursor-pointer hover:bg-primary border transition-all duration-300 w-[35px] aspect-square border-gray-200 rounded-lg flex items-center justify-center mt-4">
         <div className="bg-primary group-hover:bg-gray-100 border w-2 h-2 rounded-full transition-all duration-300" />
       </div>

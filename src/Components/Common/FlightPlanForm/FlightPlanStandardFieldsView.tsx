@@ -25,6 +25,7 @@ export type FlightPlanStandardFieldsProps = {
   header?: ReactNode;
   footer?: ReactNode;
   className?: string;
+  section?: "details" | "flight";
 };
 
 export default function FlightPlanStandardFieldsView({
@@ -41,6 +42,7 @@ export default function FlightPlanStandardFieldsView({
   header,
   footer,
   className = "space-y-3",
+  section,
 }: FlightPlanStandardFieldsProps) {
   const waarnemerField =
     waarnemerOptions != null ? (
@@ -62,11 +64,16 @@ export default function FlightPlanStandardFieldsView({
       />
     );
 
+  const descriptionDetails = <>
+    <InputComp label={labels.doelEnHoofdthema} value={fields.doelEnHoofdthema} setValue={fields.setDoelEnHoofdthema} />
+    <InputComp label={labels.aanvullendeInfo} value={fields.aanvullendeInfo} setValue={fields.setAanvullendeInfo} />
+  </>;
+
   return (
     <div className={className}>
       {header}
 
-      {omschrijvingAsTextArea ? (
+      {section !== "flight" && (omschrijvingAsTextArea ? (
         <div className="grid grid-cols-6 gap-x-2 items-start">
           <TextAreaComp
             value={fields.omschrijving}
@@ -80,8 +87,11 @@ export default function FlightPlanStandardFieldsView({
           value={fields.omschrijving}
           setValue={fields.setOmschrijving}
         />
-      )}
+      ))}
 
+      {section === "details" && descriptionDetails}
+
+      {section !== "details" && <>
       <SelectComp
         label={labels.piloot}
         value={fields.piloot}
@@ -123,17 +133,7 @@ export default function FlightPlanStandardFieldsView({
         type="number"
       />
 
-      <InputComp
-        label={labels.doelEnHoofdthema}
-        value={fields.doelEnHoofdthema}
-        setValue={fields.setDoelEnHoofdthema}
-      />
-
-      <InputComp
-        label={labels.aanvullendeInfo}
-        value={fields.aanvullendeInfo}
-        setValue={fields.setAanvullendeInfo}
-      />
+      {!section && descriptionDetails}
 
       <InputComp
         label={labels.geplandeVliegduur}
@@ -141,6 +141,7 @@ export default function FlightPlanStandardFieldsView({
         setValue={fields.setGeplandeVliegduur}
         disabled={geplandeVliegduurDisabled}
       />
+      </>}
 
       {footer}
     </div>

@@ -5,6 +5,7 @@ import {
   GeometrySymbolOptions,
 } from "@helpers/ArcGISHelpers/createGeometryGraphic";
 import { validateMapView } from "@helpers/ArcGISHelpers/validateMapView";
+import type { Geometry } from "hooks/features";
 
 export const yellowGeometrySymbol: GeometrySymbolOptions = {
   fillColor: [255, 255, 0, 0.3],
@@ -14,12 +15,7 @@ export const yellowGeometrySymbol: GeometrySymbolOptions = {
   lineWidth: 3,
 };
 
-type TableGeometry = {
-  id: number;
-  type?: string;
-  omschrijving?: string;
-  points?: Array<{ longitude: number; latitude: number }>;
-};
+type TableGeometry = Geometry;
 
 function clearGeometryGraphics(layer: __esri.GraphicsLayer): void {
   layer.graphics
@@ -52,12 +48,12 @@ export function syncYellowGeometryTableGraphics(input: {
   geometriesTable: TableGeometry[] | null | undefined;
 }) {
   const layer = input.yellowGraphicsLayer;
-  if (!validateMapView(input.mapView, layer) || !layer || !input.geometriesTable?.length) {
+  if (!validateMapView(input.mapView, layer) || !layer) {
     return;
   }
 
   clearGeometryGraphics(layer);
-  const graphics = buildYellowGeometryGraphics(input.geometriesTable);
+  const graphics = buildYellowGeometryGraphics(input.geometriesTable ?? []);
   if (graphics.length) layer.addMany(graphics);
 }
 
@@ -110,10 +106,11 @@ export function goToGeometryCenter(input: {
   points: Array<{ longitude: number; latitude: number }>;
   zoom?: number;
 }) {
+  const zoom = input.zoom;
   if (!canGoToGeometryCenter(input)) return;
 
   const center = averagePointCenter(input.points);
-  input.mapView.zoom = input.zoom ?? 12;
+  input.mapView.zoom = zoom ?? 12;
   input.mapView.goTo(
     new Point({
       longitude: center.longitude,

@@ -1,5 +1,4 @@
-import { ReactNode } from "react";
-import { classNames } from "helpers/dom/classNames";
+import type { ReactNode } from "react";
 
 type FlightPlanClickableRowProps = {
   selected: boolean;
@@ -7,40 +6,37 @@ type FlightPlanClickableRowProps = {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   children: ReactNode;
-  className?: string;
+  action?: ReactNode;
+  compact?: boolean;
 };
 
-/** Shared clickable row shell for flight-plan list items (iOS selected-card language). */
 export default function FlightPlanClickableRow({
   selected,
   onClick,
   onMouseEnter,
   onMouseLeave,
   children,
-  className = "",
+  action,
+  compact = false,
 }: FlightPlanClickableRowProps) {
   return (
     <div
-      role="button"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onClick();
-        }
-      }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className={classNames(
-        "cursor-pointer border-l-2 p-lis-row transition-colors duration-theme",
-        selected
-          ? "border-primary bg-primary-muted"
-          : "border-transparent hover:bg-primary-muted/60",
-        className
-      )}
+      data-selected={selected}
+      className="flight-plan-card"
     >
-      {children}
+      <button
+        type="button"
+        aria-pressed={selected}
+        onClick={onClick}
+        className={`group flex min-w-0 flex-1 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-primary-dark ${
+          compact ? "px-2.5 py-2" : "p-3"
+        }`}
+      >
+        {children}
+      </button>
+      {action}
     </div>
   );
 }

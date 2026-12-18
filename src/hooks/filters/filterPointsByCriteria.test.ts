@@ -43,4 +43,16 @@ describe("filterPointsByCriteria", () => {
     });
     expect(bounded.map((point) => point.id)).toEqual([2]);
   });
+
+  it("skips the recurring constraint when herhalen is null", () => {
+    const any = filterPointsByCriteria(points, {
+      herhalen: null,
+      activityFilter: "",
+      periodFilter: "Alle",
+      dateFrom: "",
+      dateTo: "",
+      filterText: "",
+    });
+    expect(any.map((point) => point.id)).toEqual([1, 2]);
+  });
 });

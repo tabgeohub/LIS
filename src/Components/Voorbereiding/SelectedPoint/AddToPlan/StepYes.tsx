@@ -5,6 +5,7 @@ import { useState } from "react";
 import { LuHexagon } from "react-icons/lu";
 import { useMapViewState } from "hooks/zustand/ui";
 import { usePointsStore } from "hooks/features";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 export default function StepYes({
   setStep,
 }: {
@@ -18,15 +19,16 @@ export default function StepYes({
   const { setSelectedBottomTab } = useSelectedBottomTabState();
   const { yellowGraphicsLayer } = useMapViewState();
   const { setPolygonPoints } = usePointsStore();
+  usePanelHelp(
+    subStep === 1
+      ? "Teken een gebied om één of meerdere aandachtspunten te selecteren."
+      : "Klik op 'Toevoegen' als u de in de kaart geselecteerde aandachtspunten wilt toevoegen aan een vluchtplan. Wanneer u de selectie wilt aanpassen, klik dan op 'Annuleren' om terug te gaan naar de resultatenlijst."
+  );
 
   return (
     <div className="p-1">
       {subStep === 1 && (
         <>
-          <p className="text-[12px] mb-2">
-            Teken een gebied om één of meerdere aandachtspunten te selecteren.
-          </p>
-
           <button className="bg-primary/10 group hover:bg-primary p-1 rounded border border-primary/30 transition-all">
             <LuHexagon className="text-primary text-2xl group-hover:text-white transition-all" />
           </button>
@@ -82,12 +84,6 @@ export default function StepYes({
 
       {subStep === 2 && (
         <>
-          <div className="text-[12px] mt-2">
-            Klik op 'Toevoegen' als u de in de kaart geselecteerde
-            aandachtspunten wilt toevoegen aan een vluchtplan. Wanneer u de
-            selectie wilt aanpassen, klik dan op 'Annuleren' om terug te gaan
-            naar de resultatenlijst.
-          </div>
           <div className="flex justify-end gap-x-1 text-[12px] mt-6">
             <button
               onClick={() => {

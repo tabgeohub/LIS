@@ -13,7 +13,7 @@ import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 
 export default function Buttons() {
   const { withLog, labels } = useWizardButtons("First step");
-  const { step, setStep, selectedPlan, setOpenFilter } = useFinishedPlansState();
+  const { step, setStep, selectedPlan } = useFinishedPlansState();
   const { setSelectedTab } = useTabState();
   const { graphicsLayer, graphicsLayerHover, redGraphicsLayer, mapView } =
     useMapViewState();
@@ -50,13 +50,6 @@ export default function Buttons() {
     <WizardButtonBar
       className="flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row"
       buttons={[
-        {
-          label: labels.filteren,
-          variant: "secondary",
-          onClick: withLog("User clicked 'Filter' button", () =>
-            setOpenFilter(true)
-          ),
-        },
         {
           label: labels.volgende,
           variant: "primary",

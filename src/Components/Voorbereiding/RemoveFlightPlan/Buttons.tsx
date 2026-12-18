@@ -8,16 +8,12 @@ export default function Buttons() {
   const { withLog, labels } = useWizardButtons("Remove flight plan");
   const { setSelectedTab } = useTabState();
   const { graphicsLayer, graphicsLayerHover } = useMapViewState();
-  const { setOpenFilter, setOpenDeleteModal, selectedPlan } = useDeleteFlightPlan();
+  const { setOpenDeleteModal, selectedPlan } = useDeleteFlightPlan();
 
   return (
     <WizardButtonBar
       className=""
       buttons={[
-        {
-          label: labels.filteren,
-          onClick: withLog("User clicked 'Filter' button", () => setOpenFilter(true)),
-        },
         {
           label: labels.volgende,
           onClick: withLog("User clicked 'Next' button", () => setOpenDeleteModal(true)),

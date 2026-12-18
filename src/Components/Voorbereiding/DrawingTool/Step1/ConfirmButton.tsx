@@ -1,6 +1,5 @@
 import { TbCheck } from "react-icons/tb";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
-import { classNames } from "helpers/dom/classNames";
 import Polyline from "@arcgis/core/geometry/Polyline";
 import Polygon from "@arcgis/core/geometry/Polygon";
 import { useDrawingStore } from "Components/Voorbereiding/DrawingTool/useDrawingStore";
@@ -56,18 +55,11 @@ export default function ConfirmButton({
       type="button"
       onClick={handleConfirm}
       disabled={!hasGraphics}
-      className={classNames(
-        "flex items-center justify-center gap-1.5 rounded-control px-3 py-2 text-xs font-semibold",
-        "transition-colors duration-theme ease-theme",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-        hasGraphics
-          ? "cursor-pointer bg-primary text-white hover:bg-primary-hover"
-          : "cursor-not-allowed bg-field-disabled text-text-disabled opacity-[0.45]"
-      )}
+      className="inline-flex h-[35px] items-center justify-center gap-1.5 rounded-control bg-primary px-3 text-xs font-semibold text-white transition-colors enabled:hover:bg-primary-hover focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
       title={hasGraphics ? "Tekeningen opslaan" : "Geen tekeningen om op te slaan"}
     >
-      <TbCheck className="h-3.5 w-3.5" />
-      <span>Opslaan</span>
+      <TbCheck aria-hidden className="size-4" />
+      Opslaan
     </button>
   );
 }

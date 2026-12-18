@@ -1,25 +1,21 @@
+import FlightPlanSummary from "Components/Common/FlightPlanSummary";
+import FlightPlanClickableRow from "Components/Common/FlightPlanClickableRow";
 import { useHoveredPlanState } from "hooks/zustand/hoveredPlanState";
 import { FlightPlanType } from "Types";
-import { FaMapMarkedAlt } from "react-icons/fa";
-import { FaLock } from "react-icons/fa6";
 import { PiMicrosoftExcelLogoFill } from "react-icons/pi";
 import { saveAs } from "file-saver";
 import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
-import { GoCheckCircleFill } from "react-icons/go";
-import { TbCancel } from "react-icons/tb";
-import dayjs from "dayjs";
 import useLogAction from "hooks/useLogAction";
-import { classNames } from "helpers/dom/classNames";
 import { usePlanClick } from "hooks/hover-click/usePlanClick";
 import usePlanHover from "hooks/hover-click/usePlanHover";
 import { POINT_EXPORT_COLUMNS } from "helpers/points/pointColumnKeys";
 import { buildFlightPlanPointExportRows } from "Components/HomePage/helpers/points/flightPlanPointExcel";
 import { buildXlsxBuffer } from "Components/HomePage/helpers/tableExports/xlsxExport";
+import { viewPlanStatusLabel } from "../../viewPlanAvailability";
 
 export default function SinglePlan({
   plan,
 }: {
-  index: number;
   plan: FlightPlanType;
 }) {
   const logAction = useLogAction();
@@ -50,13 +46,15 @@ export default function SinglePlan({
   };
 
   return (
-    <div
+    <FlightPlanClickableRow
+      selected={selectedPlan?.id === plan.id}
       onMouseEnter={() => handleHover(plan)}
       onMouseLeave={() => {
         setHoveredPoints(null);
         handleMouseLeave();
       }}
       onClick={() => {
+        setSelectedPlan(plan);
         handleClick(plan, setSelectedPlan);
         logAction({
           message: "User selected a flight plan",
@@ -64,46 +62,24 @@ export default function SinglePlan({
           newData: { vluchtnummer: plan.vluchtnummer, planId: plan.id },
         });
       }}
-      className={classNames(
-        "hover:cursor-pointer hover:bg-gray-100 relative p-2",
-        selectedPlan?.id === plan.id && " bg-gray-200",
-        (plan.status === "in-progress" ||
-          plan.status === "finished" ||
-          plan.status === "canceled") &&
-          " bg-neutral-200 "
-      )}
+      action={
+        <button
+          type="button"
+          title="Exporteren naar Excel"
+          aria-label={`Exporteer ${plan.vluchtnummer} naar Excel`}
+          className="mr-2 mt-2 grid size-8 shrink-0 place-items-center rounded-md text-primary hover:bg-blue-100"
+          onClick={() => exportExcel(plan)}
+        >
+          <PiMicrosoftExcelLogoFill size={19} aria-hidden />
+        </button>
+      }
     >
-      <div className="flex justify-between">
-        <div className="flex items-center gap-x-2">
-          <FaMapMarkedAlt className="size-6 text-blue-500" />
-          <p className="text-[12px]">{plan.vluchtnummer}</p>
-        </div>
-        <span className="my-auto">
-          <PiMicrosoftExcelLogoFill
-            className="text-blue-500 my-auto text-xl"
-            onClick={() => exportExcel(plan)}
-          />
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <FlightPlanSummary plan={plan} />
+        <span className="self-start rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+          {viewPlanStatusLabel(plan.status)}
         </span>
-      </div>
-
-      <div className="text-[10px] text-gray-500 mt-2">
-        <p>Omschrijving: {plan.omschrijving}</p>
-        <p>Doel en hoofdthema: {plan.hoofdthema}</p>
-        <p>Aanvullende informatie: {plan.aanvullende}</p>
-        <p>Inspectiedatum: {dayjs(plan.datum).format("YYYY-MM-DD")}</p>
-      </div>
-
-      {plan.status === "in-progress" && (
-        <FaLock className="absolute bottom-2 right-3 text-gray-500" />
-      )}
-
-      {plan.status === "finished" && (
-        <GoCheckCircleFill className="absolute bottom-2 right-3 text-green-500" />
-      )}
-
-      {plan.status === "canceled" && (
-        <TbCancel className="absolute bottom-2 right-3 text-red-500" />
-      )}
-    </div>
+      </span>
+    </FlightPlanClickableRow>
   );
 }

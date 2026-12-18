@@ -1,5 +1,6 @@
 import SelectComp from "Components/Common/FormComponents/SelectComp";
 import { InputCompNum } from "Components/Common/FormComponents/InputCompNum";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 type EditPointCoordinatesFormProps = {
   coordinateSystem: string;
@@ -15,13 +16,12 @@ type EditPointCoordinatesFormProps = {
 };
 
 export function EditPointCoordinatesForm(props: EditPointCoordinatesFormProps) {
+  usePanelHelp(
+    "Wijzig de coördinaten van het punt. U kunt ook op de kaart klikken om de coördinaten bij te werken."
+  );
+
   return (
     <div className="px-2 space-y-3 mt-4">
-      <p className="text-gray-800 leading-3 text-[12px]">
-        Wijzig de coördinaten van het punt. U kunt ook op de kaart klikken om
-        de coördinaten bij te werken.
-      </p>
-
       <SelectComp
         value={props.coordinateSystem}
         setValue={props.setCoordinateSystem}

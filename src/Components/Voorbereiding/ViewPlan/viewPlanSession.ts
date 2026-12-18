@@ -9,6 +9,7 @@ import {
   type FlightPlanFormFieldSetters,
 } from "hooks/zustand/shared/flightPlanFormFields";
 import type { TabType } from "Types";
+import { canLeaveViewPlan } from "./useViewPlanLeaveGuard";
 
 export function resetViewPlanSession(input: {
   setVluchtnummer: (value: string) => void;
@@ -48,7 +49,8 @@ export function useViewPlanCancel(setVluchtnummer: (value: string) => void) {
   const { resetFeatures } = useResetFeatures();
   const viewPlanSetters = useViewPlanState();
 
-  return () =>
+  return () => {
+    if (!canLeaveViewPlan()) return;
     resetViewPlanSession({
       setVluchtnummer,
       graphicsLayer,
@@ -59,4 +61,5 @@ export function useViewPlanCancel(setVluchtnummer: (value: string) => void) {
       setSelectedTab,
       setViewPlanState: viewPlanSetters,
     });
+  };
 }

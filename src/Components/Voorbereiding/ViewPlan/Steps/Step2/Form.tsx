@@ -1,5 +1,4 @@
 import InputComp from "Components/Common/FormComponents/InputComp";
-import { useAuth } from "hooks/zustand/ui";
 import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
 import FlightPlanStandardFields, {
   pickFlightPlanFormFields,
@@ -9,26 +8,29 @@ import { useFlightPlanStandardSelectProps } from "Components/Common/FlightPlanFo
 export default function Form({
   vluchtnummer,
   setVluchtnummer,
+  section,
 }: {
   vluchtnummer: string;
   setVluchtnummer: (value: string) => void;
+  section: "details" | "flight";
 }) {
   const selectProps = useFlightPlanStandardSelectProps({
     typeLuchtvaartuigOptions: [],
   });
   const viewPlanState = useViewPlanState();
   const fields = pickFlightPlanFormFields(viewPlanState);
-  const { user } = useAuth();
-  const { datum } = viewPlanState;
+  const { selectedPlan } = viewPlanState;
 
   return (
     <FlightPlanStandardFields
       fields={fields}
       {...selectProps}
+      section={section}
+      className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1 [&>div>p]:text-xs [&>div>p]:font-medium [&_.react-datepicker-wrapper]:w-full"
       geplandeVliegduurDisabled
       typeLuchtvaartuigDisabled
       header={
-        <>
+        section === "flight" ? <>
           <InputComp
             label="Vluchtnummer"
             value={vluchtnummer}
@@ -38,19 +40,19 @@ export default function Form({
           />
           <InputComp
             label="Aanmaker"
-            value={user.user_name}
+            value={selectedPlan ? String(selectedPlan.user_id) : ""}
             setValue={() => {}}
             required
             disabled
           />
           <InputComp
             label="Aanmaaldatum"
-            value={datum}
+            value={selectedPlan?.created_at?.split("T")[0] ?? ""}
             setValue={() => {}}
             required
             disabled
           />
-        </>
+        </> : undefined
       }
     />
   );

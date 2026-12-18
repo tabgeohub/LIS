@@ -15,10 +15,8 @@ export default function Step1Buttons() {
   const handleCancel = useHandleCancel();
   const {
     selectedPlan,
-    selectedGeometries,
     setSelectedGeometries,
     setStep,
-    setOpenFilter,
     clear,
   } = useCreateReportState();
 
@@ -41,10 +39,6 @@ export default function Step1Buttons() {
     <WizardButtonBar
       className=""
       buttons={[
-        {
-          label: labels.filteren,
-          onClick: withLog("User clicked 'Filter' button", () => setOpenFilter(true)),
-        },
         {
           label: labels.volgende,
           onClick: withLog("User clicked 'Next' button", handleNext),

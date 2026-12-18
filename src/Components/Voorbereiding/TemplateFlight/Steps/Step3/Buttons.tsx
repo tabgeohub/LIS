@@ -16,19 +16,13 @@ import {
 } from "../../helpers/templateFlightWizardCleanup";
 import { collectTemplateFlightPointIds } from "./buildTemplateFlightSubmitIds";
 
-export default function Buttons({
-  setOpenFilter,
-  name,
-}: {
-  setOpenFilter: (value: boolean) => void;
-  name: string;
-}) {
+export default function Buttons({ name }: { name: string }) {
   const { resetFilters } = usePointsFilterStore();
   const handleCancel = useCancelCreateFlightPlan();
   const { clearGraphics, mapView } = useMapViewState();
   const { resetFeatures } = useResetFeatures();
   const { create, loading } = useCreateData("/templateFlight");
-  const { logStep, labels } = useWizardButtons("Third step");
+  const { logStep, withLog, labels } = useWizardButtons("Third step");
   const { user } = useAuth();
   const store = useTemplateFlightState();
   const {
@@ -103,10 +97,21 @@ export default function Buttons({
       <WizardButtonBar
         className=""
         buttons={[
-          { label: labels.vorige, onClick: handlePrevious },
-          { label: labels.filteren, onClick: () => setOpenFilter(true) },
-          { label: labels.opslaan, onClick: handleSubmit },
-          { label: labels.annuleren, onClick: handleCancelClick },
+          {
+            label: labels.vorige,
+            variant: "secondary",
+            onClick: withLog("User clicked 'Previous' button", handlePrevious),
+          },
+          {
+            label: labels.annuleren,
+            variant: "quiet",
+            onClick: withLog("User clicked 'Cancel' button", handleCancelClick),
+          },
+          {
+            label: labels.opslaan,
+            variant: "primary",
+            onClick: withLog("User clicked 'Save' button", handleSubmit),
+          },
         ]}
       />
       <WizardLoadingOverlay show={loading} />

@@ -7,6 +7,7 @@ import { useGeometryListGraphics } from "./useGeometryListGraphics";
 export function useGeometriesListBase(input: {
   selectedGeometries: number[];
   setSelectedGeometries: (value: number[]) => void;
+  onMapMiss?: (event: __esri.ViewClickEvent) => void;
   geometries: Geometry[];
 }) {
   const { mapView, redGraphicsLayer, geometriesGraphicsLayer } = useMapViewState();
@@ -17,6 +18,7 @@ export function useGeometriesListBase(input: {
     dbGeometries,
     selectedGeometries: input.selectedGeometries,
     setSelectedGeometries: input.setSelectedGeometries,
+    onMapMiss: input.onMapMiss,
     mapView,
     redGraphicsLayer,
   });

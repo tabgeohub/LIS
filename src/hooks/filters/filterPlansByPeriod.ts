@@ -65,13 +65,18 @@ function matchesFlightNumber(vluchtnummer: string, filterText?: string): boolean
   return !term || vluchtnummer.toLowerCase().includes(term);
 }
 
+function isAllPeriod(periodFilter?: string): boolean {
+  return !periodFilter || periodFilter === "Alle" || periodFilter === "alle";
+}
+
 export function filterPlansByPeriod<T extends PlanWithDatumAndVluchtnummer>(
   input: FilterPlansByPeriodInput<T>
 ): T[] {
   const { plans, filterText, dateFrom, dateTo, periodFilter } = input;
   const now = new Date();
+  const hasTextFilter = Boolean(filterText?.trim());
 
-  if (periodFilter === "Alle" || periodFilter === "alle") {
+  if (isAllPeriod(periodFilter) && !hasTextFilter) {
     return plans;
   }
 

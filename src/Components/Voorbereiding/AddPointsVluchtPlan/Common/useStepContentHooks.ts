@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useRenderLocalGeometries } from "Components/HomePage/hooks/features/useRenderLocalGeometries";
 import { useHoverPointsAndGeometries } from "Components/HomePage/hooks/features/useHoverPointsAndGeometries";
+import type { EnrichedPointType, FlightPlanType } from "Types";
 import { useStepContentMapSync } from "./useStepContentMapSync";
 import { useStepContentDataInit } from "./useStepContentDataInit";
 import {
@@ -10,9 +11,9 @@ import {
 
 export function useStepContentHooks(props: {
   herhalen: boolean;
-  filteredPoints: any[];
-  setFilteredPoints: (value: any[]) => void;
-  selectedPlan: any;
+  filteredPoints: EnrichedPointType[];
+  setFilteredPoints: (value: EnrichedPointType[]) => void;
+  selectedPlan: FlightPlanType | null;
 }) {
   const local = useStepContentLocalState();
   const selectedPlanPointIds = useMemo(
@@ -23,7 +24,6 @@ export function useStepContentHooks(props: {
     filteredPoints: props.filteredPoints,
     filteredGeometries: local.filteredGeometries,
     selectedPlanPointIds,
-    filterTerm: local.filterTerm,
   });
   useStepContentDataInit({
     herhalen: props.herhalen,

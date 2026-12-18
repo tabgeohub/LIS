@@ -7,6 +7,7 @@ import { useUpdateData } from "api-hooks/mutations";
 import LoadingBars from "Components/Common/LoadingBars";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import { submitEditPointDetails } from "./submitEditPointDetails";
 import type { EditObservationFormProps } from "../../../common/editObservationFormProps";
@@ -31,6 +32,13 @@ export default function Form({
   const [omschrijving, setOmschrijving] = useState("");
 
   const content = useContent();
+  const help =
+    content.nabewerking.vluchtenZoeken.step2.waarnemingen.editPointDetails.help;
+  usePanelHelp(
+    selectedPoint
+      ? [help.photos, help.changePoint, help.deleteObservation, help.save]
+      : null
+  );
 
   useEffect(() => {
     if (!selectedPoint) return;
@@ -79,36 +87,6 @@ export default function Form({
         />
       }
     >
-      <div className="text-[12px] px-2 text-gray-700 mt-2 space-y-2">
-        <p>
-          {
-            content.nabewerking.vluchtenZoeken.step2.waarnemingen
-              .editPointDetails.help.photos
-          }
-        </p>
-
-        <p>
-          {
-            content.nabewerking.vluchtenZoeken.step2.waarnemingen
-              .editPointDetails.help.changePoint
-          }
-        </p>
-
-        <p>
-          {
-            content.nabewerking.vluchtenZoeken.step2.waarnemingen
-              .editPointDetails.help.deleteObservation
-          }
-        </p>
-
-        <p>
-          {
-            content.nabewerking.vluchtenZoeken.step2.waarnemingen
-              .editPointDetails.help.save
-          }
-        </p>
-      </div>
-
       <ObservationDetailFields
         vluchtnummer={selectedPlan?.vluchtnummer || ""}
         datumDisplay={`${selectedPoint.datum.split("T")[0]} - ${

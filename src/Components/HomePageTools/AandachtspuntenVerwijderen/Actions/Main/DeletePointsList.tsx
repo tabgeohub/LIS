@@ -1,23 +1,29 @@
-import SinglePoint from "./SinglePoint";
+import { useEffect } from "react";
+import type { EnrichedPointType } from "Types";
+import usePointClick from "hooks/hover-click/usePointClick";
+import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import { useDeletePointState } from "../../state/useDeletePointState";
+import SinglePoint from "./SinglePoint";
 
-export function DeletePointsList(props: {
-  pointsLength: number;
-  sortedPoints: { id: number }[];
-}) {
+export function DeletePointsList({ sortedPoints }: { sortedPoints: EnrichedPointType[] }) {
   const content = useContent();
+  const { selectedPoints } = useDeletePointState();
+  const logAction = useLogAction();
+  usePointClick(selectedPoints);
+
+  useEffect(() => {
+    logAction({ message: "User is selecting points", step: "Main step", newData: { points: selectedPoints } });
+  }, [selectedPoints]);
+
   return (
-    <div className="pb-40">
-      {props.pointsLength === 0 && (
-        <div className="flex flex-col items-center justify-center">
-          <p className="text-center text-gray-400 text-[12px]">
-            {content.tools.aandachtspuntenVerwijderen.pointsList.noPoints}{" "}
-          </p>
-        </div>
+    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
+      {!sortedPoints.length && (
+        <p className="p-4 text-center text-sm text-slate-500">
+          {content.tools.aandachtspuntenVerwijderen.pointsList.noPoints}
+        </p>
       )}
-      {props.sortedPoints.map((point) => (
-        <SinglePoint key={point.id} point={point as never} />
-      ))}
+      {sortedPoints.map((point) => <SinglePoint key={point.id} point={point} />)}
     </div>
   );
 }

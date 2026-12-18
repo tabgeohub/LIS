@@ -4,7 +4,7 @@ import { useMapViewState } from "hooks/zustand/ui";
 import { useHandleCancel } from "hooks/handleCancel/useHandleCancel";
 import { useResetFeatures } from "hooks/features/useResetFeatures";
 import { runWizardCleanup } from "hooks/wizard/useWizardCleanup";
-import { FilterStepWizardButtons } from "../../../common/FilterStepWizardButtons";
+import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardFilterStep2Buttons } from "../../../common/useWizardFilterStep2Buttons";
 
 function useFlightPlanStep2Actions(setOpenFilter: (value: boolean) => void) {
@@ -43,16 +43,29 @@ export default function Buttons({
 }: {
   setOpenFilter: (value: boolean) => void;
 }) {
-  const actions = useFlightPlanStep2Actions(setOpenFilter);
+  const { labels, withLog, handlePrevious, handleNext, handleCancel } =
+    useFlightPlanStep2Actions(setOpenFilter);
+  const count = useFlightPlanState((state) => state.selectedPoints.length + state.selectedGeometries.length);
   return (
-    <FilterStepWizardButtons
-      labels={actions.labels}
-      withLog={actions.withLog}
-      onPrevious={actions.handlePrevious}
-      previousLogMessage="User clicked 'Back' button"
-      onFilter={() => actions.setOpenFilter(true)}
-      onNext={actions.handleNext}
-      onCancel={actions.handleCancel}
+    <WizardButtonBar
+      className=""
+      buttons={[
+        {
+          label: labels.vorige,
+          variant: "secondary",
+          onClick: withLog("User clicked 'Back' button", handlePrevious),
+        },
+        {
+          label: labels.annuleren,
+          variant: "quiet",
+          onClick: withLog("User clicked 'Cancel' button", handleCancel),
+        },
+        {
+          label: labels.volgende + " (" + count + ")",
+          variant: "primary",
+          onClick: withLog("User clicked 'Next' button", handleNext),
+        },
+      ]}
     />
   );
 }

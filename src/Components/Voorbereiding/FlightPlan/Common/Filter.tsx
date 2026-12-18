@@ -10,7 +10,7 @@ export default function Filter({
   setFilteredGeometries,
 }: {
   setOpenFilter: (value: boolean) => void;
-  herhalen: boolean;
+  herhalen: boolean | null;
   setFilteredPoints: (value: EnrichedPointType[]) => void;
   setFilteredGeometries?: (value: Geometry[]) => void;
 }) {

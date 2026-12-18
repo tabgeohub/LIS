@@ -1,4 +1,5 @@
 import { usePointsStore } from "hooks/features";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function Header({
   setFilterTerm,
@@ -6,14 +7,12 @@ export default function Header({
   setFilterTerm: (value: string) => void;
 }) {
   const { points } = usePointsStore();
+  usePanelHelp(
+    `Er zijn ${points.length} aandachtspunten geselecteerd. Met de knop ‘Kaartfilter’ kunnen aandachtspunten op de kaart worden gefilterd.`
+  );
 
   return (
     <>
-      <p className="text-[12px] text-gray-700">
-        Er zijn {points.length} aandachtspunten geselecteerd. Met de knop
-        ‘Kaartfilter’ kunnen aandachtspunten op de kaart worden gefilterd.
-      </p>
-
       <div className="pb-1.5 px-1">
         <input
           placeholder="Filter resultaten"

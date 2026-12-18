@@ -1,4 +1,8 @@
 import { useContent } from "hooks/useContent";
+import { LuLayoutTemplate, LuMapPin } from "react-icons/lu";
+import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
+import FlightPlanChoice from "../FlightPlanChoice";
 import ImportVluchtPlan from "../ImportVluchtPlan";
 
 export default function Fase1({
@@ -9,27 +13,35 @@ export default function Fase1({
   setStep: (value: number) => void;
 }) {
   const content = useContent();
+  const step = content.voorbereiding.vluchtAanmaken.step1;
+  usePanelHelp(step.text1);
 
   return (
-    <div className="p-2">
-      <div>{content.voorbereiding.vluchtAanmaken.step1.text1}</div>
-
-      <div className="flex gap-x-2 mt-4 mb-6">
-        <button className="gray-button" onClick={() => setFase(2)}>
-          {content.voorbereiding.vluchtAanmaken.step1.vluchtenTemplate}
-        </button>
-        <button className="gray-button" onClick={() => setStep(3)}>
-          {content.voorbereiding.vluchtAanmaken.step1.aandachtspunten}
-        </button>
-      </div>
-
-      <ImportVluchtPlan />
-
-      <div className="flex justify-end">
-        <button className="gray-button" onClick={() => setStep(1)}>
+    <ScrollButtonsLayout
+      buttons={
+        <button type="button" className="quiet-button" onClick={() => setStep(1)}>
           {content.common.annuleren}
         </button>
+      }
+    >
+      <div className="space-y-2 px-3 py-4">
+        <h2 className="pb-1 text-sm font-semibold text-text">{step.startQuestion}</h2>
+        <FlightPlanChoice
+          icon={LuLayoutTemplate}
+          iconClassName="bg-blue-50 text-primary"
+          title={step.vluchtenTemplate}
+          description={step.templateDescription}
+          onClick={() => setFase(2)}
+        />
+        <FlightPlanChoice
+          icon={LuMapPin}
+          iconClassName="bg-teal-50 text-teal-700"
+          title={step.aandachtspunten}
+          description={step.pointsDescription}
+          onClick={() => setStep(3)}
+        />
+        <ImportVluchtPlan />
       </div>
-    </div>
+    </ScrollButtonsLayout>
   );
 }

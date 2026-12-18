@@ -6,6 +6,7 @@ import {
   selectOptionsWithFallback,
 } from "./helpers/labels";
 import EditFormHeader from "./EditFormHeader";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function EditFormBody({
   geometry,
@@ -30,6 +31,9 @@ export default function EditFormBody({
 
   const typeLabel = geometryTypeDutchLabel(geometry.type);
   const pointCount = geometry.points?.length ?? 0;
+  usePanelHelp(
+    `${pointCount} punt${pointCount !== 1 ? "en" : ""}. Gebruik onderaan Punten bewerken om coördinaten per punt aan te passen.`
+  );
 
   return (
     <div className="overflow-y-auto flex-1 thin-scrollbar pb-24 px-1">
@@ -161,11 +165,6 @@ export default function EditFormBody({
           <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
             Punten
           </label>
-          <p className="text-[12px] text-gray-600">
-            {pointCount} punt{pointCount !== 1 ? "en" : ""}. Gebruik onderaan{" "}
-            <span className="font-medium">Punten bewerken</span> om coördinaten
-            per punt aan te passen.
-          </p>
         </div>
       </div>
     </div>

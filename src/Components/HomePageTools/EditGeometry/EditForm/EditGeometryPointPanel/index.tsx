@@ -6,6 +6,7 @@ import Wgs84Fields from "./Wgs84Fields";
 import RdFields from "./RdFields";
 import useMapClickToUpdateCoordinates from "./useMapClickToUpdateCoordinates";
 import useDebouncedRedPointFromInputs from "./useDebouncedRedPointFromInputs";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function EditGeometryPointPanel({
   form,
@@ -29,15 +30,14 @@ export default function EditGeometryPointPanel({
 
   useMapClickToUpdateCoordinates({ patch });
   useDebouncedRedPointFromInputs({ form, delayMs: 500 });
+  usePanelHelp(
+    "Klik op de kaart of vul hieronder de coördinaten in om de locatie van dit punt aan te passen."
+  );
 
   return (
     <div className="overflow-y-auto flex-1 thin-scrollbar pb-24 px-1">
       <div className="mb-3 pb-2 border-b border-gray-200">
         <p className="text-[13px] font-semibold text-gray-800">Punt bewerken</p>
-        <p className="text-[10px] text-gray-500 mt-1">
-          Klik op de kaart of vul hieronder de coördinaten in om de locatie van
-          dit punt aan te passen.
-        </p>
       </div>
 
       <div className="space-y-3">

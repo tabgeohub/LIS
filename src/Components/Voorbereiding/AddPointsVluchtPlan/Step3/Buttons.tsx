@@ -18,7 +18,6 @@ export default function Buttons() {
     selectedPoints2,
     clear,
     setStep,
-    setOpenFilter,
   } = useAddPointStates();
 
   const handleCancel = useHandleCancel();
@@ -54,10 +53,6 @@ export default function Buttons() {
           {
             label: labels.vorige,
             onClick: withLog("User clicked 'Next' button", () => setStep(2)),
-          },
-          {
-            label: labels.filteren,
-            onClick: withLog("User clicked 'Filter' button", () => setOpenFilter(true)),
           },
           { label: labels.toevoegen, onClick: handleSubmit },
           {

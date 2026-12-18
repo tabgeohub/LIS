@@ -3,7 +3,7 @@ export function AllPlansCheckbox(props: {
   setShowAllPlans: (value: boolean) => void;
 }) {
   return (
-    <div className="flex items-center gap-x-1 absolute top-20 left-0 z-10 px-1 py-1 bg-white border-b border-t border-gray-300 w-full">
+    <div className="sticky top-0 z-10 flex w-full shrink-0 items-center gap-x-1 border-b border-gray-300 bg-white px-2 py-1.5">
       <input
         type="checkbox"
         className="cursor-pointer"
@@ -13,7 +13,7 @@ export function AllPlansCheckbox(props: {
       />
       <label
         htmlFor="allPlans"
-        className="text-[12px] cursor-pointer text-primary font-semibold"
+        className="cursor-pointer text-[12px] font-semibold text-primary"
       >
         Alle vluchtplannen
       </label>

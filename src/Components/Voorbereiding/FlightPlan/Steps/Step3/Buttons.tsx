@@ -27,10 +27,8 @@ function removeNonGraphicsLayers(map: __esri.Map | null | undefined): void {
 }
 
 export default function Buttons({
-  setOpenFilter,
   basemapString,
 }: {
-  setOpenFilter: (value: boolean) => void;
   basemapString: string;
 }) {
   const { user } = useAuth();
@@ -102,17 +100,8 @@ export default function Buttons({
             ),
           },
           {
-            label: labels.filteren,
-            onClick: withLog("User clicked 'Filter' button", () =>
-              setOpenFilter(true)
-            ),
-          },
-          {
-            label: labels.opslaan,
-            onClick: handleSaveClick,
-          },
-          {
             label: labels.annuleren,
+            variant: "quiet",
             onClick: withLog("User clicked 'Cancel' button", () =>
               runWizardCleanup({ actions: [
                 resetFeatures,
@@ -121,6 +110,12 @@ export default function Buttons({
                 clear,
               ] })
             ),
+          },
+          {
+            label: labels.opslaan,
+            variant: "primary",
+            disabled: loading,
+            onClick: handleSaveClick,
           },
         ]}
       />

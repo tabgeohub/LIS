@@ -1,8 +1,8 @@
 import { Dispatch, SetStateAction, useMemo, useState } from "react";
 import { EnrichedPointType } from "Types";
 import { usePointsStore } from "hooks/features";
-import PointsSelectionHeader from "Components/Common/ViewPlan/PointsSelectionHeader";
-import PointsSelectionList from "Components/Common/ViewPlan/PointsSelectionList";
+import FeatureSelection from "../../../../FlightPlan/Common/FeatureSelection";
+import type { Category } from "../../../../FlightPlan/Common/filterFeatures";
 
 type Point = { id: number; omschrijving: string };
 type ItemModel = { id: number; title: string; points: Point[] };
@@ -16,8 +16,9 @@ export default function PointsList({
   selectedPointIds: number[];
   setSelectedPointIds: Dispatch<SetStateAction<number[]>>;
 }) {
-  const [filter, setFilter] = useState("");
   const { dbPoints } = usePointsStore();
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState<Category>("all");
 
   const enrichedPoints = useMemo(() => {
     return selectedItem.points
@@ -25,28 +26,24 @@ export default function PointsList({
       .filter((pt): pt is EnrichedPointType => pt !== undefined);
   }, [selectedItem.points, dbPoints]);
 
-  const points = useMemo(() => {
-    return enrichedPoints.filter((pt) =>
-      pt.omschrijving.toLowerCase().includes(filter.toLowerCase())
-    );
-  }, [enrichedPoints, filter]);
-
   return (
-    <div className="h-[90%] flex flex-col">
-      <PointsSelectionHeader
-        onSelectAll={() =>
-          setSelectedPointIds(() => selectedItem.points.map((pt) => pt.id))
-        }
-        onDeselectAll={() => setSelectedPointIds(() => [])}
-        filter={filter}
-        setFilter={setFilter}
-      />
-
-      <PointsSelectionList
-        points={points}
-        selectedPointIds={selectedPointIds}
-        setSelectedPointIds={setSelectedPointIds}
-      />
-    </div>
+    <FeatureSelection
+      herhalen={false}
+      search={search}
+      setSearch={setSearch}
+      category={category}
+      setCategory={setCategory}
+      points={enrichedPoints}
+      geometries={[]}
+      selectedPoints={selectedPointIds}
+      setSelectedPoints={setSelectedPointIds}
+      selectedGeometries={[]}
+      setSelectedGeometries={() => undefined}
+      openFilter={() => undefined}
+      showFilter={false}
+      helpText={`Selecteer punten uit '${selectedItem.title}'.`}
+      stepLabel="Add points from plan"
+      footer={null}
+    />
   );
 }

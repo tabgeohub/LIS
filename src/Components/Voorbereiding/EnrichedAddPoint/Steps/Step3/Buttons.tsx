@@ -1,4 +1,3 @@
-import { useMapViewState } from "hooks/zustand/ui";
 import { useAuth } from "hooks/zustand/ui";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { WIZARD_BUTTON_BAR_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
@@ -9,44 +8,45 @@ import { useEnrichedPointState } from "Components/Voorbereiding/EnrichedAddPoint
 import { useCreateData } from "api-hooks/mutations";
 
 export default function Buttons({ handleCancel }: { handleCancel: () => void }) {
-  const { redGraphicsLayer } = useMapViewState();
   const { user } = useAuth();
   const pointState = useEnrichedPointState();
   const { fetchInitialFeatures } = useFetchInitialFeatures();
-  const { create } = useCreateData("/points");
+  const { create, loading } = useCreateData("/points");
   const { logStep, labels } = useWizardButtons("Third step");
 
   async function handleSubmit() {
-    await create({ data: buildCreatePointPayload({ point: pointState, user }) });
-    fetchInitialFeatures(user.role);
-    logStep("User clicked 'Save' button to save point data", {
-      omschrijving: pointState.omschrijving,
-      activiteit: pointState.activiteit,
-      organisatie: pointState.organisatie,
-      specifiekLettenOp: pointState.specifiekLettenOp,
+    await create({
+      data: buildCreatePointPayload({ point: pointState, user }),
+      onSuccess: () => {
+        fetchInitialFeatures(user.role);
+        logStep("User clicked 'Save' button to save point data", {
+          omschrijving: pointState.omschrijving,
+          activiteit: pointState.activiteit,
+          organisatie: pointState.organisatie,
+          specifiekLettenOp: pointState.specifiekLettenOp,
+        });
+        if (useEnrichedPointState.getState() === pointState) pointState.reset();
+      },
     });
-    redGraphicsLayer?.removeAll();
-    pointState.reset();
   }
 
   function handleBack() {
-    redGraphicsLayer?.removeAll();
-    pointState.reset();
+    pointState.setStep(1);
   }
 
   return (
     <WizardButtonBar
       className={WIZARD_BUTTON_BAR_CLASS}
       buttons={[
-        { label: labels.vorige, onClick: handleBack },
-        { label: labels.update, onClick: () => pointState.setStep(2) },
+        { label: labels.vorige, onClick: handleBack, disabled: loading },
+        { label: "Coördinaten", onClick: () => pointState.setStep(2), disabled: loading },
         {
           label: labels.opslaan,
           onClick: handleSubmit,
           disabled:
-            pointState.omschrijving === "" || pointState.organisatie === "",
+            loading || pointState.omschrijving.trim() === "" || pointState.organisatie === "",
         },
-        { label: labels.annuleren, onClick: handleCancel },
+        { label: labels.annuleren, onClick: handleCancel, disabled: loading },
       ]}
     />
   );

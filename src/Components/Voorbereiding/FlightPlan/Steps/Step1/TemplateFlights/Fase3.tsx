@@ -6,10 +6,7 @@ import useDrawYellowMarkers from "hooks/hover-click/useDrawYellowMarkers";
 import useDrawYellowGeometries from "hooks/hover-click/useDrawYellowGeometries";
 import { useContent } from "hooks/useContent";
 import { useMapViewState } from "hooks/zustand/ui";
-import {
-  TemplateGeometryRow,
-  TemplatePointRow,
-} from "./templateFlightRows";
+import FeatureCard from "../../../Common/FeatureCard";
 
 function collectIds(options: {
   items: Array<{ id: number }> | null | undefined;
@@ -28,12 +25,12 @@ function useTemplateFase3MapPreview(selectedTemplate: {
 
   useDrawYellowMarkers({
     selectedPointIds: pointIds,
-    points: templatePoints,
+    points: templatePoints as never[],
   });
   useDrawYellowGeometries({
     selectedGeometryIds: geometryIds,
     geometries: [],
-    allGeometries: templateGeometries,
+    allGeometries: templateGeometries as never[],
   });
 
   return { templatePoints, templateGeometries, pointIds, geometryIds };
@@ -61,7 +58,8 @@ export default function Fase3({
       buttons={
         <>
           <button
-            className="gray-button"
+            type="button"
+            className="secondary-button"
             onClick={() => {
               clearGraphics();
               setFase(2);
@@ -70,31 +68,47 @@ export default function Fase3({
             {content.common.vorige}
           </button>
           <button
-            className="gray-button"
+            type="button"
+            className="primary-button"
             onClick={() => handleSubmit(pointIds, geometryIds)}
           >
             {content.common.opslaan}
           </button>
         </>
       }
-      className="p-2 h-full"
+      className="h-full"
     >
-      {templatePoints.map((point: any, index: number) => (
-        <TemplatePointRow
-          key={`point-${index}`}
-          point={point}
-          onEnter={() => handleHoveredPoint(point)}
-          onLeave={handleRemoveHoverePoint}
-        />
-      ))}
-      {templateGeometries.map((geometry: any, index: number) => (
-        <TemplateGeometryRow
-          key={`geometry-${index}`}
-          geometry={geometry}
-          onEnter={() => handleHoveredGeometry(geometry)}
-          onLeave={handleRemoveHoveredGeometry}
-        />
-      ))}
+      <div className="flight-plan-list thin-scrollbar !gap-1.5 p-2">
+        {templatePoints.map((point: any) => (
+          <FeatureCard
+            key={`point-${point.id}`}
+            selectable={false}
+            type="point"
+            title={point.omschrijving}
+            activity={point.activiteit}
+            organization={point.organisatie}
+            note={point.specifiek_letten_op}
+            date={point.datum}
+            repeat={Number(point.herhalen) === 1}
+            onMouseEnter={() => handleHoveredPoint(point)}
+            onMouseLeave={handleRemoveHoverePoint}
+          />
+        ))}
+        {templateGeometries.map((geometry: any) => (
+          <FeatureCard
+            key={`geometry-${geometry.id}`}
+            selectable={false}
+            type={geometry.type === "polygon" ? "polygon" : "line"}
+            title={geometry.omschrijving || `Geometrie ${geometry.id}`}
+            activity={geometry.activiteit}
+            organization={geometry.organisatie}
+            note={geometry.specifiek_letten_op}
+            repeat={Number(geometry.herhalen) === 1}
+            onMouseEnter={() => handleHoveredGeometry(geometry)}
+            onMouseLeave={handleRemoveHoveredGeometry}
+          />
+        ))}
+      </div>
     </ScrollButtonsLayout>
   );
 }

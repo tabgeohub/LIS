@@ -1,28 +1,46 @@
+import { FiFilter, FiSearch } from "react-icons/fi";
 import { useGeometriesStore } from "hooks/features";
+import { useContent } from "hooks/useContent";
 
 export default function Header({
   setFilterTerm,
+  onOpenFilter,
+  resultCount,
 }: {
   setFilterTerm: (value: string) => void;
+  onOpenFilter: () => void;
+  resultCount: number;
 }) {
   const { dbGeometries } = useGeometriesStore();
+  const { common } = useContent();
 
   return (
-    <>
-      <p className="text-[12px] text-gray-700 pt-1.5 px-1.5">
-        {dbGeometries.length} geometrie{dbGeometries.length !== 1 ? "ën" : ""} gevonden
-      </p>
-
-      <div className="pb-1.5 px-1">
-        <input
-          placeholder="Filter resultaten"
-          onChange={(e) => setFilterTerm(e.target.value)}
-          className="inputClass mt-2 !p-1 placeholder:text-[12px]"
-        />
+    <div className="shrink-0 border-b border-slate-200 px-3 pt-3">
+      <div className="flex items-center gap-1.5">
+        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
+          <FiSearch className="shrink-0 text-slate-500" aria-hidden />
+          <input
+            type="search"
+            aria-label="Filter resultaten"
+            placeholder="Filter resultaten"
+            onChange={(e) => setFilterTerm(e.target.value)}
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+          />
+        </label>
+        <button
+          type="button"
+          title={common.kaartfilter}
+          aria-label={common.kaartfilter}
+          className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+          onClick={onOpenFilter}
+        >
+          <FiFilter aria-hidden />
+        </button>
       </div>
-
-      <div className="bg-gray-200 w-full h-[1px]" />
-    </>
+      <p role="status" className="min-h-9 py-1.5 text-xs text-slate-500">
+        {resultCount} van {dbGeometries.length} geometrie
+        {dbGeometries.length !== 1 ? "ën" : ""}
+      </p>
+    </div>
   );
 }
-

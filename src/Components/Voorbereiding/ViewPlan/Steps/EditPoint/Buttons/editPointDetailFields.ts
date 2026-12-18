@@ -4,4 +4,5 @@ export type EditPointDetailFields = {
   activiteit: string;
   organisatie: string;
   specifiekLettenOp: string;
+  herhalen: boolean;
 };

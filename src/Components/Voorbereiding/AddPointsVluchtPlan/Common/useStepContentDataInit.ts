@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { usePointsStore } from "hooks/features";
 import { useGeometriesStore, Geometry } from "hooks/features";
+import type { EnrichedPointType } from "Types";
 import {
   filterPointsForStepContent,
   matchesHerhalenValue,
@@ -10,7 +11,7 @@ import {
 export function useStepContentDataInit(input: {
   herhalen: boolean;
   selectedPlanPointIds: number[];
-  setFilteredPoints: (value: unknown[]) => void;
+  setFilteredPoints: (value: EnrichedPointType[]) => void;
   setFilteredGeometries: (value: Geometry[]) => void;
 }) {
   const { setPoints, dbPoints } = usePointsStore();

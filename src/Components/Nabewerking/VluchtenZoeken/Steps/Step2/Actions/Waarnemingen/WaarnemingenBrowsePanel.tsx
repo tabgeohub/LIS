@@ -1,5 +1,6 @@
 import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import { useContent } from "hooks/useContent";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import type { TabType } from "Types";
 import { ActionType } from "../..";
 import { WaarnemingenButtons } from "./WaarnemingenButtons";
@@ -15,11 +16,9 @@ export function WaarnemingenBrowsePanel(props: {
 }) {
   const { model, setAction, setSelectedTab } = props;
   const content = useContent();
+  usePanelHelp(content.nabewerking.vluchtenZoeken.step2.waarnemingen.text);
   return (
     <>
-      <p className="text-[12px]">
-        {content.nabewerking.vluchtenZoeken.step2.waarnemingen.text}
-      </p>
       <ScrollButtonsLayout
         setFilterTerm={model.setValue}
         className="h-[93%]"

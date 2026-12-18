@@ -9,12 +9,16 @@ import {
   coordinateSystemChangeLogMessage,
   nextValuesAfterCoordinatePatch,
 } from "./applyEditPointCoordinatePatch";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function Step2Sub2({
   setSubStep,
   handleSubmit,
 }: EditPointStep2Sub2Props) {
   const logAction = useLogAction();
+  usePanelHelp(
+    "Klik op 'update' om een voorbeeldpunt te tekenen op de kaart."
+  );
 
   const { values, setValues } = useFormikContext<{
     id: number;
@@ -59,10 +63,6 @@ export default function Step2Sub2({
 
   return (
     <div>
-      <p className="text-gray-800 leading-3 text-[12px]">
-        Klik op 'update' om een voorbeeldpunt te tekenen op de kaart.
-      </p>
-
       <div className="mt-6 space-y-3">
         <SelectFormik
           label="Coördinatensysteem"

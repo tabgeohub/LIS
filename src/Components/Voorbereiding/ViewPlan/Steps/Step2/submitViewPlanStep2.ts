@@ -19,7 +19,7 @@ export function canSubmitViewPlanStep2(input: {
 export function buildViewPlanStep2SubmitContext(input: {
   store: FlightPlanFormFieldValues & {
     selectedPlan: FlightPlanType | null;
-    aantalPassagiers?: number;
+    aantalPassagiers?: number | null;
   };
   vluchtnummer: string;
   pointsTable: EnrichedPointType[];
@@ -59,7 +59,7 @@ export function applyViewPlanStep2SaveSuccess(input: {
   setFilteredPlans: (plans: FlightPlanType[]) => void;
   setInitialPlans: (plans: FlightPlanType[]) => void;
   setSelectedPlan: (plan: FlightPlanType) => void;
-  refetch: () => Promise<void>;
+  refetch: () => void | Promise<void>;
   setStep: (step: number) => void;
   logStep: (message: string, payload: unknown) => void;
 }) {

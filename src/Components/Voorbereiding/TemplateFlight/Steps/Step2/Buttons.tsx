@@ -3,14 +3,14 @@ import { useMapViewState } from "hooks/zustand/ui";
 import { useHandleCancel } from "hooks/handleCancel/useHandleCancel";
 import { useTemplateFlightState } from "../../templateFlightStates";
 import { useResetFeatures } from "hooks/features/useResetFeatures";
-import { FilterStepWizardButtons } from "../../../common/FilterStepWizardButtons";
+import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardFilterStep2Buttons } from "../../../common/useWizardFilterStep2Buttons";
 import {
   runTemplateFlightCancelCleanup,
   runTemplateFlightPreviousCleanup,
 } from "../../helpers/templateFlightWizardCleanup";
 
-function useTemplateFlightStep2Actions(setOpenFilter: (value: boolean) => void) {
+function useTemplateFlightStep2Actions() {
   const store = useTemplateFlightState();
   const { mapView, yellowGraphicsLayer, clearGraphics } = useMapViewState();
   const resetFilters = usePointsFilterStore((s) => s.resetFilters);
@@ -18,7 +18,7 @@ function useTemplateFlightStep2Actions(setOpenFilter: (value: boolean) => void) 
   const { resetFeatures } = useResetFeatures();
 
   return useWizardFilterStep2Buttons({
-    setOpenFilter,
+    setOpenFilter: () => undefined,
     store,
     mapView,
     resetFilters,
@@ -48,21 +48,33 @@ function useTemplateFlightStep2Actions(setOpenFilter: (value: boolean) => void) 
   });
 }
 
-export default function Buttons({
-  setOpenFilter,
-}: {
-  setOpenFilter: (value: boolean) => void;
-}) {
-  const actions = useTemplateFlightStep2Actions(setOpenFilter);
+export default function Buttons() {
+  const { labels, withLog, handlePrevious, handleNext, handleCancel } =
+    useTemplateFlightStep2Actions();
+  const count = useTemplateFlightState(
+    (state) => state.selectedPoints.length + state.selectedGeometries.length
+  );
+
   return (
-    <FilterStepWizardButtons
-      labels={actions.labels}
-      withLog={actions.withLog}
-      onPrevious={actions.handlePrevious}
-      previousLogMessage="User clicked 'Previous' button"
-      onFilter={() => actions.setOpenFilter(true)}
-      onNext={actions.handleNext}
-      onCancel={actions.handleCancel}
+    <WizardButtonBar
+      className=""
+      buttons={[
+        {
+          label: labels.vorige,
+          variant: "secondary",
+          onClick: withLog("User clicked 'Previous' button", handlePrevious),
+        },
+        {
+          label: labels.annuleren,
+          variant: "quiet",
+          onClick: withLog("User clicked 'Cancel' button", handleCancel),
+        },
+        {
+          label: `${labels.volgende} (${count})`,
+          variant: "primary",
+          onClick: withLog("User clicked 'Next' button", handleNext),
+        },
+      ]}
     />
   );
 }

@@ -1,6 +1,5 @@
 import { useState, useMemo } from "react";
 import Header from "./Header";
-import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import Buttons from "./Buttons";
 import { usePointsStore } from "hooks/features";
 import { useDeletePointState } from "Components/HomePageTools/AandachtspuntenVerwijderen/state/useDeletePointState";
@@ -25,14 +24,10 @@ export default function Main() {
   );
 
   return (
-    <>
-      <Header setFilterTerm={setFilterTerm} />
-      <ScrollButtonsLayout className="h-[75%]" buttons={<Buttons />}>
-        <DeletePointsList
-          pointsLength={points?.length ?? 0}
-          sortedPoints={sortedPoints}
-        />
-      </ScrollButtonsLayout>
-    </>
+    <div className="flex h-full min-h-[210px] flex-col bg-white">
+      <Header setFilterTerm={setFilterTerm} count={sortedPoints.length} />
+      <DeletePointsList sortedPoints={sortedPoints} />
+      <Buttons />
+    </div>
   );
 }

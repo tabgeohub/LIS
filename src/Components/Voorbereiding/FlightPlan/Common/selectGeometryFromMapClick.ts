@@ -23,11 +23,15 @@ export async function selectGeometryFromMapClick(input: {
   geometries: Geometry[];
   selectedGeometries: number[];
   setSelectedGeometries: (value: number[]) => void;
+  onMapMiss?: (event: __esri.ViewClickEvent) => void;
 }): Promise<void> {
   input.event.stopPropagation();
   const hitTestResults = await input.mapView.hitTest(input.event);
   const geometryId = geometryIdFromHitTest(hitTestResults);
-  if (geometryId == null) return;
+  if (geometryId == null) {
+    input.onMapMiss?.(input.event);
+    return;
+  }
 
   const geometry = input.geometries.find((item) => item.id === geometryId);
   if (!geometry) return;

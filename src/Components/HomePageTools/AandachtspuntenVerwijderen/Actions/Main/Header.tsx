@@ -1,48 +1,42 @@
-import { useContent } from "hooks/useContent";
-import { useDeletePointState } from "Components/HomePageTools/AandachtspuntenVerwijderen/state/useDeletePointState";
+import { FiFilter, FiSearch } from "react-icons/fi";
+import { useDeletePointState } from "../../state/useDeletePointState";
 import { usePointsStore } from "hooks/features";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
+import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 
-export default function Header({
-  setFilterTerm,
-}: {
+export default function Header({ setFilterTerm, count }: {
   setFilterTerm: (value: string) => void;
+  count: number;
 }) {
   const { points } = usePointsStore();
-
-  const { setSelectedPoints } = useDeletePointState();
-
-  const content = useContent();
+  const { selectedPoints, setSelectedPoints, setMainStep } = useDeletePointState();
+  const { content, withLog } = useWizardButtons("Main step");
+  const list = content.tools.aandachtspuntenVerwijderen.pointsList;
+  usePanelHelp(list.header.replace("{pointsLength}", String(points.length)));
 
   return (
-    <>
-      <p className="text-[12px] text-gray-700 pt-1.5 px-1.5">
-        {content.tools.aandachtspuntenVerwijderen.pointsList.header.replace(
-          "{pointsLength}",
-          String(points.length)
-        )}
-      </p>
-
-      <div className="pb-1.5 px-1">
-        <input
-          placeholder="Filter resultaten"
-          onChange={(e) => setFilterTerm(e.target.value)}
-          className="inputClass mt-2 !p-1 placeholder:text-[12px]"
-        />
-
-        <div className="text-[13px] flex text-blue-500 items-center gap-x-2 mt-1 font-medium">
-          {/* <button onClick={() => setSelectedPoints(points)}>
-            {content.tools.aandachtspuntenVerwijderen.pointsList.selecteerAlle}
-          </button>
-
-          <div className="h-[16px] w-[1px] bg-blue-300" /> */}
-
-          <button onClick={() => setSelectedPoints([])}>
-            {content.tools.aandachtspuntenVerwijderen.pointsList.selecteerGeen}
-          </button>
-        </div>
+    <div className="shrink-0 border-b border-slate-200 px-3 pt-3">
+      <div className="flex items-center gap-1.5">
+        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-blue-600">
+          <FiSearch className="shrink-0 text-slate-500" aria-hidden />
+          <input type="search" aria-label="Filter resultaten" placeholder="Filter resultaten"
+            onChange={(e) => setFilterTerm(e.target.value)}
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
+        </label>
+        <button type="button" title={content.common.kaartfilter} aria-label={content.common.kaartfilter}
+          className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+          onClick={withLog("User clicked 'Filter' button", () => setMainStep("filter"))}>
+          <FiFilter aria-hidden />
+        </button>
       </div>
-
-      <div className="bg-gray-200 w-full h-[1px]" />
-    </>
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 text-xs text-slate-500">
+        <span role="status">{count} {count === 1 ? "resultaat" : "resultaten"}</span>
+        {selectedPoints.length > 0 && (
+          <button type="button" className="min-h-8 text-blue-700 hover:underline" onClick={() => setSelectedPoints([])}>
+            {list.selecteerGeen}
+          </button>
+        )}
+      </div>
+    </div>
   );
 }

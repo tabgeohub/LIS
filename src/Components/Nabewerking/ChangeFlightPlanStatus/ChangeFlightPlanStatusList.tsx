@@ -11,7 +11,7 @@ export function ChangeFlightPlanStatusList(props: {
   );
 
   return (
-    <div className="divide-y-2">
+    <div className="flight-plan-list">
       {(!props.filteredPlans || props.filteredPlans.length === 0) && (
         <div className="flex flex-col items-center justify-center">
           <p className="text-center text-gray-400 text-[12px]">

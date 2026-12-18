@@ -1,19 +1,17 @@
 import { TbLine, TbPolygon } from "react-icons/tb";
 import SketchViewModel from "@arcgis/core/widgets/Sketch/SketchViewModel";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer";
-import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { resetMapCursor } from "../helpers/drawingToolMapCleanup";
 import MapView from "@arcgis/core/views/MapView";
 import { classNames } from "helpers/dom/classNames";
-import { validateMapView } from "@helpers/ArcGISHelpers/validateMapView";
 import { destroySketchViewModel } from "../helpers/resetSketchSession";
 import {
   attachSketchCreateHandler,
   geometryTypeForTool,
 } from "../helpers/drawingToolSketch";
-import { lisFade, lisTransitionFast } from "@helpers/motion/lisMotion";
 
 interface OptionsProps {
+  setStatus: (status: "loading" | "ready" | "failed") => void;
   selectedTool: "line" | "polygon" | null;
   setSelectedTool: (tool: "line" | "polygon" | null) => void;
   graphicsLayer: GraphicsLayer | null;
@@ -21,7 +19,6 @@ interface OptionsProps {
   sketchViewModel: SketchViewModel | null;
   setSketchViewModel: (viewModel: SketchViewModel | null) => void;
   mapView: MapView | null;
-  handleClear: () => void;
 }
 
 function ensureGraphicsLayer(input: {
@@ -44,6 +41,7 @@ function ensureGraphicsLayer(input: {
 }
 
 export default function Options({
+  setStatus,
   selectedTool,
   setSelectedTool,
   graphicsLayer,
@@ -60,10 +58,12 @@ export default function Options({
     });
   };
 
-  useEffect(() => cleanup, [sketchViewModel, mapView]);
 
-  function startDrawingSession(tool: string) {
-    if (!validateMapView(mapView) || !mapView) return;
+  async function startDrawingSession(tool: "line" | "polygon") {
+    if (!mapView?.map) {
+      setStatus("failed");
+      return;
+    }
 
     const layer = ensureGraphicsLayer({
       mapView,
@@ -77,20 +77,34 @@ export default function Options({
     });
 
     setSketchViewModel(sketch);
-    if (mapView.container) mapView.container.style.cursor = "crosshair";
 
     attachSketchCreateHandler(sketch, tool);
+    sketch.on("create", (event) => {
+      if (event.state === "complete" || event.state === "cancel") {
+        setSelectedTool(null);
+        resetMapCursor(mapView);
+      }
+    });
 
     const geometryType = geometryTypeForTool(tool);
     if (!geometryType) return;
 
-    sketch.create(geometryType);
-    setSelectedTool(tool as "line" | "polygon");
+    setStatus("loading");
+    setSelectedTool(tool);
+    try {
+      await sketch.create(geometryType);
+      if (sketch.destroyed) return;
+      if (mapView.container) mapView.container.style.cursor = "crosshair";
+      setStatus("ready");
+    } catch {
+      if (sketch.destroyed) return;
+      setSelectedTool(null);
+      setStatus("failed");
+      resetMapCursor(mapView);
+    }
   }
 
-  function handleDrawingTool(tool: string) {
-    if (!validateMapView(mapView) || !mapView) return;
-
+  function handleDrawingTool(tool: "line" | "polygon") {
     if (selectedTool === tool) {
       cleanup();
       setSelectedTool(null);
@@ -98,64 +112,38 @@ export default function Options({
     }
 
     cleanup();
-    startDrawingSession(tool);
+    void startDrawingSession(tool);
   }
 
   const tools = [
     { id: "line", label: "Lijn", icon: TbLine },
     { id: "polygon", label: "Veelhoek", icon: TbPolygon },
-  ];
+  ] as const;
 
   return (
-    <div className="grid grid-cols-2 gap-3 px-10">
-      {tools.map((tool, index) => {
-        const Icon = tool.icon;
-        const isSelected = selectedTool === tool.id;
-
+    <div
+      role="group"
+      aria-labelledby="drawing-shape-label"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,112px),1fr))] gap-2"
+    >
+      {tools.map(({ id, label, icon: Icon }) => {
+        const selected = selectedTool === id;
         return (
-          <motion.button
-            key={tool.id}
+          <button
+            key={id}
             type="button"
-            {...lisFade}
-            transition={{ ...lisTransitionFast, delay: index * 0.04 }}
-            onClick={() => handleDrawingTool(tool.id)}
+            aria-pressed={selected}
+            onClick={() => handleDrawingTool(id)}
             className={classNames(
-              "relative flex flex-col items-center justify-center gap-1.5",
-              "rounded-control border-2 p-3 transition-colors duration-theme ease-theme",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-              isSelected
-                ? "border-primary bg-primary text-white shadow-sm"
-                : "border-border bg-white text-text hover:border-primary/40 hover:bg-primary-muted"
+              "flex min-h-11 items-center justify-center gap-2 rounded-lg border px-2 text-[13px] font-medium transition-colors focus-visible:outline-primary-dark motion-reduce:transition-none",
+              selected
+                ? "border-primary bg-blue-50 text-primary-dark"
+                : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-slate-50"
             )}
           >
-            {isSelected ? (
-              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-white" />
-            ) : null}
-
-            <div
-              className={classNames(
-                "flex h-8 w-8 items-center justify-center rounded-control",
-                "transition-colors duration-theme",
-                isSelected ? "bg-white/20" : "bg-surface-sunken"
-              )}
-            >
-              <Icon
-                className={classNames(
-                  "h-5 w-5",
-                  isSelected ? "text-white" : "text-primary"
-                )}
-              />
-            </div>
-
-            <span
-              className={classNames(
-                "text-xs font-semibold",
-                isSelected ? "text-white" : "text-text"
-              )}
-            >
-              {tool.label}
-            </span>
-          </motion.button>
+            <Icon aria-hidden className="size-5 shrink-0 text-primary" />
+            {label}
+          </button>
         );
       })}
     </div>

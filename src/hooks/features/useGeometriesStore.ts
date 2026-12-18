@@ -2,6 +2,7 @@ import { create } from "zustand";
 import axios from "axios";
 import { getBackEndUrl } from "@helpers/http/getBackEndUrl";
 import type { Geometry } from "Types/geometry";
+import { getFeatureSessionGeneration } from "./sessionGeneration";
 
 export type { Geometry } from "Types/geometry";
 
@@ -31,6 +32,7 @@ async function loadGeometries(input: {
   set: (partial: Partial<GeometriesState>) => void;
 }): Promise<void> {
   const { filters, set } = input;
+  const session = getFeatureSessionGeneration();
   try {
     const url = `${getBackEndUrl()}/api/geometries`;
 
@@ -42,7 +44,7 @@ async function loadGeometries(input: {
     });
 
     const res = await axios.get<Geometry[]>(url, { params });
-    set({ geometries: res.data, dbGeometries: res.data });
+    if (session === getFeatureSessionGeneration()) set({ geometries: res.data, dbGeometries: res.data });
   } catch (error) {
     console.error("Failed to fetch geometries:", error);
   }

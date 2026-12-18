@@ -10,6 +10,7 @@ import { useSelectedBottomTabState } from "hooks/zustand/ui";
 import Step2 from "./Steps/Step2";
 import { EnrichedPointType } from "Types";
 import useLogAction from "hooks/useLogAction";
+import { PanelHelpButton } from "Components/HomePage/Body/Left/Common/PanelHelp/PanelHelpButton";
 
 export default function EditPointDetails() {
   const { clickedPointId, clickedPoint } = usePopUpState();
@@ -91,7 +92,8 @@ function Header({ title }: { title: string }) {
 
   return (
     <>
-      <div className="flex justify-between items-center p-1">
+      <div className="relative flex justify-between items-center p-1">
+        <PanelHelpButton className="absolute left-1 top-1/2 z-30 -translate-y-1/2" />
         <p></p>
 
         <p className="text-gray-400">{title}</p>

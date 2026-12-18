@@ -1,11 +1,9 @@
-import { useOpenTable } from "hooks/zustand/ui";
-import toast from "react-hot-toast";
+import { useOpenTable, useOpenAllTable } from "hooks/zustand/ui";
 import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
 import { usePlanDuplicateState } from "../../helpers/usePlanDuplicateState";
-import useLogAction from "hooks/useLogAction";
-import { useContent } from "hooks/useContent";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
+import { viewPlanAvailability } from "../../viewPlanAvailability";
 
 export default function Buttons({
   handleCancel,
@@ -16,7 +14,6 @@ export default function Buttons({
 }) {
   const { logStep, withLog, labels } = useWizardButtons("View plan");
   const {
-    setOpenFilter,
     selectedPlan,
     setStep,
     setOmschrijving,
@@ -28,20 +25,16 @@ export default function Buttons({
     setAantalPassagiers,
     setDoelEnHoofdthema,
     setAanvullendeInfo,
+    setClickedPoint,
+    setClickedGeometry,
   } = useViewPlanState();
   const { setDuplicatedFlightPlan } = usePlanDuplicateState();
   const { setPointsTable, setGeometriesTable, setView } = useOpenTable();
-  const content = useContent();
+  const { setOpenAllTable } = useOpenAllTable();
+  const availability = viewPlanAvailability(selectedPlan);
 
   const submitStep1 = () => {
-    if (selectedPlan?.status === "in-progress") {
-      toast.error(
-        content.voorbereiding.vluchtplanInformatie.step1.alreadyInProgressToast
-      );
-      logStep("User tried to open a flight plan that is already in progress");
-      return;
-    }
-
+    if (!availability.canOpen) return;
     if (selectedPlan) {
       const date = selectedPlan.datum.split("T")[0];
       setStep(2);
@@ -57,14 +50,17 @@ export default function Buttons({
       setAanvullendeInfo(selectedPlan.aanvullende);
       setPointsTable(selectedPlan.points);
       setGeometriesTable(selectedPlan.geometries || []);
+      setClickedPoint(-1);
+      setClickedGeometry(null);
       setView("points");
+      setOpenAllTable(false);
     }
 
     logStep("User clicked 'Next' button to open a flight plan");
   };
 
   const duplicateFlightPlan = () => {
-    if (!selectedPlan) return;
+    if (!selectedPlan || !availability.canDuplicate) return;
     const date = selectedPlan.datum.split("T")[0];
     setDuplicatedFlightPlan({ ...selectedPlan, datum: date });
     setStep(5);
@@ -72,26 +68,25 @@ export default function Buttons({
   };
 
   return (
+    <>
+    {selectedPlan && availability.reason && (
+      <p role="status" className="w-full text-xs text-amber-800">{availability.reason}</p>
+    )}
+    {selectedPlan && !availability.canDuplicate && (
+      <p className="w-full text-xs text-slate-500">Dupliceren kan alleen tijdens de voorbereiding.</p>
+    )}
     <WizardButtonBar
       className=""
       buttons={[
         {
           label: "Duplicate",
           onClick: duplicateFlightPlan,
-          disabled: selectedPlan?.status !== "pre-prepared",
-        },
-        {
-          label: labels.filteren,
-          onClick: () => setOpenFilter(true),
+          disabled: !availability.canDuplicate,
         },
         {
           label: labels.volgende,
           onClick: submitStep1,
-          disabled:
-            !selectedPlan ||
-            selectedPlan.status === "finished" ||
-            selectedPlan.status === "in-progress" ||
-            selectedPlan.status === "canceled",
+          disabled: !availability.canOpen,
         },
         {
           label: labels.annuleren,
@@ -99,5 +94,6 @@ export default function Buttons({
         },
       ]}
     />
+    </>
   );
 }

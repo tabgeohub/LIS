@@ -6,6 +6,7 @@ import { useGeometriesListSelection } from "./useGeometriesListSelection";
 export function useGeometriesListModel(input: {
   selectedGeometries: number[];
   setSelectedGeometries: (value: number[]) => void;
+  onMapMiss?: (event: __esri.ViewClickEvent) => void;
   geometries: Geometry[];
 }) {
   const { hover, safeSelectedGeometries } = useGeometriesListBase(input);

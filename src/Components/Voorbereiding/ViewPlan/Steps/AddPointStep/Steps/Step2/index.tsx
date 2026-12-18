@@ -7,6 +7,7 @@ import { pickEnrichedCoordinateControls } from "Components/Voorbereiding/Enriche
 import CancelModal from "Components/Common/CancelModal";
 import { createNewPoint } from "Components/Voorbereiding/EnrichedAddPoint/helpers/createNewPoint";
 import { useContent } from "hooks/useContent";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import CoordinateFields from "Components/Common/CoordinateFields";
 import useCoordinatesWatcher from "Components/Voorbereiding/EnrichedAddPoint/Steps/Step2/useCoordinatesWatcher";
 import { syncEnrichedCoordsForPreview } from "Components/Voorbereiding/EnrichedAddPoint/Steps/Step2/syncEnrichedCoordsForPreview";
@@ -40,13 +41,12 @@ export default function Step2({
   useCoordinatesWatcher();
 
   const content = useContent();
+  usePanelHelp(
+    content.voorbereiding.vluchtplanInformatie.addPointStep.step2.text
+  );
 
   return (
     <div className="text-gray-800 leading-3 text-[13px]">
-      <p>
-        {content.voorbereiding.vluchtplanInformatie.addPointStep.step2.text}
-      </p>
-
       <CoordinateFields
         coordinateSystem={coords.coordinateSystem}
         setCoordinateSystem={state.setCoordinateSystem}

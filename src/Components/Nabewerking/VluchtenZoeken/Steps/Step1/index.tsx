@@ -8,8 +8,8 @@ import { usePartialFinishedPlans } from "api-hooks/finishedPlans";
 import { useFinishedPlansState } from "Components/Nabewerking/VluchtenZoeken/useFinishedPlansState";
 import { useFilterAndSortPlans } from "../../hooks/useFilterAndSortPlans";
 import { useAuth } from "hooks/zustand/ui";
-import { panelBodyClass } from "Components/HomePage/Body/Left/Common/leftPanelStyles";
-import { classNames } from "helpers/dom/classNames";
+import { useContent } from "hooks/useContent";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function Step1() {
   const [filterTerm, setFilterTerm] = useState("");
@@ -20,25 +20,22 @@ export default function Step1() {
     user.role
   );
 
-  const { filteredPlans } = useFinishedPlansState();
+  const { filteredPlans, setOpenFilter } = useFinishedPlansState();
+  const content = useContent();
+  usePanelHelp(content.nabewerking.vluchtenZoeken.step1.text);
 
   // Filter and sort plans
   useFilterAndSortPlans({ plans, filterTerm });
 
   return (
     <div className="flex h-full flex-col bg-white">
-      <p className={classNames(panelBodyClass, "!space-y-0 pb-lis-row text-[12px] leading-relaxed text-text-muted")}>
-        Selecteer een vlucht om te bekijken. Gebruik de &apos;Filter
-        resultaten&apos; balk om een vluchtplan te zoeken. Gebruik de
-        &apos;Filteren&apos; knop om te filteren op periode.
-      </p>
-
       <ScrollButtonsLayout
         setFilterTerm={setFilterTerm}
+        onOpenFilter={() => setOpenFilter(true)}
         buttons={<Buttons />}
         className="min-h-0 flex-1"
       >
-        <div className="divide-y divide-border">
+        <div className="flight-plan-list">
           {loading && <Loading />}
 
           {filteredPlans?.length === 0 && (

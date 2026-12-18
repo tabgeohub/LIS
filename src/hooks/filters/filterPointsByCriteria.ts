@@ -1,7 +1,8 @@
 import type { EnrichedPointType } from "Types";
 
 export type PointFilterCriteria = {
-  herhalen: boolean;
+  /** `null` skips the recurring/non-recurring constraint (e.g. delete-all tools). */
+  herhalen: boolean | null;
   activityFilter: string;
   periodFilter: string;
   dateFrom: string;
@@ -66,7 +67,7 @@ function matchesFilterText(
 type MatchesPointCriteriaOptions = {
   point: EnrichedPointType;
   criteria: PointFilterCriteria;
-  herhalenValue: number;
+  herhalenValue: number | null;
   normalizedText: string;
 };
 
@@ -76,7 +77,12 @@ function matchesPointCriteria({
   herhalenValue,
   normalizedText,
 }: MatchesPointCriteriaOptions): boolean {
-  if (Number(point.herhalen) !== herhalenValue) return false;
+  if (
+    herhalenValue !== null &&
+    Number(point.herhalen) !== herhalenValue
+  ) {
+    return false;
+  }
   if (!matchesActivity(point, criteria.activityFilter)) return false;
   if (!matchesPeriod(point, criteria)) return false;
   return matchesFilterText(point, normalizedText);
@@ -87,7 +93,8 @@ export function filterPointsByCriteria(
   criteria: PointFilterCriteria
 ) {
   const normalizedText = criteria.filterText.trim().toLowerCase();
-  const herhalenValue = criteria.herhalen ? 1 : 0;
+  const herhalenValue =
+    criteria.herhalen === null ? null : criteria.herhalen ? 1 : 0;
 
   return points.filter((point) =>
     matchesPointCriteria({ point, criteria, herhalenValue, normalizedText })

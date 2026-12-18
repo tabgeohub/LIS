@@ -25,6 +25,7 @@ export default function RemoveFlightPlan() {
     <div className="h-full">
       <ScrollButtonsLayout
         setFilterTerm={model.setFilterTerm}
+        onOpenFilter={() => model.setOpenFilter(true)}
         className="h-full"
         buttons={<Buttons />}
       >

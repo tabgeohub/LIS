@@ -31,6 +31,10 @@ export default function EditPoint() {
 
   return (
     <div className="h-full">
+      <div className="border-b border-border px-3 py-2">
+        <h2 className="text-sm font-semibold text-slate-900">Aandachtspunt bewerken</h2>
+        <p className="text-xs text-slate-500">Wijzigingen aan dit aandachtspunt worden direct opgeslagen.</p>
+      </div>
       <Form
         omschrijving={omschrijving}
         herhalen={herhalen}
@@ -51,6 +55,7 @@ export default function EditPoint() {
       />
 
       <Buttons
+        herhalen={herhalen}
         omschrijving={omschrijving}
         activiteit={activiteit}
         organisatie={organisatie}

@@ -15,22 +15,22 @@ export default function SingleGeometry({
 
   return (
     <div
-      className="p-2 transition-all shadow hover:bg-gray-50 cursor-pointer"
+      className="cursor-pointer border-b border-border px-lis-section py-lis-row transition-colors duration-theme hover:bg-primary-muted/40"
       onMouseEnter={() => handleHoveredGeometry(geometry)}
       onMouseLeave={handleRemoveHoveredGeometry}
     >
       <div className="flex items-center gap-x-2">
         {geometry.type === "polygon" ? (
-          <TbPolygon className="size-5 text-yellow-500" />
+          <TbPolygon className="size-5 shrink-0 text-yellow-500" />
         ) : (
-          <TbLine className="size-5 text-green-500" />
+          <TbLine className="size-5 shrink-0 text-green-500" />
         )}
 
-        <div className="flex-1">
-          <p className="text-gray-900 text-[14px]">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-medium text-text">
             {geometryDisplayName(geometry)}
           </p>
-          <p className="text-[10px] text-gray-500 mt-0.5">
+          <p className="mt-0.5 text-[11px] text-text-muted">
             Type: {geometryTypeLabel}
           </p>
         </div>

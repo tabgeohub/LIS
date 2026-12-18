@@ -1,11 +1,13 @@
 import { useContent } from "hooks/useContent";
 import { useFinishedPlansState } from "Components/Nabewerking/VluchtenZoeken/useFinishedPlansState";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function NoneAction() {
   const { selectedPlan } = useFinishedPlansState();
 
   const content = useContent();
   const hints = content.nabewerking.vluchtenZoeken.step2.hints;
+  usePanelHelp([hints.hint1, hints.hint2, hints.hint3, hints.hint4, hints.hint5]);
 
   return (
     <div className="space-y-lis-section">
@@ -18,14 +20,6 @@ export default function NoneAction() {
             {selectedPlan.vluchtnummer}
           </p>
         ) : null}
-      </div>
-
-      <div className="space-y-lis-row text-[12px] leading-relaxed text-text-muted">
-        <p>{hints.hint1}</p>
-        <p>{hints.hint2}</p>
-        <p>{hints.hint3}</p>
-        <p>{hints.hint4}</p>
-        <p>{hints.hint5}</p>
       </div>
     </div>
   );

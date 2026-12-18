@@ -5,6 +5,8 @@ import { useAuth } from "hooks/zustand/ui";
 import { usePrepreparedFlightPlans } from "api-hooks/flightPlans";
 import Buttons from "./Buttons";
 import useLogAction from "hooks/useLogAction";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
+import FlightPlanListShell from "Components/Common/FlightPlanListShell";
 
 export default function StepNo({
   setStep,
@@ -12,17 +14,15 @@ export default function StepNo({
   setStep: (value: number) => void;
 }) {
   const logAction = useLogAction();
-
   const [subStep, setSubStep] = useState(1);
   const [selectedPlan, setSelectedPlan] = useState<FlightPlanType | null>(null);
-
   const { clickedPoint } = usePopUpState();
   const { user } = useAuth();
-
   const { data: prepreparedFlightPlans } = usePrepreparedFlightPlans({
     regioId: user.role,
     userId: user.user_id,
   });
+  usePanelHelp(subStep === 1 ? "Selecteer een vluchtplan" : null);
 
   if (!prepreparedFlightPlans) return null;
 
@@ -30,57 +30,35 @@ export default function StepNo({
     (plan) => !plan.points.flatMap((p) => p.id).includes(clickedPoint.id)
   );
 
+  if (subStep === 2) {
+    return (
+      <div className="p-3 text-sm text-slate-700">
+        Aandachtspunt(en) is/zijn toegevoegd aan vluchtplan &apos;
+        {clickedPoint.omschrijving}&apos;.
+      </div>
+    );
+  }
+
   return (
-    <div className="p-1">
-      {subStep === 1 && (
-        <>
-          <p className="text-[12px] mb-2">Selecteer een vluchtplan</p>
-
-          <input
-            type="text"
-            placeholder="Filter resultaten"
-            className="inputClass"
-          />
-
-          <div className="bg-gray-200 w-full h-[1px] mt-2" />
-
-          <div className="h-[48vh] overflow-y-scroll thin-scrollbar divide-y-2">
-            {filteredPlans?.map((plan) => (
-              <div
-                key={plan.id}
-                onClick={() => {
-                  setSelectedPlan(plan);
-
-                  logAction({
-                    message: "User clicked a plan",
-                    step: "Add to plan - Step no",
-                  });
-                }}
-                className={`flex items-center text-[12px] gap-x-2 py-1.5 pl-6 cursor-pointer transition-all ${
-                  selectedPlan === plan ? "bg-gray-200" : "hover:bg-blue-100"
-                }`}
-              >
-                <p>{plan.vluchtnummer}</p>
-              </div>
-            ))}
-          </div>
-
+    <div className="h-[55vh]">
+      <FlightPlanListShell
+        plans={filteredPlans}
+        selectedPlanId={selectedPlan?.id}
+        onSelectPlan={(plan) => {
+          setSelectedPlan(plan as FlightPlanType);
+          logAction({
+            message: "User clicked a plan",
+            step: "Add to plan - Step no",
+          });
+        }}
+        footer={
           <Buttons
             selectedPlan={selectedPlan}
             setSubStep={setSubStep}
             setStep={setStep}
           />
-        </>
-      )}
-
-      {subStep === 2 && (
-        <>
-          <div className="text-[12px] mt-2">
-            Aandachtspunt(en) is/zijn toegevoegd aan vluchtplan '
-            {clickedPoint.omschrijving}'.
-          </div>
-        </>
-      )}
+        }
+      />
     </div>
   );
 }

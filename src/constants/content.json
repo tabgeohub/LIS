@@ -32,6 +32,7 @@
     },
     "filterSection": {
       "filterBtnTab": "Aandachtspunten filteren",
+      "compactFilterBtn": "Filteren",
       "resetBtnTab": "Herstel filter",
       "filterText": "Filter",
       "text": "Geef de criteria op die van toepassing zijn op het gewenste filter. Eventueel bestaand filter wordt overschreven.",
@@ -183,6 +184,16 @@
       "removeFlightPlan": "Vluchtplan verwijderen",
       "viewPlan": "Vluchtplan informatie"
     },
+    "compactTabs": {
+      "enrichedAddPoint": "Nieuw aandachtspunt",
+      "tekengereedschap": "Tekenen",
+      "flightPlan": "Vluchtplan aanmaken",
+      "reuseFlightPlan": "Hergebruiken",
+      "prepareFlightPlan": "Voorbereiding afronden",
+      "addPoint": "Aandachtspunt toevoegen",
+      "removeFlightPlan": "Vluchtplan verwijderen",
+      "viewPlan": "Vluchtplaninformatie"
+    },
     "addPointsFromPlan": {
       "cta": "Aandachtspunt Toevoegen uit vluchtplan/template",
       "tabs": {
@@ -291,10 +302,16 @@
         "selecteerWaarnemer": "Selecteer een waarnemer",
         "vluchtWarning1": "Vluchtnummer moet bestaan uit letters en cijfers",
         "vluchtWarning2": "Vluchtnummer al in gebruik",
-        "text1": "Gebruik een bestaand vluchten-template of koppel aandachtspunten aan het vluchtplan",
+        "text1": "Gebruik een sjabloon, selecteer aandachtspunten of importeer punten uit een bestand.",
+        "startQuestion": "Hoe wilt u een vluchtplan aanmaken?",
         "vluchtenTemplate": "Vluchten-template",
+        "templateDescription": "Gebruik een bestaand sjabloon.",
         "aandachtspunten": "Aandachtspunten",
-        "importLabel": "Punten importeren uit csv/excel",
+        "pointsDescription": "Selecteer punten en geometrieën op de kaart of uit de lijst.",
+        "importLabel": "Bestand importeren",
+        "importDescription": "Importeer punten uit CSV of Excel.",
+        "importing": "Bestand wordt geïmporteerd…",
+        "importReady": "Ga verder via Aandachtspunten.",
         "text2": "Geen vluchten-template gevonden. Maak eerst een nieuw vluchten-template aan.",
         "toasts": {
           "fileMissingData": "Bestand mist vereiste gegevens.",
@@ -302,8 +319,7 @@
           "importCompleted": "Import voltooid. Nieuw: {created}, Bestaand: {existing}",
           "importFailed": "Er is iets misgegaan bij importeren.",
           "fetchError": "Fout bij importeren."
-        },
-        "puntentImport": "Punten importeren uit csv/excel"
+        }
       },
       "step2": {
         "text": "(1) Selecteer de gewenste herhaalde aandachtspunten en klik op 'Opslaan'. Klik op het selectievakje om meerdere punten te selecteren."

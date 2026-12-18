@@ -1,7 +1,8 @@
 import { Geometry } from "hooks/features";
 
 export type GeometryFilterCriteria = {
-  herhalen: boolean;
+  /** `null` skips the recurring/non-recurring constraint. */
+  herhalen: boolean | null;
   activityFilter: string;
   filterText: string;
 };
@@ -30,8 +31,10 @@ export function matchesGeometryFilters(
   geometry: Geometry,
   criteria: GeometryFilterCriteria
 ): boolean {
-  const herhalenFilter = criteria.herhalen ? 1 : 0;
-  if (geometryHerhalenValue(geometry) !== herhalenFilter) return false;
+  if (criteria.herhalen !== null) {
+    const herhalenFilter = criteria.herhalen ? 1 : 0;
+    if (geometryHerhalenValue(geometry) !== herhalenFilter) return false;
+  }
   if (!matchesActivityFilter(geometry, criteria.activityFilter)) return false;
   return matchesTextFilter(geometry, criteria.filterText);
 }

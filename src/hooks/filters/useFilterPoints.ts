@@ -7,14 +7,15 @@ export function useFilterPoints() {
   const { activityFilter, periodFilter, dateFrom, dateTo, filterText } =
     usePointsFilterStore();
 
-  const { points } = usePointsStore();
+  const { points, dbPoints } = usePointsStore();
 
   function filterPoints(
-    herhalen: boolean,
+    herhalen: boolean | null,
     setFilteredPoints: (value: EnrichedPointType[]) => void
   ) {
+    const source = dbPoints.length > 0 ? dbPoints : points;
     setFilteredPoints(
-      filterPointsByCriteria(points, {
+      filterPointsByCriteria(source, {
         herhalen,
         activityFilter,
         periodFilter,

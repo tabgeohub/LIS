@@ -7,7 +7,7 @@ import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 
 export default function Buttons() {
   const { resetFeatures } = useResetFeatures();
-  const { setOpenFilter, clear, setStep } = useAddPointStates();
+  const { clear, setStep } = useAddPointStates();
   const handleCancel = useHandleCancel();
   const { withLog, labels } = useWizardButtons("Second step");
 
@@ -18,10 +18,6 @@ export default function Buttons() {
         {
           label: labels.vorige,
           onClick: withLog("User clicked 'Previous' button", () => setStep(1)),
-        },
-        {
-          label: labels.filteren,
-          onClick: withLog("User clicked 'Filter' button", () => setOpenFilter(true)),
         },
         {
           label: labels.volgende,

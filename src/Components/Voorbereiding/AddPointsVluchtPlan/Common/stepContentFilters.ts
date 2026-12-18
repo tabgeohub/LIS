@@ -29,11 +29,13 @@ export function filterPointsForStepContent<
     .filter((point) => !planIds.has(point.id));
 }
 
-export function filterDisplayedPoints(input: {
-  points: Array<{ id: number; omschrijving: string }>;
+export function filterDisplayedPoints<
+  T extends { id: number; omschrijving: string }
+>(input: {
+  points: T[];
   filterTerm: string;
   selectedPlanPointIds: number[];
-}) {
+}): T[] {
   const planIds = new Set(input.selectedPlanPointIds);
   const term = input.filterTerm.toLowerCase();
 

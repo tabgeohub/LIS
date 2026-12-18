@@ -148,7 +148,7 @@ export type TabType =
   | "timeslider"
   | "aandachtspuntenFilteren";
 
-export type PageType = "voorbereiding" | "nabewerking" | "tools" | "timeslider";
+export type PageType = "creatie" | "voorbereiding" | "nabewerking" | "tools" | "timeslider";
 
 export type SpatialReference = "WGS84" | "RD";
 

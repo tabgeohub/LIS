@@ -5,13 +5,12 @@ import { useDeletePointState } from "Components/HomePageTools/AandachtspuntenVer
 import { usePointsStore } from "hooks/features";
 import { useDeleteData } from "api-hooks/mutations";
 import ConfirmationModal from "./ConfirmationModal";
-import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import { runMultiPointDelete } from "./runMultiPointDelete";
 
 export default function Buttons() {
   const { withLog, logStep, labels, content } = useWizardButtons("Main step");
-  const { setMainStep, clear, selectedPoints, setSelectedPoints } =
+  const { clear, selectedPoints, setSelectedPoints } =
     useDeletePointState();
   const { setSelectedTab } = useTabState();
   const { graphicsLayer, graphicsLayerHover, yellowGraphicsLayer, mapView } =
@@ -57,29 +56,25 @@ export default function Buttons() {
 
   return (
     <>
-      <WizardButtonBar
-        className=""
-        buttons={[
-          {
-            label: content.common.verwijderen,
-            onClick: () => {
-              if (selectedPoints.length === 0) return;
-              setShowConfirmModal(true);
-              logStep("User clicked 'Delete' button to open confirmation modal");
-            },
-            disabled: selectedPoints.length === 0 || isDeleting,
-          },
-          {
-            label: content.common.kaartfilter,
-            onClick: withLog("User clicked 'Filter' button", () => setMainStep("filter")),
-          },
-          {
-            label: labels.annuleren,
-            onClick: withLog("User clicked 'Cancel' button", handleCancel),
-          },
-        ]}
-      />
-
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-200 px-3 py-2 text-[13px] font-medium">
+        {selectedPoint && (
+          <span className="min-w-0 flex-1 truncate text-xs font-normal text-slate-600"
+            title={selectedPoint.omschrijving}>{selectedPoint.omschrijving}</span>
+        )}
+        <button type="button" className="h-9 rounded-md px-2 text-slate-600 hover:bg-slate-100"
+          onClick={withLog("User clicked 'Cancel' button", handleCancel)}>
+          {labels.annuleren}
+        </button>
+        <button type="button"
+          className="h-9 rounded-md bg-red-700 px-3 text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+          disabled={!selectedPoint || isDeleting}
+          onClick={() => {
+            setShowConfirmModal(true);
+            logStep("User clicked 'Delete' button to open confirmation modal");
+          }}>
+          {content.common.verwijderen}
+        </button>
+      </div>
       <ConfirmationModal
         isOpen={showConfirmModal}
         setIsOpen={setShowConfirmModal}

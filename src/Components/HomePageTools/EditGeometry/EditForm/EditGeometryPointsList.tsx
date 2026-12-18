@@ -1,5 +1,6 @@
 import { FaMapPin } from "react-icons/fa";
 import type { GeometryPointRow } from "./helpers/pointTypes";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 
 export default function EditGeometryPointsList({
   points,
@@ -10,6 +11,12 @@ export default function EditGeometryPointsList({
   onEditPoint: (pointId: number) => void;
   onVertexHover?: (pointId: number | null) => void;
 }) {
+  usePanelHelp(
+    points.length === 0
+      ? null
+      : "Kies een punt om coördinaten en omschrijving aan te passen."
+  );
+
   if (points.length === 0) {
     return (
       <div className="overflow-y-auto flex-1 thin-scrollbar pb-24 px-1">
@@ -24,9 +31,6 @@ export default function EditGeometryPointsList({
     <div className="overflow-y-auto flex-1 thin-scrollbar pb-24 px-1">
       <div className="mb-3 pb-2 border-b border-gray-200">
         <p className="text-[13px] font-semibold text-gray-800">Punten</p>
-        <p className="text-[10px] text-gray-500">
-          Kies een punt om coördinaten en omschrijving aan te passen.
-        </p>
       </div>
 
       <ul className="divide-y divide-gray-100 border border-gray-100 rounded-md">

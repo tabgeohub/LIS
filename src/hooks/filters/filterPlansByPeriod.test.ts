@@ -17,9 +17,26 @@ describe("flight plan period filtering", () => {
     vi.useRealTimers();
   });
 
-  it("returns every plan for both all-period spellings", () => {
-    expect(filterPlansByPeriod({ plans, periodFilter: "Alle", filterText: "RWS" })).toBe(plans);
+  it("returns every plan for both all-period spellings when there is no text filter", () => {
+    expect(filterPlansByPeriod({ plans, periodFilter: "Alle" })).toBe(plans);
     expect(filterPlansByPeriod({ plans, periodFilter: "alle" })).toBe(plans);
+  });
+
+  it("applies text filtering when the period is all", () => {
+    expect(
+      filterPlansByPeriod({
+        plans,
+        periodFilter: "Alle",
+        filterText: "RWS",
+      }).map(({ vluchtnummer }) => vluchtnummer)
+    ).toEqual(["RWS-002", "RWS-003"]);
+    expect(
+      filterPlansByPeriod({
+        plans,
+        periodFilter: "alle",
+        filterText: "old",
+      }).map(({ vluchtnummer }) => vluchtnummer)
+    ).toEqual(["OLD-001"]);
   });
 
   it("includes the four-week boundary and applies text filtering", () => {

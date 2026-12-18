@@ -24,15 +24,12 @@ export function useViewPlanStepMap(input: {
   const { setGeometries } = useGeometriesStore();
 
   useEffect(() => {
-    if (!validateMapView(layers.mapView) || !input.selectedPlan) return;
-    layers.graphicsLayer?.removeAll();
-    layers.graphicsLayerHover?.removeAll();
-    layers.geometriesGraphicsLayer?.removeAll();
+    if (!input.selectedPlan) return;
     setOpenTable(true);
-    layers.mapView?.graphics.removeAll();
-    setPoints(input.selectedPlan.points);
-    setGeometries(input.selectedPlan.geometries || []);
-  }, [input.clickedPoint]);
+    if (!validateMapView(layers.mapView)) return;
+    setPoints(pointsTable);
+    setGeometries(geometriesTable || []);
+  }, [layers.mapView, input.selectedPlan?.id]);
 
   useEffect(() => {
     syncYellowGeometryTableGraphics({
@@ -43,6 +40,7 @@ export function useViewPlanStepMap(input: {
   }, [layers.mapView, layers.yellowGraphicsLayer, geometriesTable]);
 
   const selectTargetPoint = (index: number) => {
+    if (!pointsTable[index]) return;
     input.setClickedPoint(index);
     goToTablePoint({
       mapView: layers.mapView,

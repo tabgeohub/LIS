@@ -1,59 +1,61 @@
+import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { FiEdit2, FiMoreHorizontal, FiEye, FiPlus, FiTrash2 } from "react-icons/fi";
 import { useMapViewState } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
-import { useDeletePointState } from "Components/HomePageTools/AandachtspuntenVerwijderen/state/useDeletePointState";
-import { EnrichedPointType } from "Types";
-import PanelActionButtons from "Components/Common/PanelActionButtons";
+import { useDeletePointState } from "../../state/useDeletePointState";
+import type { EnrichedPointType } from "Types";
+
+const iconButton = "grid size-8 shrink-0 place-items-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-blue-700 focus-visible:outline-blue-700";
 
 export default function ActionButtons({ point }: { point: EnrichedPointType }) {
-  const { setMainStep, setSelectedPoint, setSelectedPoints } =
-    useDeletePointState();
-
+  const { setMainStep, setSelectedPoint, setSelectedPoints } = useDeletePointState();
   const { mapView, yellowGraphicsLayer, redGraphicsLayer } = useMapViewState();
+  const btns = useContent().tools.aandachtspuntenVerwijderen.pointsList.btns;
 
-  const content = useContent();
-  const btns = content.tools.aandachtspuntenVerwijderen.pointsList.btns;
+  function open(step: "editSelectedPoint" | "deletePoint" | "viewPlans" | "addToPlan") {
+    if (step === "viewPlans") {
+      mapView?.graphics.removeAll();
+      yellowGraphicsLayer?.removeAll();
+      redGraphicsLayer?.removeAll();
+      setSelectedPoints([]);
+    } else {
+      setSelectedPoints([point]);
+    }
+    setSelectedPoint(point);
+    setMainStep(step);
+  }
 
   return (
-    <PanelActionButtons
-      className="mt-lis-row flex flex-wrap gap-lis-row"
-      actions={[
-        {
-          label: btns.aandachtspuntWijzigen,
-          onClick: () => {
-            setSelectedPoint(point);
-            setMainStep("editSelectedPoint");
-          },
-        },
-        {
-          label: btns.aandachtspuntVerwijderen,
-          variant: "danger",
-          onClick: () => {
-            setSelectedPoint(point);
-            setMainStep("deletePoint");
-          },
-        },
-        {
-          label: btns.waarnemingenBekijken,
-          onClick: () => {
-            mapView?.graphics.removeAll();
-            yellowGraphicsLayer?.removeAll();
-            redGraphicsLayer?.removeAll();
-
-            setSelectedPoint(null);
-            setSelectedPoints([]);
-
-            setSelectedPoint(point);
-            setMainStep("viewPlans");
-          },
-        },
-        {
-          label: btns.aandachtspuntToevoegenAanVluchtplan,
-          onClick: () => {
-            setSelectedPoint(point);
-            setMainStep("addToPlan");
-          },
-        },
-      ]}
-    />
+    <>
+      <button type="button" className={iconButton} title={btns.aandachtspuntWijzigen}
+        aria-label={btns.aandachtspuntWijzigen + " – " + point.omschrijving}
+        onClick={() => open("editSelectedPoint")}>
+        <FiEdit2 aria-hidden />
+      </button>
+      <Menu>
+        <MenuButton className={iconButton} title="Meer acties" aria-label={"Meer acties – " + point.omschrijving}>
+          <FiMoreHorizontal size={18} aria-hidden />
+        </MenuButton>
+        <MenuItems anchor="bottom end" modal={false}
+          className="z-[100] w-60 max-w-[calc(100vw-16px)] rounded-lg border border-slate-200 bg-white p-1 text-[13px] text-slate-700 shadow-lg outline-none [--anchor-gap:4px]">
+          <MenuItem>
+            <button type="button" onClick={() => open("viewPlans")} className="point-menu-item">
+              <FiEye aria-hidden />{btns.waarnemingenBekijken}
+            </button>
+          </MenuItem>
+          <MenuItem>
+            <button type="button" onClick={() => open("addToPlan")} className="point-menu-item">
+              <FiPlus aria-hidden />Toevoegen aan vluchtplan
+            </button>
+          </MenuItem>
+          <div className="my-1 border-t border-slate-200" />
+          <MenuItem>
+            <button type="button" onClick={() => open("deletePoint")} className="point-menu-item text-red-700">
+              <FiTrash2 aria-hidden />{btns.aandachtspuntVerwijderen}
+            </button>
+          </MenuItem>
+        </MenuItems>
+      </Menu>
+    </>
   );
 }

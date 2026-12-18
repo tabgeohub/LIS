@@ -42,7 +42,6 @@ export default function NewGeometriesList() {
         geometries={planGeometries}
         selectedIds={newGeometries}
         setSelectedIds={setNewGeometries}
-        showTypeIcon
       />
     </>
   );

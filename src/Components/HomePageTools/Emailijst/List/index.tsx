@@ -5,6 +5,7 @@ import DeleteEmailModal from "../DeleteEmail";
 import { EmailType } from "Types";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 
 export default function List({
@@ -25,14 +26,11 @@ export default function List({
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
   const content = useContent();
+  usePanelHelp(content.tools.emailijst.list.text);
 
   return (
     <div className="h-full">
       <div className="py-2 h-[90%]">
-        <p className="text-[12px] border-b border-gray-200 px-2 pb-2">
-          {content.tools.emailijst.list.text}
-        </p>
-
         <ScrollButtonsLayout
           buttons={
             <Buttons

@@ -1,6 +1,7 @@
 import { useConstSelectOptions } from "hooks/consts/useConstSelectOptions";
-import { useState } from "react";
-import { PiMicrosoftExcelLogoFill } from "react-icons/pi";
+import { useRef, useState } from "react";
+import { LuFileSpreadsheet } from "react-icons/lu";
+import FlightPlanChoice from "./FlightPlanChoice";
 import { useResetFeatures } from "hooks/features/useResetFeatures";
 import { useAuth } from "hooks/zustand/ui";
 import toast from "react-hot-toast";
@@ -27,13 +28,15 @@ type BulkImportResponse = {
 };
 
 export default function ImportVluchtPlan() {
-  const [showExcel, setShowExcel] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [importing, setImporting] = useState(false);
+  const [importedFile, setImportedFile] = useState("");
   const organizations = useConstSelectOptions("organisaties");
   const { setSelectedPoints, setSelectedPoints2 } = useFlightPlanState();
   const { resetFeatures } = useResetFeatures();
   const { user } = useAuth();
   const logAction = useLogAction();
-  const content = useContent();
+  const step = useContent().voorbereiding.vluchtAanmaken.step1;
   const { create } = useCreateData<{ rows: PointImportRow[] }, BulkImportResponse>(
     "/points/import"
   );
@@ -50,19 +53,14 @@ export default function ImportVluchtPlan() {
     return orgMap.get(cleanLabel) ?? "";
   }
 
-  function applyImportSuccess(resp: BulkImportResponse) {
-    if (resp.points.length === 0) return;
-
-    if (!resp.ok) {
-      toast.error(
-        resp.message ??
-          content.voorbereiding.vluchtAanmaken.step1.toasts.importFailed
-      );
+  function applyImportSuccess(resp: BulkImportResponse, fileName: string) {
+    if (!resp.ok || !resp.points.length) {
+      toast.error(resp.message ?? step.toasts.importFailed);
       return;
     }
 
     toast.success(
-      content.voorbereiding.vluchtAanmaken.step1.toasts.importCompleted
+      step.toasts.importCompleted
         .replace("{created}", String(resp.created))
         .replace("{existing}", String(resp.existing))
     );
@@ -70,92 +68,79 @@ export default function ImportVluchtPlan() {
     const { herhalen, nietHerhalen } = splitImportedPointIds(resp.points);
     setSelectedPoints(herhalen);
     setSelectedPoints2(nietHerhalen);
-  }
-
-  async function processImportedRows(rows: string[][]) {
-    const pointObjects = mapImportRowsToPoints({
-      rows,
-      userId: String(user.user_id),
-      resolveOrgValue,
-    });
-
-    if (pointObjects.length === 0) {
-      toast.error(content.voorbereiding.vluchtAanmaken.step1.toasts.noValidRows);
-      return;
-    }
-
-    try {
-      await create({
-        data: { rows: pointObjects },
-        onSuccess: applyImportSuccess,
-        disableErrorMessage: true,
-        disableSuccessMessage: true,
-      });
-      resetFeatures();
-    } catch (e: unknown) {
-      toast.error(
-        e instanceof Error
-          ? e.message
-          : content.voorbereiding.vluchtAanmaken.step1.toasts.fetchError
-      );
-    }
+    setImportedFile(fileName);
+    resetFeatures();
   }
 
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    e.target.value = "";
+    setImporting(true);
 
-    const reader = new FileReader();
-    const isCsv = isCsvFileName(file.name.toLowerCase());
-
-    reader.onload = async (event) => {
-      if (!event.target?.result) return;
-
-      const rows = isCsv
-        ? parseCsvRows(
-            new TextDecoder("windows-1252").decode(event.target.result as ArrayBuffer)
-          )
-        : parseExcelRows(event.target.result as ArrayBuffer);
+    try {
+      const buffer = await file.arrayBuffer();
+      const rows = isCsvFileName(file.name)
+        ? parseCsvRows(new TextDecoder("windows-1252").decode(buffer))
+        : parseExcelRows(buffer);
 
       if (rows.length < 2) {
-        toast.error(
-          content.voorbereiding.vluchtAanmaken.step1.toasts.fileMissingData
-        );
+        toast.error(step.toasts.fileMissingData);
         return;
       }
 
-      await processImportedRows(rows);
-    };
+      const pointObjects = mapImportRowsToPoints({
+        rows,
+        userId: String(user.user_id),
+        resolveOrgValue,
+      });
+      if (!pointObjects.length) {
+        toast.error(step.toasts.noValidRows);
+        return;
+      }
 
-    reader.readAsArrayBuffer(file);
+      await create({
+        data: { rows: pointObjects },
+        onSuccess: (response) => applyImportSuccess(response, file.name),
+        disableSuccessMessage: true,
+      });
+    } catch {
+      toast.error(step.toasts.importFailed);
+    } finally {
+      setImporting(false);
+    }
   }
 
   return (
     <div>
-      <div className="flex gap-x-2 items-center">
-        <button
-          className="flex gap-x-2 items-center gray-button"
-          onClick={() => {
-            setShowExcel(true);
-            logAction({
-              message: "User clicked 'Import' button",
-              step: "First step",
-            });
-          }}
-        >
-          <PiMicrosoftExcelLogoFill className="text-blue-500 my-auto text-xl" />
-          {content.voorbereiding.vluchtAanmaken.step1.puntentImport}
-        </button>
-      </div>
-
-      <div className="p-4">
-        {showExcel && (
-          <input
-            type="file"
-            accept=".xlsx, .xls, .csv"
-            onChange={handleFileUpload}
-            className="gray-button pt-2"
-          />
+      <FlightPlanChoice
+        icon={LuFileSpreadsheet}
+        iconClassName="bg-green-50 text-green-700"
+        title={step.importLabel}
+        description={step.importDescription}
+        disabled={importing}
+        onClick={() => {
+          fileInput.current?.click();
+          logAction({
+            message: "User clicked 'Import' button",
+            step: "First step",
+          });
+        }}
+      />
+      <input
+        hidden
+        ref={fileInput}
+        type="file"
+        accept=".xlsx,.xls,.csv"
+        onChange={handleFileUpload}
+      />
+      <div role="status" className="break-words text-xs text-slate-600">
+        {importing ? (
+          <p className="mt-2">{step.importing}</p>
+        ) : importedFile && (
+          <p className="mt-2">
+            <strong>{importedFile}</strong> · {step.importReady}
+          </p>
         )}
       </div>
     </div>

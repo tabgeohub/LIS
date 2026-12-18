@@ -1,110 +1,54 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect } from "react";
-import { useHoveredPlanState } from "hooks/zustand/hoveredPlanState";
-import { useMapViewState } from "hooks/zustand/ui";
+import { FiFilter, FiSearch } from "react-icons/fi";
 import SinglePlan from "./SinglePlan";
 import Buttons from "./Buttons";
-import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
-import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
-import {
-  syncHoverQuadrantGraphics,
-  syncSelectedQuadrantGraphics,
-} from "./syncQuadrantGraphics";
-import type { FlightPlanType } from "Types";
+import ViewPlanPanel from "../../ViewPlanPanel";
+import { useViewPlanState } from "../../useViewPlanState";
+import { useContent } from "hooks/useContent";
 
-function syncHoverIfReady(input: {
-  mapView: __esri.MapView | null | undefined;
-  graphicsLayerHover: __esri.GraphicsLayer | null | undefined;
-  hoveredPoints: ReturnType<typeof useHoveredPlanState>["hoveredPoints"];
-}) {
-  if (!input.mapView || !input.graphicsLayerHover) return;
-  syncHoverQuadrantGraphics({
-    graphicsLayerHover: input.graphicsLayerHover,
-    hoveredPoints: input.hoveredPoints,
-  });
-}
-
-function syncSelectedIfReady(input: {
-  selectedIndex: number;
-  mapView: __esri.MapView | null | undefined;
-  graphicsLayer: __esri.GraphicsLayer | null | undefined;
-  graphicsLayerHover: __esri.GraphicsLayer | null | undefined;
-  hoveredPoints: ReturnType<typeof useHoveredPlanState>["hoveredPoints"];
-}) {
-  if (input.selectedIndex <= 0 || !input.mapView || !input.graphicsLayerHover) {
-    return;
-  }
-  syncSelectedQuadrantGraphics({
-    graphicsLayer: input.graphicsLayer,
-    graphicsLayerHover: input.graphicsLayerHover,
-    hoveredPoints: input.hoveredPoints,
-  });
-}
-
-function ViewPlanPlansList({
-  filteredPlans,
-}: {
-  filteredPlans: FlightPlanType[] | null | undefined;
-}) {
-  if (!filteredPlans?.length) {
-    return (
-      <div className="flex flex-col items-center justify-center">
-        <p className="text-center text-gray-400 text-[12px]">
-          Er zijn geen vluchtplannen om te bekijken.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="divide-y-2">
-      {filteredPlans.map((plan, index) => (
-        <SinglePlan key={index} index={index} plan={plan} />
-      ))}
-    </div>
-  );
-}
-
-export default function Step1({
-  handleCancel,
-  setVluchtnummer,
-}: {
+export default function Step1({ handleCancel, setVluchtnummer }: {
   handleCancel: () => void;
   setVluchtnummer: (value: string) => void;
 }) {
-  const { hoveredPoints } = useHoveredPlanState();
-  const { mapView, graphicsLayer, graphicsLayerHover } = useMapViewState();
-
-  const { setFilterInput, filteredPlans, selectedIndex } = useViewPlanState();
-
-  useEffect(() => {
-    syncHoverIfReady({ mapView, graphicsLayerHover, hoveredPoints });
-  }, [hoveredPoints, mapView]);
-
-  useEffect(() => {
-    syncSelectedIfReady({
-      selectedIndex,
-      mapView,
-      graphicsLayer,
-      graphicsLayerHover,
-      hoveredPoints,
-    });
-  }, [selectedIndex]);
+  const { setFilterInput, filterInput, filteredPlans, setOpenFilter } =
+    useViewPlanState();
+  const { common } = useContent();
 
   return (
-    <ScrollButtonsLayout
-      buttons={
-        <Buttons
-          handleCancel={handleCancel}
-          setVluchtnummer={setVluchtnummer}
-        />
+    <ViewPlanPanel
+      filter={
+        <div className="flex items-center gap-1.5">
+          <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
+            <FiSearch className="shrink-0 text-slate-500" aria-hidden />
+            <input
+              type="search"
+              aria-label="Filter vluchtplannen"
+              placeholder="Filter vluchtplannen"
+              value={filterInput}
+              onChange={(e) => setFilterInput(e.target.value)}
+              className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+            />
+          </label>
+          <button
+            type="button"
+            title={common.kaartfilter}
+            aria-label={common.kaartfilter}
+            className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+            onClick={() => setOpenFilter(true)}
+          >
+            <FiFilter aria-hidden />
+          </button>
+        </div>
       }
-      className="h-full"
-      setFilterTerm={setFilterInput}
+      footer={<Buttons handleCancel={handleCancel} setVluchtnummer={setVluchtnummer} />}
     >
-      <div className="divide-y-2">
-        <ViewPlanPlansList filteredPlans={filteredPlans} />
+      <div role="status" className="px-3 pt-2 text-xs text-slate-500">
+        {filteredPlans?.length ?? 0} vluchtplannen
       </div>
-    </ScrollButtonsLayout>
+      {filteredPlans?.length ? (
+        <div className="flight-plan-list">
+          {filteredPlans.map((plan) => <SinglePlan key={plan.id} plan={plan} />)}
+        </div>
+      ) : <p className="p-4 text-center text-sm text-slate-500">Er zijn geen vluchtplannen om te bekijken.</p>}
+    </ViewPlanPanel>
   );
 }

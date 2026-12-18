@@ -15,7 +15,7 @@ export default function ChangeFlightPlanStatus() {
     regioId: user.role,
     userId: user.user_id,
   });
-  const { setFilterTerm, openFilter, filterTerm, filteredPlans } =
+  const { setFilterTerm, openFilter, filterTerm, filteredPlans, setOpenFilter } =
     useChangePlanStatusState();
   const content = useContent();
   useChangeFlightPlanStatusFilter(preparedFlightPlans);
@@ -27,6 +27,7 @@ export default function ChangeFlightPlanStatus() {
   return (
     <ScrollButtonsLayout
       setFilterTerm={setFilterTerm}
+      onOpenFilter={() => setOpenFilter(true)}
       buttons={<Buttons />}
       className="h-full"
     >

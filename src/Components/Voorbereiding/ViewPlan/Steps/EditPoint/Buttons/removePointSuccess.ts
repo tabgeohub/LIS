@@ -2,6 +2,7 @@ import Graphic from "@arcgis/core/Graphic";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol";
 import Point from "@arcgis/core/geometry/Point";
 import type { FlightPlanType } from "Types";
+import type { Geometry } from "hooks/features";
 import {
   mergeFlightPlanPersistenceFields,
   pickFlightPlanPersistenceFields,
@@ -62,14 +63,14 @@ export function applyRemovePointSuccessState(input: {
   pointIdToRemove: number;
   responseData: { result: Record<string, unknown> };
   idToRemove: string;
-  pointsTable: Array<{ id: number }>;
-  geometriesTable: unknown;
+  pointsTable: FlightPlanType["points"];
+  geometriesTable: Geometry[];
   pointsGraphicsLayer: __esri.GraphicsLayer | null | undefined;
   yellowGraphicsLayer: __esri.GraphicsLayer | null | undefined;
   setSelectedPlan: (plan: FlightPlanType) => void;
   setStep: (step: number) => void;
-  setPointsTable: (points: Array<{ id: number }>) => void;
-  setGeometriesTable: (geometries: unknown) => void;
+  setPointsTable: (points: FlightPlanType["points"]) => void;
+  setGeometriesTable: (geometries: Geometry[]) => void;
   setPoints: (points: FlightPlanType["points"]) => void;
 }) {
   const remaining = input.selectedPlan.points.filter(

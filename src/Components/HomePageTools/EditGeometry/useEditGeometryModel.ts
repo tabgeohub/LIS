@@ -20,10 +20,10 @@ export function useEditGeometryModel() {
   const logAction = useLogAction();
   const mutations = useEditGeometryMutations(ui.editingGeometry?.id ?? 0);
   useEditGeometryModelEffects({ map, user, fetchGeometries: s.fetchGeometries });
-  const filteredGeometries = useMemo(
-    () => filterGeometriesByTerm(s.dbGeometries, ui.filterTerm),
-    [s.dbGeometries, ui.filterTerm]
-  );
+  const filteredGeometries = useMemo(() => {
+    const source = ui.criteriaGeometries ?? s.dbGeometries;
+    return filterGeometriesByTerm(source, ui.filterTerm);
+  }, [s.dbGeometries, ui.criteriaGeometries, ui.filterTerm]);
   return {
     dbGeometries: s.dbGeometries,
     setGeometries: s.setGeometries,

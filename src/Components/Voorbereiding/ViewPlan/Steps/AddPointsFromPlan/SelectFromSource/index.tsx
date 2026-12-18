@@ -1,5 +1,4 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useAuth } from "hooks/zustand/ui";
 import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import { filterPointsNotInPlan } from "./helpers/mapSourceItems";
 import { useSelectFromSourceMapEffects } from "./useSelectFromSourceMapEffects";
@@ -66,11 +65,13 @@ export default function SelectFromSource({ source }: { source: Source }) {
       )}
 
       {!dataLoading && !loading && selectedItem && (
-        <PointsList
-          selectedItem={selectedItem}
-          selectedPointIds={selectedPointIds}
-          setSelectedPointIds={setSelectedPointIds}
-        />
+        <div className="h-[70vh]">
+          <PointsList
+            selectedItem={selectedItem}
+            selectedPointIds={selectedPointIds}
+            setSelectedPointIds={setSelectedPointIds}
+          />
+        </div>
       )}
     </ScrollButtonsLayout>
   );

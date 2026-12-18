@@ -10,6 +10,7 @@ export function useGeometryListMapClick(input: {
   geometries: Geometry[];
   selectedGeometries: number[];
   setSelectedGeometries: (value: number[]) => void;
+  onMapMiss?: (event: __esri.ViewClickEvent) => void;
 }) {
   useEffect(() => {
     if (!input.mapView || !input.redGraphicsLayer) return;
@@ -21,6 +22,7 @@ export function useGeometryListMapClick(input: {
         geometries: input.geometries,
         selectedGeometries: input.selectedGeometries,
         setSelectedGeometries: input.setSelectedGeometries,
+        onMapMiss: input.onMapMiss,
       });
     });
 
@@ -31,6 +33,7 @@ export function useGeometryListMapClick(input: {
     input.mapView,
     input.redGraphicsLayer,
     input.setSelectedGeometries,
+    input.onMapMiss,
   ]);
 }
 
@@ -39,6 +42,7 @@ export function useGeometryListInteractions(input: {
   dbGeometries: Geometry[];
   selectedGeometries: number[];
   setSelectedGeometries: (value: number[]) => void;
+  onMapMiss?: (event: __esri.ViewClickEvent) => void;
   mapView: __esri.MapView | null;
   redGraphicsLayer: __esri.GraphicsLayer | null;
 }) {
@@ -58,6 +62,7 @@ export function useGeometryListInteractions(input: {
     geometries: input.geometries,
     selectedGeometries: safeSelectedGeometries,
     setSelectedGeometries: input.setSelectedGeometries,
+    onMapMiss: input.onMapMiss,
   });
 
   return safeSelectedGeometries;

@@ -6,6 +6,7 @@ import { useResetFeatures } from "hooks/features/useResetFeatures";
 import LoadingBars from "Components/Common/LoadingBars";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import { toast } from "react-hot-toast";
 import { applyGeometryCommentUpdate } from "./applyGeometryCommentUpdate";
@@ -31,6 +32,11 @@ export default function Form({
   const [loading, setLoading] = useState(false);
 
   const content = useContent();
+  const help =
+    content.nabewerking.vluchtenZoeken.step2.waarnemingen.editPointDetails.help;
+  usePanelHelp(
+    selectedGeometry && firstPoint ? [help.photos, help.save] : null
+  );
 
   useEffect(() => {
     if (!firstPoint) return;
@@ -82,22 +88,6 @@ export default function Form({
         />
       }
     >
-      <div className="text-[12px] px-2 text-gray-700 mt-2 space-y-2">
-        <p>
-          {
-            content.nabewerking.vluchtenZoeken.step2.waarnemingen
-              .editPointDetails.help.photos
-          }
-        </p>
-
-        <p>
-          {
-            content.nabewerking.vluchtenZoeken.step2.waarnemingen
-              .editPointDetails.help.save
-          }
-        </p>
-      </div>
-
       <ObservationDetailFields
         vluchtnummer={selectedPlan?.vluchtnummer || ""}
         datumDisplay={`${firstPoint.datum.split("T")[0]} - ${

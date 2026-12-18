@@ -9,6 +9,7 @@ export default function AddToPlanQuestionStep({
   onNext,
   onCancel,
   radioName = "addToPlan",
+  showQuestion = true,
 }: {
   question: string;
   yesLabel: string;
@@ -20,13 +21,14 @@ export default function AddToPlanQuestionStep({
   onNext: () => void;
   onCancel: () => void;
   radioName?: string;
+  showQuestion?: boolean;
 }) {
   const yesId = `${radioName}-yes`;
   const noId = `${radioName}-no`;
 
   return (
     <div className="p-2">
-      <p className="text-[12px]">{question}</p>
+      {showQuestion ? <p className="text-[12px]">{question}</p> : null}
 
       <div className="mt-4 space-y-2">
         <div className="flex items-center gap-x-2 text-sm">

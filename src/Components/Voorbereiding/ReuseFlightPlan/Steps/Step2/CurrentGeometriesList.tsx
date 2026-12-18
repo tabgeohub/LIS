@@ -6,16 +6,14 @@ import {
   useGeometriesStore,
   Geometry,
 } from "hooks/features";
+import type { FlightPlanType } from "Types";
 import SelectableGeometryList from "./SelectableGeometryList";
 
 function resolvePlanGeometries(input: {
-  selectedPlan: NonNullable<
-    ReturnType<typeof useReuseFlightPlan>["selectedPlan"]
-  >;
+  selectedPlan: FlightPlanType;
   dbGeometries: Geometry[];
 }): Geometry[] {
-  const planGeoms = (input.selectedPlan as { geometries?: { id: number }[] })
-    .geometries;
+  const planGeoms = input.selectedPlan.geometries;
   if (!planGeoms || !Array.isArray(planGeoms)) return [];
 
   return input.dbGeometries.filter((g) =>
@@ -42,10 +40,6 @@ export default function CurrentGeometriesList() {
 
   return (
     <div className="px-2">
-      <p className="text-[12px] text-gray-700 pt-1.5">
-        {content.voorbereiding.vluchtplanHergebruiken.step2.geometriesText1}
-      </p>
-
       <p className="text-[12px] text-gray-700 pt-2">
         {content.voorbereiding.vluchtplanHergebruiken.step2.geometriesText2}
       </p>
@@ -55,6 +49,7 @@ export default function CurrentGeometriesList() {
         selectedIds={currentGeometries}
         setSelectedIds={setCurrentGeometries}
       />
+
     </div>
   );
 }

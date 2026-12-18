@@ -8,7 +8,7 @@ import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 
 export default function Buttons() {
   const { withLog, labels } = useWizardButtons("Change flight plan status");
-  const { selectedPlan, setOpenFilter, setSelectedPlan } = useChangePlanStatusState();
+  const { selectedPlan, setSelectedPlan } = useChangePlanStatusState();
   const { setSelectedTab } = useTabState();
   const { graphicsLayer, graphicsLayerHover } = useMapViewState();
   const [open, setOpen] = useState(false);
@@ -18,10 +18,6 @@ export default function Buttons() {
       <WizardButtonBar
         className=""
         buttons={[
-          {
-            label: labels.filteren,
-            onClick: withLog("User clicked 'Filter' button", () => setOpenFilter(true)),
-          },
           {
             label: labels.volgende,
             onClick: withLog(
