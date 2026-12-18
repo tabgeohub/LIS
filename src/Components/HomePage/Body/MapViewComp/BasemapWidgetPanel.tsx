@@ -8,6 +8,8 @@ export function BasemapWidgetPanel(props: {
   open: boolean;
   panelRef: MutableRefObject<HTMLDivElement | null>;
   onClose: () => void;
+  maxHeight: number;
+  maxWidth: number;
 }) {
   return (
     <AnimatePresence>
@@ -24,7 +26,9 @@ export function BasemapWidgetPanel(props: {
           <motion.div
             key="panel"
             ref={props.panelRef}
-            className={`absolute bottom-full left-0 z-[1001] mb-2 w-64 pb-2 ${mapFloatingPanelClass}`}
+            data-basemap-panel
+            style={{ maxHeight: props.maxHeight, maxWidth: props.maxWidth, overflowY: "auto" }}
+            className={`absolute bottom-full left-0 z-[1001] mb-2 w-64 max-w-[calc(100vw-5rem)] pb-2 ${mapFloatingPanelClass}`}
             {...lisFadeUp}
             onClick={(e) => e.stopPropagation()}
           >

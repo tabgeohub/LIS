@@ -1,12 +1,5 @@
-import { getBackEndUrl } from "./getBackEndUrl";
-import {
-  configureArcgisProxy,
-  fetchArcgisToken,
-  registerArcgisToken,
-} from "../auth/arcgisTokenRegistration";
+import { requestArcgisRefresh } from "../tokens/arcgisRefreshCoordinator";
 
 export async function refreshToken() {
-  const backendUrl = getBackEndUrl();
-  configureArcgisProxy(`${backendUrl}/api/arcgis/proxy`);
-  registerArcgisToken(await fetchArcgisToken(`${backendUrl}/api/arcgis/token`));
+  await requestArcgisRefresh();
 }

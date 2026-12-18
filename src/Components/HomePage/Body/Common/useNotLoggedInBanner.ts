@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useAuth } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
+import { useArcGISAuth } from "Components/Common/ArcGISAuthProvider";
 import { resolveLoginBannerTheme } from "./notLoggedInBannerTheme";
 import {
   loginRedirect,
@@ -14,12 +15,14 @@ import {
 
 export function useNotLoggedInBanner() {
   const { user, setUser } = useAuth();
+  const { status } = useArcGISAuth();
   const [show, setShow] = useState(true);
   const primaryBtnRef = useRef<HTMLButtonElement | null>(null);
   const content = useContent();
   const kind = useMemo(
-    () => resolveBannerKind(user),
-    [user.user_id, user.role]
+    () => status === "signedOut" || status === "expired" || status === "noRole"
+      ? resolveBannerKind(user) : null,
+    [user.user_id, user.role, status]
   );
 
   useLoginBannerVisibility(kind, setShow);
@@ -27,13 +30,14 @@ export function useNotLoggedInBanner() {
 
   const theme = useMemo(() => {
     if (!kind) return null;
-    return resolveLoginBannerTheme({
+    const result = resolveLoginBannerTheme({
       kind,
       content,
       onLogin: loginRedirect,
       onLogout: () => logoutRequest(setUser),
     });
-  }, [kind, content, setUser]);
+    return status === "expired" ? { ...result, title: "Uw sessie is verlopen", body: "Log opnieuw in om de applicatie te gebruiken." } : result;
+  }, [kind, content, setUser, status]);
 
   return { show, kind, theme, primaryBtnRef };
 }

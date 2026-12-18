@@ -4,14 +4,16 @@ import {
   addPathLayerBelowPoints,
   buildPathFeatureLayer,
 } from "./buildPathFeatureLayer";
+import { registerOperationalLayer, resolveOperationalLayer } from "@helpers/ArcGISHelpers/operationalLayerRecovery";
 
 export function clearPathFeatureLayer(input: {
   mapView: MapView | null | undefined;
   featureLayer: FeatureLayer | null;
 }) {
   if (input.featureLayer && input.mapView?.map) {
-    if (input.mapView.map.layers.includes(input.featureLayer)) {
-      input.mapView.map.remove(input.featureLayer);
+    const currentLayer = resolveOperationalLayer(input.featureLayer);
+    if (input.mapView.map.layers.includes(currentLayer)) {
+      input.mapView.map.remove(currentLayer);
     }
   }
 }
@@ -30,6 +32,10 @@ export function attachSelectedPlanPathLayer(input: {
     planPath: input.planPath,
   });
   const map = input.mapView.map!;
+  registerOperationalLayer(pathLayer, () => buildPathFeatureLayer({
+    selectedPlan: input.selectedPlan as any,
+    planPath: input.planPath,
+  }));
   input.featureLayerRef.current = pathLayer;
   addPathLayerBelowPoints({
     mapView: input.mapView,
@@ -37,7 +43,8 @@ export function attachSelectedPlanPathLayer(input: {
     pointsGraphicsLayer: input.pointsGraphicsLayer,
   });
   return () => {
-    if (map.layers.includes(pathLayer)) map.remove(pathLayer);
+    const currentLayer = resolveOperationalLayer(pathLayer);
+    if (map.layers.includes(currentLayer)) map.remove(currentLayer);
     input.featureLayerRef.current = null;
     input.setLoadingPath(false);
   };

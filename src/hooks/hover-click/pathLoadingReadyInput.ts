@@ -1,5 +1,6 @@
 import FeatureLayer from "@arcgis/core/layers/FeatureLayer";
 import { FinishedFlightPlanType } from "Types/finished_plans";
+import { resolveOperationalLayer } from "@helpers/ArcGISHelpers/operationalLayerRecovery";
 
 export function isPathLayerReady(
   featureLayer: FeatureLayer | null,
@@ -7,7 +8,7 @@ export function isPathLayerReady(
 ) {
   return !!(
     featureLayer &&
-    mapView?.map?.layers.includes(featureLayer)
+    mapView?.map?.layers.includes(resolveOperationalLayer(featureLayer))
   );
 }
 

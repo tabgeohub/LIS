@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import Home from "./Components/HomePage";
 import { Toaster } from "react-hot-toast";
@@ -6,34 +5,21 @@ import { Toaster } from "react-hot-toast";
 import "@arcgis/core/assets/esri/themes/light/main.css";
 import Dashboard from "Components/DashboardPage";
 import MigratedFlightDetail from "Components/DashboardPage/MigratedFlightDetail";
-import { useAuth } from "hooks/zustand/ui";
-import { getBackEndUrl } from "@helpers/http/getBackEndUrl";
 import TimesliderItemDetailPage from "Components/TimesliderItemDetailPage";
-import ArcGISAuthProvider from "Components/Common/ArcGISAuthProvider";
+import ArcGISAuthProvider, { useArcGISAuth } from "Components/Common/ArcGISAuthProvider";
 import InstallationsPage from "Components/InstallationsPage";
 import DevicesUpdatesPage from "Components/DevicesUpdatesPage";
 import PostLoginRedirect from "Components/Common/PostLoginRedirect";
-import { applyAuthMeBootstrap } from "./bootstrapAuthMe";
 
 export default function App() {
-  const { setUser } = useAuth();
-  const [pendingClientPath, setPendingClientPath] = useState<string | null>(null);
+  return <ArcGISAuthProvider><AppRoutes /></ArcGISAuthProvider>;
+}
 
-  useEffect(() => {
-    fetch(`${getBackEndUrl()}/auth/me`, {
-      method: "GET",
-      credentials: "include",
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        applyAuthMeBootstrap(data, { setPendingClientPath, setUser });
-      });
-  }, [setUser]);
-
+function AppRoutes() {
+  const { pendingClientPath } = useArcGISAuth();
   return (
     <Router>
       <PostLoginRedirect pendingClientPath={pendingClientPath} />
-      <ArcGISAuthProvider>
         <Routes>
           <Route path="/" element={<Home />} />
 
@@ -66,7 +52,6 @@ export default function App() {
             },
           }}
         />
-      </ArcGISAuthProvider>
     </Router>
   );
 }

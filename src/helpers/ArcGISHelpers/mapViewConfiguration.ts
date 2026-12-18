@@ -23,6 +23,8 @@ export function createConfiguredMapView(input: {
     },
     navigation: { momentumEnabled: false },
   });
+  // Map controls provide their own spacing in the viewer.
+  mapView.ui.padding = { top: 0, left: 0, right: 8, bottom: 0 };
 
   const compatibleView = mapView as MapView & {
     clippingArea?: Polygon;

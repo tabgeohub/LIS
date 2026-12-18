@@ -13,12 +13,18 @@ export const ARCGIS_TOKEN_SERVERS = [
   "https://rijkswaterstaat.maps.arcgis.com/sharing/rest",
 ];
 
+const registeredProxyRules = new Set<string>();
 export function configureArcgisProxy(proxyUrl: string) {
   esriConfig.request.proxyUrl = proxyUrl;
   esriConfig.request.useIdentity = true;
   ARCGIS_TOKEN_SERVERS.map((server) => server.replace("/sharing/rest", ""))
     .filter((server, index, all) => all.indexOf(server) === index)
-    .forEach((urlPrefix) => urlUtils.addProxyRule({ urlPrefix, proxyUrl }));
+    .forEach((urlPrefix) => {
+      const key = `${proxyUrl}|${urlPrefix}`;
+      if (registeredProxyRules.has(key)) return;
+      urlUtils.addProxyRule({ urlPrefix, proxyUrl });
+      registeredProxyRules.add(key);
+    });
 }
 
 export function registerArcgisToken(token: string) {

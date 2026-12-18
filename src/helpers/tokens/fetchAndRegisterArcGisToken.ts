@@ -1,42 +1,43 @@
 import esriId from "@arcgis/core/identity/IdentityManager";
 
-function registerTokenForServers(token: string, servers: string[]): void {
-  const normalized = Array.from(
-    new Set(servers.map((s) => s.replace(/\/+$/, "")))
-  );
-  normalized.forEach((server) => {
-    esriId.registerToken({ server, token });
-  });
-}
+export type TokenResult =
+  | { kind: "ready" }
+  | { kind: "unauthorized" }
+  | { kind: "forbidden" }
+  | { kind: "unavailable"; retryAfterSeconds?: number };
 
 export async function fetchAndRegisterArcGisToken(
   tokenEndpoint: string,
-  servers: string[]
-): Promise<boolean> {
-  const res = await fetch(tokenEndpoint, { credentials: "include" });
-
-  if (res.status === 401 || res.status === 403) {
-    localStorage.removeItem("credential_token");
-    localStorage.removeItem("credential_server");
-    return false;
+  servers: string[],
+  signal?: AbortSignal
+): Promise<TokenResult> {
+  try {
+    const res = await fetch(tokenEndpoint, { credentials: "include", signal });
+    if (res.status === 401) return { kind: "unauthorized" };
+    if (res.status === 403) return { kind: "forbidden" };
+    if (!res.ok) {
+      const header = res.headers.get("Retry-After");
+      const seconds = header && /^\d+$/.test(header) ? Number(header) : undefined;
+      return { kind: "unavailable", retryAfterSeconds: seconds };
+    }
+    const data = await res.json() as { access_token?: unknown };
+    if (typeof data.access_token !== "string" || !data.access_token || signal?.aborted) {
+      return { kind: "unavailable" };
+    }
+    const token = data.access_token;
+    Array.from(new Set(servers.map((value) => value.replace(/\/+$/, "")))).forEach((server) => {
+      esriId.registerToken({ server, token });
+    });
+    localStorage.setItem("credential_token", token);
+    localStorage.setItem("credential_server", servers[0]);
+    return { kind: "ready" };
+  } catch {
+    return { kind: "unavailable" };
   }
+}
 
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Failed to fetch token: ${res.status} ${text}`);
-  }
-
-  const { access_token } = (await res.json()) as {
-    access_token: string;
-    expires_at?: number;
-  };
-
-  if (!access_token) {
-    throw new Error("No access_token in token response");
-  }
-
-  registerTokenForServers(access_token, servers);
-  localStorage.setItem("credential_token", access_token);
-  localStorage.setItem("credential_server", servers[0]);
-  return true;
+export function clearArcGisCredentials() {
+  esriId.destroyCredentials();
+  localStorage.removeItem("credential_token");
+  localStorage.removeItem("credential_server");
 }

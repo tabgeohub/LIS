@@ -18,7 +18,6 @@ export function resolveLoginBannerTheme(input: {
       body: input.content.layout.login.notLoggedInWarning.body,
       cta: input.content.layout.login.notLoggedInWarning.cta,
       onClick: input.onLogin,
-      branded: true,
     };
   }
 
@@ -32,6 +31,5 @@ export function resolveLoginBannerTheme(input: {
     body: input.content.layout.login.noRoleWarning.body,
     cta: input.content.layout.login.noRoleWarning.cta,
     onClick: input.onLogout,
-    branded: false,
   };
 }

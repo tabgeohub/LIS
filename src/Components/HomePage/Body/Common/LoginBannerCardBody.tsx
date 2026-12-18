@@ -10,19 +10,9 @@ export function LoginBannerCardBody(props: {
 
   return (
     <div className="space-y-4 bg-white px-6 py-6">
-      {theme.branded ? (
-        <div className="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-control border border-border bg-white shadow-sm">
-          <img
-            src={`${window.location.origin}/logo.png`}
-            alt="LIS"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      ) : (
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white shadow-sm">
-          <FiLogIn className={`h-5 w-5 ${theme.icon}`} aria-hidden />
-        </div>
-      )}
+      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white shadow-sm">
+        <FiLogIn className={`h-5 w-5 ${theme.icon}`} aria-hidden />
+      </div>
 
       <h2 className="text-center text-lg font-semibold text-text">
         {theme.title}
