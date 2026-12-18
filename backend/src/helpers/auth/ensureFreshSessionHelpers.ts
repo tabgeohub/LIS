@@ -4,6 +4,7 @@ import { withDeadline } from "./withDeadline";
 import { getOidcClientFor } from "../../routes/auth/oidc";
 import { logAuthSecurityEvent } from "../../routes/auth2/authSecurityLog";
 import { decodeJwtPayload } from "../../routes/auth/jwt";
+import { OIDC_PROFILES } from "../../routes/auth/oidcProfiles";
 import type { TokenSet } from "openid-client";
 import type { EnsureFreshSessionResult } from "./ensureFreshSessionTypes";
 
@@ -46,12 +47,21 @@ export async function refreshSessionTokens(req: Request, stored: SessionData): P
     return { ok: false, reason: "no_refresh_token" };
   }
 
+  const binding = auth.oidcBinding;
+  if (binding && (OIDC_PROFILES[binding.profile].issuer !== binding.issuer || OIDC_PROFILES[binding.profile].clientId !== binding.clientId)) {
+    return { ok: false, reason: "temporarily_unavailable" };
+  }
+  const claims = decodeJwtPayload<{ iss?: string; azp?: string }>(auth.tokenSet.access_token ?? "");
+  if (!binding && (!stored.oidcProfile || !claims?.iss || !claims.azp || OIDC_PROFILES[stored.oidcProfile].issuer !== claims.iss || OIDC_PROFILES[stored.oidcProfile].clientId !== claims.azp)) {
+    return { ok: false, reason: "no_refresh_token" };
+  }
+
   // Discovery/configuration can also return OAuth errors. Only a rejection from
   // the refresh grant itself establishes that this credential cannot be used.
   let requestingGrant = false;
   try {
     const refreshed = await withDeadline(async () => {
-      const { client } = await getOidcClientFor({ session: stored, get: req.get.bind(req), headers: req.headers });
+      const { client } = await getOidcClientFor({ session: { ...stored, oidcProfile: binding?.profile ?? stored.oidcProfile }, get: req.get.bind(req), headers: req.headers });
       requestingGrant = true;
       return client.refresh(refreshToken);
     }, 20_000);

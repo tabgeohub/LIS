@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import { getOidcClientFor } from "../auth/oidc";
+import { getOrCreateOidcClient } from "../auth/oidcClientCache";
+import { isIosClient } from "./authClientHeader";
 import { attemptPasswordGrant } from "./grantHelpers";
 import { persistLoginSession } from "./persistLoginSession";
 import {
@@ -10,7 +12,7 @@ import {
 type LoginCredentials = { username: string; password: string; otp?: string };
 
 export async function authenticateLogin(req: Request, credentials: LoginCredentials) {
-  const { client, profile } = await getOidcClientFor(req);
+  const { client, profile } = isIosClient(req) ? await getOrCreateOidcClient("public") : await getOidcClientFor(req);
   const tokenSet = await attemptPasswordGrant({ client, ...credentials });
   const userInfo = await client.userinfo(tokenSet.access_token!);
   await persistLoginSession({ req, tokenSet, userInfo, profile });

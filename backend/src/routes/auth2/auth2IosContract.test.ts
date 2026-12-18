@@ -228,6 +228,13 @@ async function run() {
   oidc.getOidcClientFor = async () => ({
     client: mockClient, profile: "intranet", appBaseUrl: process.env.INTRANET_APP_BASE_URL,
   });
+  const clientCache = require("../auth/oidcClientCache") as {
+    getOrCreateOidcClient: (profile: string) => unknown;
+  };
+  clientCache.getOrCreateOidcClient = async (profile: string) => {
+    assert.equal(profile, "public");
+    return { client: mockClient, profile, appBaseUrl: process.env.INTRANET_APP_BASE_URL };
+  };
   lookup.lookupKeycloakUser = async (_req: unknown, username: string) => {
     if (username === "otp-user") return { ok: true, userId: "keycloak-otp", hasOtp: true };
     if (["fixture-user", "admin-user", "unlinked", "missing-subject", "expired-session", "limited"].includes(username)) {
@@ -363,7 +370,7 @@ async function run() {
     const cookie = sessionCookie(iosLogin);
     for (const login of [otpLogin, iosLogin]) {
       const profile = await request(server, { method: "GET", path: "/stored-profile", cookie: sessionCookie(login) });
-      assert.equal(profile.body.profile, "intranet");
+      assert.equal(profile.body.profile, login === desktopLogin ? "intranet" : "public");
     }
 
     failRefresh = true;

@@ -12,6 +12,7 @@ declare module "express-session" {
     /** Validated path consumed by the SPA via /auth/me after callback (not used in res.redirect). */
     pendingClientPath?: string;
     auth?: {
+      oidcBinding?: { profile: OidcProfile; issuer: string; clientId: string };
       tokenSet: TokenSet;
       userInfo: Record<string, any>;
     };
