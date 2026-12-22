@@ -6,8 +6,8 @@ import HeadButtonsTools from "../HeadButtonsTools";
 import HeadButtonsNabewerking from "../HeadButtonsNabewerking";
 import HeadButtonsTimeslider from "../HeadButtonsTimeslider";
 import {
+  compactRibbonClass,
   compactRibbonScrollClass,
-  ribbonScrollClass,
   ribbonTrayClass,
 } from "../Common/ribbonStyles";
 import { lisEase } from "@helpers/motion/lisMotion";
@@ -30,6 +30,12 @@ export default function HeaderButtons() {
   const { selectedPage } = useTabState();
   const reducedMotion = usePrefersReducedMotion();
   const panelId = "lis-ribbon";
+  const panelClass =
+    selectedPage === "timeslider"
+      ? "min-w-0 flex-1"
+      : selectedPage === "voorbereiding"
+        ? compactRibbonClass
+        : compactRibbonScrollClass;
 
   const fade = reducedMotion
     ? { initial: false as const, animate: { opacity: 1 }, transition: { duration: 0 } }
@@ -47,7 +53,7 @@ export default function HeaderButtons() {
         data-ribbon-page={selectedPage}
         role="tabpanel"
         aria-labelledby={`lis-page-tab-${selectedPage}`}
-        className={selectedPage === "timeslider" ? ribbonScrollClass : compactRibbonScrollClass}
+        className={panelClass}
       >
         <AnimatePresence mode="wait">
           {(selectedPage === "creatie" || selectedPage === "voorbereiding") && (

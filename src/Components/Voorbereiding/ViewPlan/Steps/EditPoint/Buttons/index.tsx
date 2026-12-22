@@ -14,7 +14,7 @@ export default function Buttons(fields: EditPointDetailFields) {
       <button
         type="button"
         onClick={() => setStep(2)}
-        className="secondary-button"
+        className="secondary-button mr-auto"
       >
         {content.common.vorige}
       </button>

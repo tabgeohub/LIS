@@ -8,14 +8,14 @@ export default function AddToPlan() {
   const [step, setStep] = useState(1);
 
   return (
-    <div className="mt-2 p-1">
+    <div className="flex h-full min-h-0 flex-col">
       {step === 1 && (
         <Step1 answer={answer} setAnswer={setAnswer} setStep={setStep} />
       )}
 
       {step === 2 && <StepNo />}
 
-      {step === 3 && <StepYes />}
+      {step === 3 && <StepYes setStep={setStep} />}
     </div>
   );
 }

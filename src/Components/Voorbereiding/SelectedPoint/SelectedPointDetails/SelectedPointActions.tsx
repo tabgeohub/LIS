@@ -8,7 +8,7 @@ export function SelectedPointActions({ actions }: { actions: PanelAction[] }) {
       actions={actions}
       appearance="light"
       layout="stack"
-      className="mt-3 flex flex-col gap-1.5"
+      className="flex flex-col gap-2"
     />
   );
 }

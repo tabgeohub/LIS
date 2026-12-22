@@ -41,7 +41,7 @@ export default function Step1({ handleCancel, setVluchtnummer }: {
       }
       footer={<Buttons handleCancel={handleCancel} setVluchtnummer={setVluchtnummer} />}
     >
-      <div role="status" className="px-3 pt-2 text-xs text-slate-500">
+      <div role="status" className="px-3 pt-2 text-sm leading-[22px] tabular-nums text-shell-label">
         {filteredPlans?.length ?? 0} vluchtplannen
       </div>
       {filteredPlans?.length ? (

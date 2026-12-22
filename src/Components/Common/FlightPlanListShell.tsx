@@ -3,6 +3,7 @@ import { FiSearch } from "react-icons/fi";
 import type { FlightPlanType } from "Types";
 import FlightPlanClickableRow from "./FlightPlanClickableRow";
 import FlightPlanSummary from "./FlightPlanSummary";
+import { flightPlanListCountClass } from "./flightPlanSummaryChrome";
 
 export type FlightPlanListItem = Pick<
   FlightPlanType,
@@ -66,7 +67,7 @@ export default function FlightPlanListShell<T extends FlightPlanListItem>({
             className="min-w-0 flex-1 bg-transparent text-sm outline-none"
           />
         </label>
-        <p role="status" className="mt-1.5 text-right text-xs text-text-muted">
+        <p role="status" className={flightPlanListCountClass}>
           {filteredPlans.length}{" "}
           {filteredPlans.length === 1 ? "resultaat" : "resultaten"}
         </p>

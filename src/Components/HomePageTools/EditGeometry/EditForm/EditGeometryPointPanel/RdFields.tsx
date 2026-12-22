@@ -11,11 +11,12 @@ export default function RdFields({
 }) {
   return (
     <div className="pt-1 border-t border-gray-100">
-      <p className="text-[11px] font-medium text-gray-600 mb-2">RD (X / Y)</p>
-      <div className="grid grid-cols-2 gap-2">
+      <p className="mb-2 text-sm font-medium text-shell-label">RD (X / Y)</p>
+      <div className="grid grid-cols-1 gap-2">
         <div>
-          <label className="block text-[10px] text-gray-500 mb-0.5">X</label>
+          <label htmlFor="geometry-point-x" className="mb-1 block text-sm text-shell-label">X</label>
           <input
+            id="geometry-point-x"
             type="text"
             inputMode="decimal"
             value={form.xcoordinaat_rd}
@@ -37,12 +38,13 @@ export default function RdFields({
 
               patch({ xcoordinaat_rd: nextX });
             }}
-            className="inputClass w-full !p-1.5 text-[12px]"
+            className="inputClass w-full"
           />
         </div>
         <div>
-          <label className="block text-[10px] text-gray-500 mb-0.5">Y</label>
+          <label htmlFor="geometry-point-y" className="mb-1 block text-sm text-shell-label">Y</label>
           <input
+            id="geometry-point-y"
             type="text"
             inputMode="decimal"
             value={form.ycoordinaat_rd}
@@ -64,7 +66,7 @@ export default function RdFields({
 
               patch({ ycoordinaat_rd: nextY });
             }}
-            className="inputClass w-full !p-1.5 text-[12px]"
+            className="inputClass w-full"
           />
         </div>
       </div>

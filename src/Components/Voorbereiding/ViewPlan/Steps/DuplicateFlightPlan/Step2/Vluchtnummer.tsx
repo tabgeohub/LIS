@@ -3,6 +3,7 @@ import InputComp from "Components/Common/FormComponents/InputComp";
 import { usePlanDuplicateState } from "../../../helpers/usePlanDuplicateState";
 import { vluchtnummerRegex } from "@constants/vluchtnummerRegex";
 import { useContent } from "hooks/useContent";
+import { duplicateFlightPlanWarningClass } from "../duplicateFlightPlanChrome";
 
 export default function Vluchtnummer() {
   const { vluchtnummer, setVluchtnummer } = usePlanDuplicateState();
@@ -10,6 +11,8 @@ export default function Vluchtnummer() {
   const { data: nbrVluchtNummer } = useVluchtnummerExists(vluchtnummer);
 
   const content = useContent();
+  const formatInvalid = !vluchtnummerRegex.test(vluchtnummer);
+  const alreadyUsed = Number(nbrVluchtNummer) > 0 && vluchtnummer !== "";
 
   return (
     <>
@@ -18,22 +21,24 @@ export default function Vluchtnummer() {
         value={vluchtnummer}
         setValue={setVluchtnummer}
         required={true}
+        stacked
       />
 
-      <div className="flex flex-col items-end">
-        {!vluchtnummerRegex.test(vluchtnummer) && (
-          <p className="text-red-500  text-xs">
-            {content.voorbereiding.vluchtplanInformatie.duplicateStep.warning}
-          </p>
-        )}
+      {(formatInvalid || alreadyUsed) && (
+        <div className="flex flex-col items-start gap-1" role="alert">
+          {formatInvalid && (
+            <p className={duplicateFlightPlanWarningClass}>
+              {content.voorbereiding.vluchtplanInformatie.duplicateStep.warning}
+            </p>
+          )}
 
-        {Number(nbrVluchtNummer) > 0 && vluchtnummer !== "" && (
-          <p className="text-red-500  text-xs">
-            {" "}
-            {content.voorbereiding.vluchtplanInformatie.duplicateStep.warning2}
-          </p>
-        )}
-      </div>
+          {alreadyUsed && (
+            <p className={duplicateFlightPlanWarningClass}>
+              {content.voorbereiding.vluchtplanInformatie.duplicateStep.warning2}
+            </p>
+          )}
+        </div>
+      )}
     </>
   );
 }

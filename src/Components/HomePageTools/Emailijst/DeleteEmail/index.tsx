@@ -4,17 +4,22 @@ import { EmailType } from "Types";
 import { useDeleteData } from "api-hooks/mutations";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import ConfirmModalChrome from "Components/Common/ConfirmModalChrome";
+import { modalPanelChromeHostClass } from "Components/Common/modalStyles";
+import { FiMail } from "react-icons/fi";
 
 export default function DeleteEmailModal({
   open,
   setOpen,
   selectedEmail,
   refetch,
+  onDeleted,
 }: {
   open: boolean;
   setOpen: (value: boolean) => void;
   selectedEmail: EmailType;
   refetch: () => void;
+  onDeleted: () => void;
 }) {
   const logAction = useLogAction();
 
@@ -24,17 +29,17 @@ export default function DeleteEmailModal({
 
   return (
     <Modal
-      className="w-full max-w-md overflow-hidden rounded-xl bg-white p-0 shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] duration-300 ease-out data-[closed]:transform-[scale(95%)] data-[closed]:opacity-0"
+      className={modalPanelChromeHostClass}
       unclosed={true}
       isOpen={open}
       setIsOpen={setOpen}
     >
-      <div className="relative p-6 overflow-hidden">
-        {content.tools.emailijst.deleteModal.text}
-
-        <div className="mt-4 flex justify-end gap-x-2 pr-4">
+      <div className="relative">
+        <ConfirmModalChrome title={content.common.verwijderen} onClose={() => { if (!loading) setOpen(false); }}
+          actions={<>
           <button
             type="button"
+            disabled={loading}
             onClick={() => {
               setOpen(false);
 
@@ -50,9 +55,11 @@ export default function DeleteEmailModal({
 
           <button
             type="button"
+            disabled={loading}
             onClick={() => {
               deleteData({ id: selectedEmail.id, onSuccess: () => {
                 setOpen(false);
+                onDeleted();
                 refetch();
               },});
 
@@ -65,8 +72,13 @@ export default function DeleteEmailModal({
           >
             {content.common.verwijderen}
           </button>
-        </div>
-
+          </>}>
+          <p className="text-sm text-shell-text">{content.tools.emailijst.deleteModal.text}</p>
+          <div className="mt-3 flex items-center gap-3 rounded-lg border border-border bg-slate-50 p-3 text-sm text-shell-text">
+            <FiMail className="size-5 shrink-0 text-primary" aria-hidden />
+            <span className="break-all font-semibold">{selectedEmail.email}</span>
+          </div>
+        </ConfirmModalChrome>
         {loading && <Loading />}
       </div>
     </Modal>

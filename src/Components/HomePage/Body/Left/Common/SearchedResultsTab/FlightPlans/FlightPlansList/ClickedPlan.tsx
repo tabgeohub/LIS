@@ -1,5 +1,6 @@
 import { useMapViewState } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
+import ResultActionsList from "../../../ResultActionsList";
 import useLogAction from "hooks/useLogAction";
 import { MdDelete, MdOutlineZoomIn, MdOutlineZoomInMap } from "react-icons/md";
 import { FlightPlanType } from "Types";
@@ -56,61 +57,14 @@ export default function ClickedPlan({
     }
   };
 
-  const removePoint = () => {};
-
   const content = useContent();
 
+  const labels = content.layout.searchResult.plansList;
   return (
-    <div>
-      <div
-        className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
-        onClick={zoomToPoint}
-      >
-        <MdOutlineZoomIn className="text-primary text-2xl" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.plansList.expandedView.title}
-          </p>
-
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.plansList.expandedView.description}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
-        onClick={goToPoint}
-      >
-        <MdOutlineZoomInMap className="text-primary text-2xl" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.plansList.zoomToObject.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.plansList.zoomToObject.description}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
-        onClick={removePoint}
-      >
-        <MdDelete className="text-primary text-2xl" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.plansList.removeFromResults.title}
-          </p>
-
-          <p className="text-[12px] text-gray-500">
-            {
-              content.layout.searchResult.plansList.removeFromResults
-                .description
-            }
-          </p>
-        </div>
-      </div>
-    </div>
+    <ResultActionsList actions={[
+      { key: "expanded", icon: <MdOutlineZoomIn />, title: labels.expandedView.title, description: labels.expandedView.description, onClick: zoomToPoint },
+      { key: "zoom", icon: <MdOutlineZoomInMap />, title: labels.zoomToObject.title, description: labels.zoomToObject.description, onClick: goToPoint },
+      { key: "remove", icon: <MdDelete />, title: labels.removeFromResults.title, description: labels.removeFromResults.description },
+    ]} />
   );
 }

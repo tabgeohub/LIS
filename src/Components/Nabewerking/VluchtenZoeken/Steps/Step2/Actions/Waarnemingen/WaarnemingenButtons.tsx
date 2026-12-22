@@ -9,7 +9,7 @@ export function WaarnemingenButtons(props: WaarnemingenButtonsProps) {
   const handlers = useWaarnemingenButtonHandlers(props);
   return (
     <>
-      <button type="button" onClick={handlers.onPrev} className="secondary-button">
+      <button type="button" onClick={handlers.onPrev} className="secondary-button mr-auto">
         {content.common.vorige}
       </button>
       <button

@@ -20,22 +20,23 @@ export default function PointDetailsPanel({
   const [showPopup, setShowPopup] = useState(false);
 
   return (
-    <div>
-      <div className="relative flex items-center justify-center my-2">
-        <button className="bg-transparent text-gray-500 text-lg font-bold absolute left-2 -top-1">
-          <IoIosArrowBack className="mt-2" onClick={onBack} />
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="relative flex min-h-12 items-center justify-center border-b border-border bg-white px-12 py-2">
+        <button type="button" aria-label="Vorige" onClick={onBack} className="absolute left-2 grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted">
+          <IoIosArrowBack className="size-5" aria-hidden />
         </button>
 
-        <h4 className="text-md text-gray-400">{clickedPoint?.omschrijving}</h4>
+        <h4 className="break-words text-center text-sm font-semibold text-shell-text">{clickedPoint?.omschrijving}</h4>
 
         <button
-          className="bg-transparent text-gray-500 text-lg font-bold absolute right-2 -top-1"
+          type="button" aria-label="Aandachtspunt acties" aria-expanded={showPopup}
+          className="absolute right-2 grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted"
           onClick={() => {
             setShowPopup(!showPopup);
             onDetailsToggle?.();
           }}
         >
-          <BsTextParagraph className="mt-2" />
+          <BsTextParagraph className="size-5" aria-hidden />
         </button>
 
         {showPopup && (
@@ -45,9 +46,11 @@ export default function PointDetailsPanel({
         )}
       </div>
 
-      <div className="px-2 overflow-y-scroll h-[70vh] pb-20">
-        <p className="my-6 text-gray-500">Details</p>
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
+        <div className="space-y-3 rounded-lg border border-border bg-white p-3">
+        <p className="text-sm font-semibold text-shell-text">Details</p>
         <PointDetailsFieldsList point={clickedPoint} />
+        </div>
       </div>
     </div>
   );

@@ -23,7 +23,7 @@ export default function FiltersSection() {
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-white">
       <TabHeader />
-      <div className={`min-h-0 flex-1 overflow-y-auto thin-scrollbar ${panelBodyClass}`}>
+      <div className={`min-h-0 flex-1 overflow-y-auto bg-shell-ribbon thin-scrollbar ${panelBodyClass}`}>
         <FiltersSectionFields userRole={user.role ?? ""} />
       </div>
       <FiltersSectionActions />

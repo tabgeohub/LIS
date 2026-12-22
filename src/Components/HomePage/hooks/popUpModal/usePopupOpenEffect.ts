@@ -13,7 +13,7 @@ export function usePopupOpenEffect(setOpenModal: (open: boolean) => void) {
   const logAction = useLogAction();
   const { selectedPointGraphicsLayer } = useMapViewState();
   const { clickedPointId, setClickedPoint } = usePopUpState();
-  const { setSelectedBottomTab } = useSelectedBottomTabState();
+  const { selectedBottomTab, setSelectedBottomTab } = useSelectedBottomTabState();
   const { setOpenSideBar } = useOpeSideBarState();
   const { selectedTab, setSelectedTab } = useTabState();
   const { points } = usePointsStore();
@@ -27,6 +27,7 @@ export function usePopupOpenEffect(setOpenModal: (open: boolean) => void) {
       clickedPointId,
       points,
       selectedTab,
+      selectedBottomTab,
       selectedPointGraphicsLayer,
       setClickedPoint,
       setOpenModal,
@@ -40,5 +41,5 @@ export function usePopupOpenEffect(setOpenModal: (open: boolean) => void) {
       clearIfBlocked();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clickedPointId, points, selectedTab]);
+  }, [clickedPointId, points, selectedTab, selectedBottomTab]);
 }

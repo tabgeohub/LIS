@@ -12,10 +12,12 @@ export const ribbonTrayClass =
 export const ribbonScrollClass =
   "lis-ribbon-scroll h-[108px] min-w-0 flex-1 overflow-x-auto overflow-y-hidden";
 
-export const compactRibbonScrollClass =
-  "lis-ribbon-scroll lis-compact-ribbon min-w-0 flex-1 overflow-x-auto overflow-y-hidden";
+export const compactRibbonClass = "lis-compact-ribbon min-w-0 flex-1";
 
-export const ribbonRowClass = "flex w-full min-w-max items-stretch";
+export const compactRibbonScrollClass =
+  `lis-ribbon-scroll ${compactRibbonClass} overflow-x-auto overflow-y-hidden`;
+
+export const ribbonRowClass = "lis-ribbon-row flex w-full min-w-max items-stretch";
 
 export const ribbonGroupClass =
   "flex flex-col justify-between border-r border-shell-border px-1.5 py-1";

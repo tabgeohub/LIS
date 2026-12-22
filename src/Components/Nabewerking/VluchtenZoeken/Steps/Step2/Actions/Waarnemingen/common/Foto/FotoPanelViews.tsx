@@ -10,13 +10,14 @@ import {
   FotoPanelBackFooter,
   FotoPanelLoadingOverlay,
 } from "./FotoPanelChrome";
+import type { Dispatch, SetStateAction } from "react";
 
 type FotoPanelModel = {
   content: { common: { vorige: string } };
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
   activeIndex: number;
-  setActiveIndex: (value: number) => void;
+  setActiveIndex: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: (value: boolean) => void;
   validAttachments: AttachmentType[];
@@ -29,8 +30,9 @@ export function FotoPanelEmptyView(input: {
   onBack: () => void;
 }) {
   return (
-    <div className="h-full">
-      <FotoEmptyState />
+    <div className="relative flex h-full min-h-0 flex-col">
+      <div className="border-b border-border px-3 py-3 text-sm font-semibold text-shell-text">Foto's</div>
+      <div className="min-h-0 flex-1 overflow-y-auto"><FotoEmptyState /></div>
       <FotoPanelBackFooter
         vorigeLabel={input.model.content.common.vorige}
         onBack={input.onBack}
@@ -49,8 +51,12 @@ export function FotoPanelFilledView(input: {
 }) {
   const { model } = input;
   return (
-    <div className="h-full">
-      <div className="overflow-y-scroll pb-20 thin-scrollbar flex-grow">
+    <div className="relative flex h-full min-h-0 flex-col">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-3 py-3 text-sm text-shell-text">
+        <h3 className="font-semibold">Foto's</h3>
+        <span className="text-sm text-shell-label">{model.validAttachments.length}</span>
+      </div>
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
         <FotoAttachmentGrid
           validAttachments={model.validAttachments}
           isOpen={model.isOpen}

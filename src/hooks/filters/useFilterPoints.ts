@@ -11,9 +11,11 @@ export function useFilterPoints() {
 
   function filterPoints(
     herhalen: boolean | null,
-    setFilteredPoints: (value: EnrichedPointType[]) => void
+    setFilteredPoints: (value: EnrichedPointType[]) => void,
+    sourcePoints?: EnrichedPointType[]
   ) {
-    const source = dbPoints.length > 0 ? dbPoints : points;
+    const source =
+      sourcePoints ?? (dbPoints.length > 0 ? dbPoints : points);
     setFilteredPoints(
       filterPointsByCriteria(source, {
         herhalen,

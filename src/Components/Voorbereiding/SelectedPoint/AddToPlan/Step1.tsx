@@ -28,7 +28,6 @@ export default function Step1({ answer, setAnswer, setStep }: Step1Props) {
   return (
     <AddToPlanQuestionStep
       question="Wilt u meer dan één punt toevoegen aan een vluchtplan?"
-      showQuestion={false}
       yesLabel="Ja"
       noLabel="Nee"
       nextLabel="Volgende"

@@ -19,16 +19,16 @@ export function applyDuplicatedPlanFields(
   store: FormSetters,
   plan: FlightPlanType
 ) {
-  store.setAanmaker(String(plan.user_id));
-  store.setAanmaaldatum(plan.datum);
-  store.setOmschrijving(plan.omschrijving);
-  store.setWaarnemer(plan.waarnemer);
-  store.setPiloot(plan.piloot);
-  store.setGeplandeVliegduur(plan.geplandeVliegduur);
-  store.setTypeLuchtvaartuig(plan.typeLuchtvaartuig);
-  store.setAantalPassagiers(plan.passagiers);
-  store.setDoelEnHoofdthema(plan.hoofdthema);
-  store.setAanvullendeInfo(plan.aanvullende);
-  store.setBasemap(plan.basemap);
-  store.setLayers(plan.layers);
+  store.setAanmaker(String(plan.user_id ?? ""));
+  store.setAanmaaldatum(plan.datum ?? "");
+  store.setOmschrijving(plan.omschrijving ?? "");
+  store.setWaarnemer(plan.waarnemer ?? "");
+  store.setPiloot(plan.piloot ?? "");
+  store.setGeplandeVliegduur(plan.geplandeVliegduur ?? "");
+  store.setTypeLuchtvaartuig(plan.typeLuchtvaartuig ?? "");
+  store.setAantalPassagiers(plan.passagiers ?? 0);
+  store.setDoelEnHoofdthema(plan.hoofdthema ?? "");
+  store.setAanvullendeInfo(plan.aanvullende ?? "");
+  store.setBasemap(plan.basemap ?? "");
+  store.setLayers(plan.layers ?? "");
 }

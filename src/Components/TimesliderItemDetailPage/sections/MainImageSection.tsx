@@ -127,7 +127,7 @@ export default function MainImageSection({
               <div className="shrink-0 space-y-0.5 border-t border-gray-100 px-3 py-1.5 text-center">
                 {imageIndex ? (
                   <div
-                    className="text-xs font-medium tabular-nums text-gray-600"
+                    className="text-sm font-medium tabular-nums text-gray-600"
                     aria-live="polite"
                     aria-atomic="true"
                   >
@@ -135,7 +135,7 @@ export default function MainImageSection({
                   </div>
                 ) : null}
                 {takenLabel ? (
-                  <div className="text-[11px] text-gray-500">{takenLabel}</div>
+                  <div className="text-sm text-shell-label">{takenLabel}</div>
                 ) : null}
               </div>
             ) : null}

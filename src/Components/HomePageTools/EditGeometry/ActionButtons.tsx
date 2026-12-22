@@ -10,7 +10,7 @@ export default function ActionButtons({
   return (
     <PanelActionButtons
       appearance="link"
-      className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 pl-7"
+      className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-12"
       actions={[
         {
           label: "Bewerken",

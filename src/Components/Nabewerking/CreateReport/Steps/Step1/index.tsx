@@ -12,7 +12,7 @@ export default function Step1({ plans }: { plans: FinishedFlightPlanType[] }) {
       <div className="flight-plan-list">
         {filteredPlans?.length === 0 && (
           <div className="flex flex-col items-center justify-center">
-            <p className="text-center text-gray-400 text-[12px]">
+            <p className="p-4 text-center text-sm text-shell-label">
               {content.nabewerking.createReport.noPlans}{" "}
             </p>
           </div>

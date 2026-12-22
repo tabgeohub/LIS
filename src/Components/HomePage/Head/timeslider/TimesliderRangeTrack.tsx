@@ -30,17 +30,18 @@ export default function TimesliderRangeTrack(input: {
             {children}
           </div>
         )}
-        renderThumb={({ props }) => {
+        renderThumb={({ props, index }) => {
           const { key, style, ...restProps } = props;
           return (
             <div
               key={key}
               {...restProps}
+              aria-label={index === 0 ? "Begindatum" : "Einddatum"}
               className="transition-shadow duration-theme ease-out hover:shadow-[0_0_0_4px_rgba(31,115,217,0.22)] active:shadow-[0_0_0_3px_rgba(31,115,217,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               style={{
                 ...style,
-                height: "20px",
-                width: "20px",
+                height: "24px",
+                width: "24px",
                 borderRadius: "50%",
                 backgroundColor: PRIMARY_HEX,
                 border: "2px solid white",

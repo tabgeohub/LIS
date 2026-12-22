@@ -4,7 +4,8 @@ import Loading from "./Loading";
 import { EmailType } from "Types";
 import { useUpdateData } from "api-hooks/mutations";
 import { isValidEmail } from "helpers/dom/isValidEmail";
-import InputComp from "Components/Common/FormComponents/InputComp";
+import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
+import { FiMail } from "react-icons/fi";
 import toast from "react-hot-toast";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
@@ -47,18 +48,8 @@ export default function EditEmail({
   }
 
   return (
-    <div className="py-2 relative h-full">
-      <div className="pr-10 pl-4 mt-4">
-        <InputComp
-          label={content.tools.emailijst.edit.emailadres}
-          value={emailToEdit.email}
-          setValue={(email) => setEmailToEdit({ ...emailToEdit, email })}
-          type="text"
-          inputClassName="!col-span-2"
-        />
-      </div>
-
-      <div className="mr-4 mt-4 flex items-center justify-end gap-x-2">
+    <ScrollButtonsLayout className="observation-layout" buttons={
+      <>
         <button type="button" onClick={handleUpdate} className="primary-button">
           {content.common.wijzigen}
         </button>
@@ -75,9 +66,19 @@ export default function EditEmail({
         >
           {content.common.annuleren}
         </button>
+      </>
+    }>
+      <div className="p-3">
+        <div className="space-y-3 rounded-lg border border-border bg-white p-3">
+          <div className="flex items-center gap-3 text-sm font-semibold text-shell-text">
+            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-blue-50 text-primary"><FiMail className="size-5" aria-hidden /></span>
+            <span>{content.common.wijzigen}</span>
+          </div>
+          <label htmlFor="email-edit" className="block text-sm font-medium text-shell-label">{content.tools.emailijst.edit.emailadres}</label>
+          <input id="email-edit" type="email" autoComplete="email" className="inputClass" value={emailToEdit.email} onChange={(event) => setEmailToEdit({ ...emailToEdit, email: event.target.value })} />
+        </div>
       </div>
-
       {loading && <Loading />}
-    </div>
+    </ScrollButtonsLayout>
   );
 }

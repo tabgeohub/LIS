@@ -5,7 +5,7 @@ import { useCreateData } from "api-hooks/mutations";
 import { kaartlagenState } from "hooks/kaartlagen/kaartlagenState";
 import { useSelectedBasemapState } from "hooks/kaartlagen/useBasemapStore";
 import { useAuth } from "hooks/zustand/ui";
-import { assembleFlightPlanCreateAttributes } from "Components/HomePage/hooks/flightPlan/assembleFlightPlanCreateAttributes";
+import { buildDuplicateFlightPlanCreatePayload } from "./buildDuplicateFlightPlanCreatePayload";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import { runWizardCleanup } from "hooks/wizard/useWizardCleanup";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
@@ -28,7 +28,7 @@ export default function Buttons({
   const { labels } = useWizardButtons("View plan - Duplicate Step 2");
 
   const submitStep2 = () => {
-    const attributes = assembleFlightPlanCreateAttributes({
+    const attributes = buildDuplicateFlightPlanCreatePayload({
       store,
       points: duplicatedFlightPlan?.points.flatMap((point) => point.id) ?? [],
       basemap: selectedBasemap,

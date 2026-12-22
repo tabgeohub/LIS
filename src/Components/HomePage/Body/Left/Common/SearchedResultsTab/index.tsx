@@ -14,7 +14,15 @@ import { usePointsStore } from "hooks/features";
 
 export default function SearchedResultsTab() {
   const [fase, setFase] = useState<string>("all");
+  const [bufferReturnFase, setBufferReturnFase] = useState<string>("all");
   const [target, setTarget] = useState<string>("");
+
+  const handleSetFase = (value: string) => {
+    if (value === "buffer" && fase !== "buffer") {
+      setBufferReturnFase(fase);
+    }
+    setFase(value);
+  };
   const [clickedPoint, setClickedPoint] = useState<
     EnrichedPointType | undefined
   >();
@@ -24,6 +32,11 @@ export default function SearchedResultsTab() {
     useState<FlightPlanType[]>();
 
   const { searchKeyword } = useSearchKeyword();
+  const [removedPlans, setRemovedPlans] = useState<{ keyword: string; ids: number[] }>({ keyword: searchKeyword, ids: [] });
+
+  useEffect(() => {
+    setRemovedPlans({ keyword: searchKeyword, ids: [] });
+  }, [searchKeyword]);
 
   const { data: flightPlansData } = useSearchedFlightPlans(searchKeyword);
 
@@ -45,12 +58,23 @@ export default function SearchedResultsTab() {
 
   if (!uniqueFlightPlansDats || !uniquePointsData) return null;
 
+  const visibleFlightPlans = removedPlans.keyword === searchKeyword
+    ? uniqueFlightPlansDats.filter((plan) => !removedPlans.ids.includes(plan.id))
+    : uniqueFlightPlansDats;
+
+  const removeFlightPlan = (id: number) => {
+    setRemovedPlans((previous) => ({
+      keyword: searchKeyword,
+      ids: [...(previous.keyword === searchKeyword ? previous.ids : []), id],
+    }));
+  };
+
   return (
-    <div>
+    <div className="h-full min-h-0">
       {fase === "all" && (
         <SearchedResults
-          setFase={setFase}
-          flightPlansData={uniqueFlightPlansDats!}
+          setFase={handleSetFase}
+          flightPlansData={visibleFlightPlans}
           pointsData={uniquePointsData!}
           setTarget={setTarget}
         />
@@ -58,8 +82,9 @@ export default function SearchedResultsTab() {
 
       {fase === "flightPlans" && (
         <FlightPlans
-          setFase={setFase}
-          flightPlansData={uniqueFlightPlansDats}
+          setFase={handleSetFase}
+          flightPlansData={visibleFlightPlans}
+          onRemoveFlightPlan={removeFlightPlan}
         />
       )}
 
@@ -70,7 +95,7 @@ export default function SearchedResultsTab() {
       {fase === "points" && (
         <Points
           clickedPoint={clickedPoint}
-          setFase={setFase}
+          setFase={handleSetFase}
           pointsData={uniquePointsData}
           setClickedPointDetails={setClickedPoint}
         />
@@ -78,17 +103,18 @@ export default function SearchedResultsTab() {
 
       {fase === "buffer" && (
         <PointsBuffer
-          setFase={setFase}
+          setFase={handleSetFase}
           target={target}
           pointsData={uniquePointsData}
-          flightPlansData={uniqueFlightPlansDats}
+          flightPlansData={visibleFlightPlans}
+          returnFase={bufferReturnFase}
         />
       )}
 
       {fase === "addPoint" && (
         <AddPoint
-          setFase={setFase}
-          flightPlansData={uniqueFlightPlansDats}
+          setFase={handleSetFase}
+          flightPlansData={visibleFlightPlans}
           pointsData={uniquePointsData}
         />
       )}

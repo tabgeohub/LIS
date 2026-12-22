@@ -3,6 +3,7 @@ import { useFilterState } from "hooks/zustand/ui";
 import FilterSelect from "./FilterSelect";
 import { useContent } from "hooks/useContent";
 import { FiltersSectionCoreFields } from "./FiltersSectionCoreFields";
+import { FilterCard } from "Components/Common/FilterPanelChrome";
 
 export function FiltersSectionFields(props: { userRole: string }) {
   const content = useContent();
@@ -12,6 +13,7 @@ export function FiltersSectionFields(props: { userRole: string }) {
     <div className="space-y-lis-section">
       <FiltersSectionCoreFields userRole={props.userRole} />
       <PeriodeComp van={f.van} setVan={f.setVan} tot={f.tot} setTot={f.setTot} />
+      <FilterCard>
       <FilterSelect
         label={content.layout.filterSection.herhalen}
         value={f.herhalen}
@@ -21,6 +23,7 @@ export function FiltersSectionFields(props: { userRole: string }) {
           { label: content.layout.filterSection.metHerhaling, value: "1" },
         ]}
       />
+      </FilterCard>
     </div>
   );
 }

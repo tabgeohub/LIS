@@ -24,13 +24,13 @@ function PanelStatusMessage(props: {
   emptyMessage: string;
 }) {
   if (props.loading) {
-    return <p className="text-[11px] text-gray-500">Laden...</p>;
+    return <p className="text-sm text-shell-label">Laden...</p>;
   }
   if (props.error) {
-    return <p className="text-[11px] text-red-600">{props.error}</p>;
+    return <p className="text-sm text-red-600">{props.error}</p>;
   }
   if (props.imagesLength === 0) {
-    return <p className="text-[11px] text-gray-500">{props.emptyMessage}</p>;
+    return <p className="text-sm text-shell-label">{props.emptyMessage}</p>;
   }
   return null;
 }
@@ -85,7 +85,7 @@ export default function SelectedPlanImagesPanel({
   return (
     <div className="space-y-2">
       <div>
-        <p className="text-[11px] font-semibold text-gray-700">Afbeeldingen</p>
+        <p className="text-sm font-semibold text-shell-text">Afbeeldingen</p>
       </div>
 
       <PanelStatusMessage
@@ -101,6 +101,7 @@ export default function SelectedPlanImagesPanel({
             <button
               key={img.id}
               type="button"
+              aria-label={`Afbeelding ${img.id}`}
               onClick={() => openGalleryAt(img.id)}
               className="group block min-w-0 overflow-hidden rounded border border-gray-200 bg-gray-50 text-left outline-none ring-primary transition-shadow hover:ring-1 focus-visible:ring-2"
             >
@@ -120,7 +121,7 @@ export default function SelectedPlanImagesPanel({
                   }}
                 />
               </div>
-              <span className="block truncate px-0.5 py-px text-center text-[8px] leading-tight text-gray-500">
+              <span className="block truncate px-1 py-1 text-center text-sm leading-tight text-shell-label">
                 {vluchtnummerByPlanId.get(img.plan_id) ?? ""}
               </span>
             </button>

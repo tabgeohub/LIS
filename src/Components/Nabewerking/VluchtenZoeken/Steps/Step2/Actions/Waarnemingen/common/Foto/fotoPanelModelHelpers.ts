@@ -11,6 +11,7 @@ import {
   FinishedFlightPlanType,
   FinishedPointType,
 } from "Types/finished_plans";
+import type { Content } from "hooks/useContent";
 
 export function useFotoPanelUiState() {
   const [isOpen, setIsOpen] = useState(false);
@@ -84,7 +85,7 @@ export function createFotoNavigateHandler(input: {
 }
 
 export function buildFotoPanelModelApi(args: {
-  content: unknown;
+  content: Content;
   ui: ReturnType<typeof useFotoPanelUiState>;
   validAttachments: AttachmentType[];
   mapView: MapView | null | undefined;
@@ -124,7 +125,7 @@ export function buildFotoPanelModelApi(args: {
 
 /** Bind map effects then build the panel API object. */
 export function useAssembledFotoPanelModel(args: {
-  content: unknown;
+  content: Content;
   ui: ReturnType<typeof useFotoPanelUiState>;
   validAttachments: AttachmentType[];
   mapView: MapView | null | undefined;

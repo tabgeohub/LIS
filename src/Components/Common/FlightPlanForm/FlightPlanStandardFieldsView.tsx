@@ -26,6 +26,12 @@ export type FlightPlanStandardFieldsProps = {
   footer?: ReactNode;
   className?: string;
   section?: "details" | "flight";
+  stacked?: boolean;
+  grouped?: {
+    cardClass: string;
+    headingClass: string;
+    groups: readonly { title: string }[];
+  };
 };
 
 export default function FlightPlanStandardFieldsView({
@@ -43,6 +49,8 @@ export default function FlightPlanStandardFieldsView({
   footer,
   className = "space-y-3",
   section,
+  stacked = false,
+  grouped,
 }: FlightPlanStandardFieldsProps) {
   const waarnemerField =
     waarnemerOptions != null ? (
@@ -53,6 +61,7 @@ export default function FlightPlanStandardFieldsView({
         required
         options={waarnemerOptions}
         disabled={waarnemerDisabled}
+        stacked={stacked}
       />
     ) : (
       <InputComp
@@ -61,19 +70,20 @@ export default function FlightPlanStandardFieldsView({
         setValue={fields.setWaarnemer}
         required
         disabled={waarnemerDisabled}
+        stacked={stacked}
       />
     );
 
-  const descriptionDetails = <>
-    <InputComp label={labels.doelEnHoofdthema} value={fields.doelEnHoofdthema} setValue={fields.setDoelEnHoofdthema} />
-    <InputComp label={labels.aanvullendeInfo} value={fields.aanvullendeInfo} setValue={fields.setAanvullendeInfo} />
-  </>;
-
-  return (
-    <div className={className}>
-      {header}
-
-      {section !== "flight" && (omschrijvingAsTextArea ? (
+  const omschrijvingField =
+    omschrijvingAsTextArea ? (
+      stacked ? (
+        <TextAreaComp
+          value={fields.omschrijving}
+          setValue={fields.setOmschrijving}
+          label={labels.omschrijving}
+          stacked
+        />
+      ) : (
         <div className="grid grid-cols-6 gap-x-2 items-start">
           <TextAreaComp
             value={fields.omschrijving}
@@ -81,22 +91,41 @@ export default function FlightPlanStandardFieldsView({
             label={labels.omschrijving}
           />
         </div>
-      ) : (
-        <InputComp
-          label={labels.omschrijving}
-          value={fields.omschrijving}
-          setValue={fields.setOmschrijving}
-        />
-      ))}
+      )
+    ) : (
+      <InputComp
+        label={labels.omschrijving}
+        value={fields.omschrijving}
+        setValue={fields.setOmschrijving}
+        stacked={stacked}
+      />
+    );
 
-      {section === "details" && descriptionDetails}
+  const descriptionDetails = (
+    <>
+      <InputComp
+        label={labels.doelEnHoofdthema}
+        value={fields.doelEnHoofdthema}
+        setValue={fields.setDoelEnHoofdthema}
+        stacked={stacked}
+      />
+      <InputComp
+        label={labels.aanvullendeInfo}
+        value={fields.aanvullendeInfo}
+        setValue={fields.setAanvullendeInfo}
+        stacked={stacked}
+      />
+    </>
+  );
 
-      {section !== "details" && <>
+  const flightFields = (
+    <>
       <SelectComp
         label={labels.piloot}
         value={fields.piloot}
         setValue={fields.setPiloot}
         options={pilootOptions}
+        stacked={stacked}
       />
 
       {waarnemerField}
@@ -108,6 +137,7 @@ export default function FlightPlanStandardFieldsView({
         required
         type="date"
         disabled={datumDisabled}
+        stacked={stacked}
       />
 
       {typeLuchtvaartuigDisabled ? (
@@ -116,6 +146,7 @@ export default function FlightPlanStandardFieldsView({
           value={fields.typeLuchtvaartuig}
           setValue={() => {}}
           disabled
+          stacked={stacked}
         />
       ) : (
         <SelectComp
@@ -123,6 +154,7 @@ export default function FlightPlanStandardFieldsView({
           value={fields.typeLuchtvaartuig}
           setValue={fields.setTypeLuchtvaartuig}
           options={typeLuchtvaartuigOptions}
+          stacked={stacked}
         />
       )}
 
@@ -131,17 +163,61 @@ export default function FlightPlanStandardFieldsView({
         value={Number(fields.aantalPassagiers ?? 0)}
         setValue={fields.setAantalPassagiers}
         type="number"
+        stacked={stacked}
       />
+    </>
+  );
 
-      {!section && descriptionDetails}
+  const durationField = (
+    <InputComp
+      label={labels.geplandeVliegduur}
+      value={fields.geplandeVliegduur}
+      setValue={fields.setGeplandeVliegduur}
+      disabled={geplandeVliegduurDisabled}
+      stacked={stacked}
+    />
+  );
 
-      <InputComp
-        label={labels.geplandeVliegduur}
-        value={fields.geplandeVliegduur}
-        setValue={fields.setGeplandeVliegduur}
-        disabled={geplandeVliegduurDisabled}
-      />
-      </>}
+  if (grouped) {
+    const [planGroup, flightGroup, extraGroup] = grouped.groups;
+    return (
+      <div className={className}>
+        <section className={grouped.cardClass}>
+          <h3 className={grouped.headingClass}>{planGroup.title}</h3>
+          {header}
+          {omschrijvingField}
+        </section>
+        <section className={grouped.cardClass}>
+          <h3 className={grouped.headingClass}>{flightGroup.title}</h3>
+          {flightFields}
+        </section>
+        <section className={grouped.cardClass}>
+          <h3 className={grouped.headingClass}>{extraGroup.title}</h3>
+          {descriptionDetails}
+          {durationField}
+        </section>
+        {footer}
+      </div>
+    );
+  }
+
+  return (
+    <div className={className}>
+      {header}
+
+      {section !== "flight" && omschrijvingField}
+
+      {section === "details" && descriptionDetails}
+
+      {section !== "details" && (
+        <>
+          {flightFields}
+
+          {!section && descriptionDetails}
+
+          {durationField}
+        </>
+      )}
 
       {footer}
     </div>

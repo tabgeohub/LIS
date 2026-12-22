@@ -16,25 +16,26 @@ type SubmitAddToPlanSelectionInput = {
 export function submitAddToPlanSelection(
   input: SubmitAddToPlanSelectionInput
 ) {
-  if (input.selectedPlan === null) return;
+  if (input.selectedPlan === null || !input.addedPointIds.some((id) => typeof id === "number" && Number.isFinite(id))) return;
 
   const pointIds = Array.from(
     new Set([
       ...input.selectedPlan.points.map((point) => point.id),
       ...input.addedPointIds.filter(
-        (id): id is number => typeof id === "number"
+        (id): id is number => typeof id === "number" && Number.isFinite(id)
       ),
     ])
   );
 
-  input.setSubStep(2);
   input.update({
     data: {
       id: input.selectedPlan.id,
       points: pointIds,
     },
-    onSuccess: input.onSuccess,
+    onSuccess: () => {
+      input.setSubStep(2);
+      input.afterSubmit?.();
+      input.onSuccess?.();
+    },
   });
-
-  input.afterSubmit?.();
 }

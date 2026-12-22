@@ -59,7 +59,7 @@ export default function Fase3({
         <>
           <button
             type="button"
-            className="secondary-button"
+            className="secondary-button mr-auto"
             onClick={() => {
               clearGraphics();
               setFase(2);

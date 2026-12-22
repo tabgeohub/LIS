@@ -9,9 +9,11 @@ import FlightPlanDetails from "./FlightPlanDetails";
 export default function FlightPlans({
   setFase,
   flightPlansData,
+  onRemoveFlightPlan,
 }: {
   setFase: (value: string) => void;
   flightPlansData: FlightPlanType[];
+  onRemoveFlightPlan: (id: number) => void;
 }) {
   const originalGraphicsMap = useRef<Map<string, __esri.Graphic>>(new Map());
   const [flightPlanDetails, setFlightPlanDetails] = useState(false);
@@ -52,15 +54,20 @@ export default function FlightPlans({
         setClickedPointPosition(undefined);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setClickedPointPosition(undefined);
+    };
 
     window.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleEscape);
     return () => {
       window.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
   return (
-    <div>
+    <div className="h-full min-h-0">
       {!flightPlanDetails && (
         <FlightPlansList
           flightPlansData={flightPlansData}
@@ -79,6 +86,12 @@ export default function FlightPlans({
         <FlightPlanDetails
           flightPlan={flightPlan}
           setFlightPlanDetails={setFlightPlanDetails}
+          onRemove={() => {
+            onRemoveFlightPlan(flightPlan.id);
+            setFlightPlan(null);
+            setFlightPlanDetails(false);
+            setClickedPointPosition(undefined);
+          }}
         />
       )}
     </div>

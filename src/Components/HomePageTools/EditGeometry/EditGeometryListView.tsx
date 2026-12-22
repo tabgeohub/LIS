@@ -10,6 +10,8 @@ type Props = {
   onOpenFilter: () => void;
   dbGeometries: Geometry[];
   filteredGeometries: Geometry[];
+  selectedGeometry: Geometry | null;
+  onSelectGeometry: (geometry: Geometry) => void;
   onEditClick: (geometry: Geometry) => void;
   onDeleteClick: (geometry: Geometry) => void;
 };
@@ -24,22 +26,33 @@ export function EditGeometryListView(props: Props) {
           resultCount={props.filteredGeometries.length}
         />
       </div>
-      <ScrollButtonsLayout className="min-h-0 flex-1" buttons={<Buttons />}>
-        {props.dbGeometries?.length === 0 && (
-          <div className="flex flex-col items-center justify-center px-lis-section py-lis-outer">
-            <p className="text-center text-[12px] text-text-muted">
-              Geen geometrieën gevonden
-            </p>
-          </div>
-        )}
-        {props.filteredGeometries.map((geometry) => (
-          <SingleGeometry
-            key={geometry.id}
-            geometry={geometry}
+      <ScrollButtonsLayout
+        className="observation-layout min-h-0 flex-1"
+        buttons={
+          <Buttons
+            selectedGeometry={props.selectedGeometry}
             onEditClick={props.onEditClick}
             onDeleteClick={props.onDeleteClick}
           />
-        ))}
+        }
+      >
+        <div className="flight-plan-list">
+          {props.filteredGeometries.length === 0 && (
+            <div className="flex flex-col items-center justify-center px-lis-section py-lis-outer">
+              <p role="status" className="text-center text-sm text-shell-label">
+                Geen geometrieën gevonden
+              </p>
+            </div>
+          )}
+          {props.filteredGeometries.map((geometry) => (
+            <SingleGeometry
+              key={geometry.id}
+              geometry={geometry}
+              selected={props.selectedGeometry?.id === geometry.id}
+              onSelect={props.onSelectGeometry}
+            />
+          ))}
+        </div>
       </ScrollButtonsLayout>
     </div>
   );

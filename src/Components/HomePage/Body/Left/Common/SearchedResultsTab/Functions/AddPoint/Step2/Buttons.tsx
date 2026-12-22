@@ -11,19 +11,20 @@ export default function Buttons({
 }: {
   setStep: (value: number) => void;
   setFase: (value: string) => void;
-  selectedPlan: FlightPlanType;
+  selectedPlan: FlightPlanType | undefined;
   pointsData: EnrichedPointType[];
 }) {
   const { labels } = useWizardButtons("Searched results - Add point");
-  const { update } = useUpdateData(`/flightPlans/vluchtplans/points`);
+  const { update, loading, error } = useUpdateData(`/flightPlans/vluchtplans/points`);
 
   function handleSubmit() {
-    const selectedIds = selectedPlan?.points?.map((p) => p.id) || [];
+    if (!selectedPlan || !pointsData.length || loading) return;
+    const selectedIds = selectedPlan.points?.map((p) => p.id) || [];
     const dataIds = pointsData.map((p) => p.id);
     const mergedIds = Array.from(new Set([...selectedIds, ...dataIds]));
 
     update({
-      data: { points: mergedIds, id: selectedPlan?.id },
+      data: { points: mergedIds, id: selectedPlan.id },
       onSuccess: () => {
         setStep(1);
         setFase("all");
@@ -32,12 +33,15 @@ export default function Buttons({
   }
 
   return (
+    <div className="shrink-0 border-t border-shell-border bg-white p-3">
+    {error && <p role="alert" className="mb-2 text-sm text-red-700">{error}</p>}
     <WizardButtonBar
-      className="flex justify-end mt-4 gap-x-2 px-2"
+      className="flex flex-wrap justify-end gap-2"
       buttons={[
-        { label: labels.toevoegen, onClick: handleSubmit },
+        { label: labels.toevoegen, onClick: handleSubmit, disabled: !selectedPlan || !pointsData.length || loading },
         { label: labels.annuleren, onClick: () => setFase("all") },
       ]}
     />
+    </div>
   );
 }

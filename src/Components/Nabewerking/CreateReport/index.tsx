@@ -39,8 +39,9 @@ export default function CreateReport() {
       {loading && <Loading />}
 
       {!loading && plans && (
+        step === 3 && selectedPlan ? <Step3 /> :
         <ScrollButtonsLayout
-          className="h-full"
+          className="observation-layout"
           buttons={buttons}
           setFilterTerm={step === 1 ? setFilterTerm : undefined}
           onOpenFilter={step === 1 ? () => setOpenFilter(true) : undefined}
@@ -48,7 +49,6 @@ export default function CreateReport() {
           {renderWizardStep(step, {
             1: <Step1 plans={plans} />,
             2: selectedPlan ? <Step2 /> : null,
-            3: selectedPlan ? <Step3 /> : null,
           })}
         </ScrollButtonsLayout>
       )}

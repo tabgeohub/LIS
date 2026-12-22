@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import MenuItem from "Components/HomePage/Body/Bottom/common/MenuItem";
 
 export type SearchedResultAction = {
   key: string;
@@ -15,15 +14,15 @@ export default function SearchedResultsActionsMenu({
   actions: SearchedResultAction[];
 }) {
   return (
-    <div className="absolute top-[100%] right-0 z-10 bg-white rounded-md shadow-md w-[350px] max-h-[330px] overflow-y-auto border border-gray-300 thin-scrollbar">
+    <div className="thin-scrollbar absolute right-1 top-full z-50 max-h-[min(55vh,400px)] w-[min(360px,calc(100%-8px))] overflow-y-auto rounded-card border border-shell-border bg-white p-1.5 shadow-jubilation">
       {actions.map((action) => (
-        <MenuItem
-          key={action.key}
-          icon={action.icon}
-          title={action.title}
-          description={action.description}
-          onClick={action.onClick}
-        />
+        <button type="button" key={action.key} onClick={action.onClick}
+          className="flex min-h-11 w-full items-center gap-3 rounded-control px-3 py-2 text-left hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary">
+          <span className="grid size-9 shrink-0 place-items-center rounded-md bg-blue-50 text-primary [&_svg]:!m-0 [&_svg]:!size-5" aria-hidden>{action.icon}</span>
+          <span className="min-w-0"><span className="block text-sm font-semibold text-shell-text">{action.title}</span>
+            <span className="sr-only">{action.description}</span>
+          </span>
+        </button>
       ))}
     </div>
   );

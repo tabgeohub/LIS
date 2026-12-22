@@ -1,4 +1,10 @@
 import type { SpatialReference } from "Types";
+import {
+  addPointCoordinateCardClass,
+  addPointCoordinateFieldClass,
+  addPointCoordinateLabelClass,
+  addPointCoordinatePairClass,
+} from "Components/Voorbereiding/ViewPlan/Steps/AddPointStep/addPointStepChrome";
 
 type CoordinateFieldsProps = {
   coordinateSystem: SpatialReference;
@@ -29,25 +35,27 @@ function NumberField(props: {
   setValue: (value: number) => void;
 }) {
   return (
-    <div className="grid grid-cols-6 gap-x-2 items-center">
-      <p className="col-span-2 labelClass">{props.label}</p>
+    <label className="min-w-0 space-y-1">
+      <span className={addPointCoordinateLabelClass}>{props.label}</span>
       <input
-        className="inputClass col-span-4 !w-[60%]"
+        className={addPointCoordinateFieldClass}
         type="number"
         value={props.value}
         onChange={(event) => props.setValue(Number(event.target.value))}
       />
-    </div>
+    </label>
   );
 }
 
 export default function CoordinateFields(props: CoordinateFieldsProps) {
   return (
-    <div className="mt-6 space-y-3">
-      <div className="grid grid-cols-6 gap-x-2 items-center">
-        <p className="col-span-2 labelClass">{props.labels.coordinateSystem}:</p>
+    <div className={addPointCoordinateCardClass}>
+      <label className="block min-w-0 space-y-1">
+        <span className={addPointCoordinateLabelClass}>
+          {props.labels.coordinateSystem}
+        </span>
         <select
-          className="col-span-4 inputClass"
+          className={addPointCoordinateFieldClass}
           value={props.coordinateSystem}
           onChange={(event) => {
             const value = event.target.value as SpatialReference;
@@ -58,34 +66,40 @@ export default function CoordinateFields(props: CoordinateFieldsProps) {
           <option value="RD">{props.labels.coordinates[0]}</option>
           <option value="WGS84">{props.labels.coordinates[1]}</option>
         </select>
-      </div>
+      </label>
 
-      {props.coordinateSystem === "RD" ? (
-        <>
-          <NumberField label={props.labels.x} value={props.xCoord} setValue={props.setXCoord} />
-          <NumberField
-            label={props.labels.y}
-            value={props.yCoord}
-            setValue={(value) => {
-              props.setYCoord(value);
-              props.onYChange?.(value);
-            }}
-          />
-        </>
-      ) : (
-        <>
-          <NumberField
-            label={props.labels.longitude}
-            value={props.longitude}
-            setValue={props.setLongitude}
-          />
-          <NumberField
-            label={props.labels.latitude}
-            value={props.latitude}
-            setValue={props.setLatitude}
-          />
-        </>
-      )}
+      <div className={addPointCoordinatePairClass}>
+        {props.coordinateSystem === "RD" ? (
+          <>
+            <NumberField
+              label={props.labels.x}
+              value={props.xCoord}
+              setValue={props.setXCoord}
+            />
+            <NumberField
+              label={props.labels.y}
+              value={props.yCoord}
+              setValue={(value) => {
+                props.setYCoord(value);
+                props.onYChange?.(value);
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <NumberField
+              label={props.labels.longitude}
+              value={props.longitude}
+              setValue={props.setLongitude}
+            />
+            <NumberField
+              label={props.labels.latitude}
+              value={props.latitude}
+              setValue={props.setLatitude}
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 }

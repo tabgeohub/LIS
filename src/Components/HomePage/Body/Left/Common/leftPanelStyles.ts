@@ -18,7 +18,7 @@ export const panelSectionHeaderClass =
 export const panelBodyClass = "space-y-lis-section p-lis-section";
 
 export const panelSectionTitleClass =
-  "truncate text-xs font-semibold leading-4 text-shell-text";
+  "min-w-0 break-words text-center text-lg font-semibold leading-6 text-shell-text";
 
 export const panelSectionDividerClass =
   "mt-2 h-px w-full bg-border";

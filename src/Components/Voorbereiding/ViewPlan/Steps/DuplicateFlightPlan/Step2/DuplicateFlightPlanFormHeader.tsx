@@ -15,6 +15,7 @@ export function DuplicateFlightPlanFormHeader(props: {
         value={props.aanmaker}
         setValue={props.setAanmaker}
         required
+        stacked
       />
       <InputComp
         type="date"
@@ -22,6 +23,7 @@ export function DuplicateFlightPlanFormHeader(props: {
         value={props.aanmaaldatum}
         setValue={props.setAanmaaldatum}
         required
+        stacked
       />
     </>
   );

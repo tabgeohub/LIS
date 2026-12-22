@@ -10,6 +10,7 @@ import useResetTabs from "Components/HomePage/hooks/tabs/useResetTabs";
 import CommonTabBtn from "./Common/CommonTabBtn";
 import RibbonGroup from "./Common/RibbonGroup";
 import { ribbonRowClass } from "./Common/ribbonStyles";
+import { classNames } from "helpers/dom/classNames";
 import { useContent } from "hooks/useContent";
 import { leaveViewPlanForNavigation } from "Components/Voorbereiding/ViewPlan/useViewPlanLeaveGuard";
 
@@ -53,7 +54,10 @@ export default function HeadButtonsVoorbereiding({
   };
 
   return (
-    <div className={ribbonRowClass} data-ribbon-page={page}>
+    <div
+      className={classNames(ribbonRowClass, !isCreation && "lis-planning-ribbon")}
+      data-ribbon-page={page}
+    >
       <RibbonGroup label={label}>
         {items.map((item) => (
           <CommonTabBtn

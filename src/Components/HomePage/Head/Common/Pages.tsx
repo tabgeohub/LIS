@@ -16,7 +16,7 @@ export default function Pages() {
   );
 
   return (
-    <div className="flex h-11 w-full items-center justify-between border-b border-shell-border bg-white">
+    <div className="lis-page-header flex h-11 w-full items-center justify-between border-b border-shell-border bg-white">
       <div
         className="flex min-w-0 items-stretch gap-x-1 overflow-x-auto px-2"
         role="tablist"

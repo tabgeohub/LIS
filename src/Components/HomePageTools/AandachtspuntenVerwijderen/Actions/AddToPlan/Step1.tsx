@@ -22,7 +22,6 @@ export default function Step1({
   return (
     <AddToPlanQuestionStep
       question={content.tools.aandachtspuntenVerwijderen.addToPlan.title}
-      showQuestion={false}
       yesLabel={content.tools.aandachtspuntenVerwijderen.addToPlan.ja}
       noLabel={content.tools.aandachtspuntenVerwijderen.addToPlan.nee}
       nextLabel={content.common.volgende}

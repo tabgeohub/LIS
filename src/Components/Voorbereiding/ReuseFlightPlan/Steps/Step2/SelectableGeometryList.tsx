@@ -1,6 +1,7 @@
 import { Geometry } from "hooks/features";
 import FeatureCard from "../../../FlightPlan/Common/FeatureCard";
 import useGeometryListHover from "hooks/hover-click/useGeometryListHover";
+import { reuseSectionListClass } from "./reuseStep2Chrome";
 
 export default function SelectableGeometryList({
   geometries,
@@ -23,15 +24,13 @@ export default function SelectableGeometryList({
     );
 
   return (
-    <div className="flight-plan-list thin-scrollbar max-h-56 overflow-y-auto px-2">
+    <div className={reuseSectionListClass}>
       {geometries.map((geometry) => (
         <FeatureCard
           key={geometry.id}
           type={geometry.type === "polygon" ? "polygon" : "line"}
+          density="name"
           title={geometry.omschrijving || `Geometrie ${geometry.id}`}
-          activity={geometry.activiteit}
-          organization={geometry.organisatie}
-          note={geometry.specifiek_letten_op}
           repeat={Number(geometry.herhalen) === 1}
           selected={selected.has(geometry.id)}
           onMouseEnter={() => hover.handleHoveredGeometry(geometry)}

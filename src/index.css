@@ -45,9 +45,7 @@
   --lis-color-selected: #eff6ff;
   --lis-color-border: #e2e8f0;
   --lis-color-selected-border: #1f73d9;
-  --lis-navigation-font-size: 14px;
-  --lis-ribbon-font-size: 13px;
-  --lis-group-font-size: 12px;
+  --lis-ribbon-font-size: 1rem;
   --lis-ribbon-icon-size: 20px;
   --lis-ribbon-icon-size-compact: 18px;
   --lis-map-icon-size: 18px;
@@ -96,6 +94,7 @@
 
 body {
   margin: 0;
+  font-size: 1rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
@@ -114,7 +113,7 @@ code {
  * Prefer these classes over one-off blues; gray-button remains the secondary alias.
  */
 .inputClass {
-  @apply block w-full min-h-[32px] rounded-control border border-border bg-white px-2.5 py-1.5 text-sm text-text
+  @apply block w-full min-h-[36px] rounded-control border border-border bg-white px-2.5 py-1.5 text-sm text-text
     placeholder:text-text-muted
     transition-colors duration-theme ease-theme
     hover:border-primary/40
@@ -123,7 +122,7 @@ code {
 }
 
 .labelClass {
-  @apply block text-xs font-semibold tracking-wide text-text-muted;
+  @apply block text-sm font-medium text-shell-label;
 }
 
 .checkboxClass {
@@ -134,7 +133,7 @@ code {
 
 /* Primary filled — iOS ActionButton.primary */
 .primary-button {
-  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-primary bg-primary px-lis-section text-[12px] font-semibold text-white
+  @apply inline-flex min-h-[36px] items-center justify-center rounded-control border border-primary bg-primary px-lis-section py-1 text-sm font-semibold text-white
     transition-all duration-theme ease-theme
     hover:border-primary-hover hover:bg-primary-hover
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
@@ -144,7 +143,7 @@ code {
 /* Secondary outline/soft — iOS ActionButton.secondary / left-action outline */
 .secondary-button,
 .gray-button {
-  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-primary/35 bg-white px-lis-section text-[12px] font-semibold text-primary
+  @apply inline-flex min-h-[36px] items-center justify-center rounded-control border border-primary/35 bg-white px-lis-section py-1 text-sm font-semibold text-primary
     transition-all duration-theme ease-theme
     hover:border-primary hover:bg-primary hover:text-white
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
@@ -153,7 +152,7 @@ code {
 
 /* Danger filled — destructive confirms */
 .danger-button {
-  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-danger bg-danger px-lis-section text-[12px] font-semibold text-white
+  @apply inline-flex min-h-[36px] items-center justify-center rounded-control border border-danger bg-danger px-lis-section py-1 text-sm font-semibold text-white
     transition-all duration-theme ease-theme
     hover:border-danger/90 hover:bg-danger/90
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40
@@ -162,7 +161,7 @@ code {
 
 /* Quiet cancel — iOS dismiss/cancel that does not compete with primary/secondary */
 .quiet-button {
-  @apply inline-flex h-[35px] items-center justify-center rounded-control border border-transparent bg-transparent px-lis-section text-[12px] font-semibold text-text-muted
+  @apply inline-flex min-h-[36px] items-center justify-center rounded-control border border-transparent bg-transparent px-lis-section py-1 text-sm font-semibold text-text-muted
     transition-all duration-theme ease-theme
     hover:bg-surface hover:text-text
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
@@ -171,7 +170,7 @@ code {
 
 /* Light panel/popup actions: outline and icon, no solid fill */
 .panel-action {
-  @apply inline-flex min-h-[34px] items-center justify-start gap-2 rounded-control border border-border bg-white px-2.5 py-1.5 text-left text-[12px] font-medium leading-4 text-text
+  @apply inline-flex min-h-[34px] items-center justify-start gap-2 rounded-control border border-border bg-white px-2.5 py-1.5 text-left text-sm font-medium text-text
     transition-colors duration-theme ease-theme
     hover:border-primary/30 hover:bg-primary-muted hover:text-primary
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
@@ -190,7 +189,7 @@ code {
 
 /* Text-link row actions — no bordered box, for dense list rows */
 .panel-action-link {
-  @apply inline-flex items-center gap-1 rounded-control px-1 py-0.5 text-[12px] font-medium leading-4
+  @apply inline-flex items-center gap-1 rounded-control px-1 py-0.5 text-sm font-medium
     transition-colors duration-theme ease-theme
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
     disabled:cursor-not-allowed disabled:opacity-[0.45];
@@ -392,12 +391,19 @@ code {
 
 .timeslider-datepicker-calendar.react-datepicker {
   font-family: inherit;
+  font-size: 1rem;
   border: 1px solid var(--lis-border);
   border-radius: var(--lis-radius-panel);
   box-shadow:
     0 10px 15px -3px rgb(0 0 0 / 0.08),
     0 4px 6px -4px rgb(0 0 0 / 0.06);
   overflow: hidden;
+}
+
+.timeslider-datepicker-calendar .react-datepicker__day,
+.timeslider-datepicker-calendar .react-datepicker__day-name {
+  width: 2.25rem;
+  line-height: 2.25rem;
 }
 
 .timeslider-datepicker-calendar .react-datepicker__header {
@@ -585,13 +591,17 @@ code {
   scroll-padding: 0;
 }
 
-/* Compact ribbons use a single command row. Keep group names for screen readers. */
+/* Compact ribbons keep group names available to screen readers. */
 .lis-compact-ribbon [role="group"] > p {
   @apply sr-only;
 }
 
 .lis-compact-ribbon [role="group"] {
   padding: 6px;
+}
+
+.lis-compact-ribbon [role="group"] > div {
+  column-gap: 0.375rem;
 }
 
 .lis-compact-ribbon .lis-ribbon-tool {
@@ -615,7 +625,7 @@ code {
 .lis-compact-ribbon .lis-ribbon-label {
   display: block;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: var(--lis-ribbon-font-size);
 }
 
 .lis-compact-ribbon .lis-ribbon-icon {
@@ -626,52 +636,132 @@ code {
   display: none;
 }
 
-/* Scope to ribbon content so exiting Voorbereiding keeps compact labels during page switch. */
-@media (max-width: 1820px) {
-  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-label-full {
-    display: none;
-  }
-
-  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-label-short {
-    display: inline;
-  }
-
-  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-tool {
-    padding-inline: 5px;
-  }
-
-  .lis-compact-ribbon [data-ribbon-page="voorbereiding"] .lis-ribbon-icon-frame {
-    width: 18px;
-  }
+.lis-planning-ribbon {
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
-@media (max-width: 1400px) {
-  .lis-compact-ribbon [data-ribbon-page="voorbereiding"]
-    :is([data-ribbon-action="aandachtspuntenFilteren"], [data-ribbon-action="herstelFilter"]) .lis-ribbon-label {
-    display: none;
-  }
+.lis-compact-ribbon .lis-planning-ribbon > [role="group"] {
+  min-width: 0;
+  padding-inline: 4px;
 }
 
-@media (max-width: 1210px) {
-  [data-ribbon-page="voorbereiding"] :is([data-ribbon-action="viewPlan"], [data-ribbon-action="templateFlights"]) .lis-ribbon-label {
-    display: none;
-  }
+.lis-planning-ribbon > [role="group"]:first-child {
+  flex: 1 1 36rem;
 }
 
-@media (max-width: 970px) {
-  [data-ribbon-page="voorbereiding"] :is([data-ribbon-action="addPoint"], [data-ribbon-action="reuseFlightPlan"]) .lis-ribbon-label {
-    display: none;
+.lis-planning-ribbon > [role="group"] > div {
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+.lis-compact-ribbon .lis-planning-ribbon .lis-ribbon-tool {
+  height: auto;
+  min-height: 36px;
+  max-width: 100%;
+  gap: 4px;
+  padding-inline: 4px;
+}
+
+.lis-planning-ribbon .lis-ribbon-icon-frame {
+  width: 18px;
+  height: 18px;
+}
+
+.lis-planning-ribbon .lis-ribbon-label {
+  width: auto;
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.lis-planning-ribbon .lis-ribbon-label-full {
+  display: none;
+}
+
+.lis-planning-ribbon .lis-ribbon-label-short {
+  display: inline;
+}
+
+/* At laptop widths, stack icons above the labels so the buttons can give
+   longer titles more room and still share a row. */
+@media (max-width: 100rem) {
+  .lis-planning-ribbon > [role="group"] > div {
+    align-items: stretch;
+  }
+
+  .lis-compact-ribbon .lis-planning-ribbon .lis-ribbon-tool {
+    flex: 1 1 min-content;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 4.5rem;
+  }
+
+  .lis-planning-ribbon .lis-ribbon-label {
+    text-align: center;
+    text-wrap: balance;
   }
 }
 
 @media (max-width: 1200px) {
-  .lis-compact-ribbon :is([data-ribbon-action="aandachtspuntenFilteren"], [data-ribbon-action="herstelFilter"]) .lis-ribbon-label {
+  :root:not([data-lis-enlarged-ui]) .lis-compact-ribbon
+    :is([data-ribbon-action="aandachtspuntenFilteren"], [data-ribbon-action="herstelFilter"])
+    .lis-ribbon-label:not(.lis-planning-ribbon *) {
     display: none;
   }
 
   .lis-compact-ribbon .lis-ribbon-tool {
     padding-inline: 6px;
   }
+}
+
+:root[data-lis-enlarged-ui] .lis-page-header {
+  height: auto;
+  flex-wrap: wrap;
+}
+
+:root[data-lis-enlarged-ui] .lis-page-header [role="tablist"] {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+:root[data-lis-enlarged-ui] .lis-page-header > :last-child {
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+:root[data-lis-enlarged-ui] .lis-compact-ribbon {
+  overflow: visible;
+}
+
+:root[data-lis-enlarged-ui] .lis-ribbon-row {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+:root[data-lis-enlarged-ui] .lis-ribbon-row > [role="group"] {
+  min-width: 0;
+}
+
+:root[data-lis-enlarged-ui] .lis-ribbon-row > [role="group"] > div {
+  flex-wrap: wrap;
+}
+
+:root[data-lis-enlarged-ui] .lis-ribbon-row:not(.lis-planning-ribbon) .lis-ribbon-tool {
+  height: auto;
+  min-height: 36px;
+  max-width: 100%;
+}
+
+:root[data-lis-enlarged-ui] .lis-ribbon-row:not(.lis-planning-ribbon) .lis-ribbon-label {
+  width: auto;
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: left;
 }
 
 .point-menu-item {
@@ -688,6 +778,22 @@ code {
 
 .flight-plan-card {
   @apply flex min-w-0 shrink-0 items-start rounded-lg border border-slate-200 bg-white transition-colors motion-reduce:transition-none;
+}
+
+.observation-layout > .thin-scrollbar {
+  padding-bottom: 0;
+}
+
+.observation-layout > .absolute.bottom-0 {
+  position: static;
+  flex-shrink: 0;
+}
+
+.observation-layout input:disabled,
+.observation-layout textarea:disabled {
+  color: var(--lis-shell-label);
+  -webkit-text-fill-color: var(--lis-shell-label);
+  opacity: 1;
 }
 
 .flight-plan-card:hover {

@@ -12,6 +12,7 @@ import { POINT_EXPORT_COLUMNS } from "helpers/points/pointColumnKeys";
 import { buildFlightPlanPointExportRows } from "Components/HomePage/helpers/points/flightPlanPointExcel";
 import { buildXlsxBuffer } from "Components/HomePage/helpers/tableExports/xlsxExport";
 import { viewPlanStatusLabel } from "../../viewPlanAvailability";
+import { flightPlanStatusTagClass } from "Components/Common/flightPlanSummaryChrome";
 
 export default function SinglePlan({
   plan,
@@ -76,7 +77,7 @@ export default function SinglePlan({
     >
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <FlightPlanSummary plan={plan} />
-        <span className="self-start rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+        <span className={flightPlanStatusTagClass}>
           {viewPlanStatusLabel(plan.status)}
         </span>
       </span>

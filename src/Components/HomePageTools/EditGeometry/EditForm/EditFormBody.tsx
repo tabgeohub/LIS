@@ -36,43 +36,45 @@ export default function EditFormBody({
   );
 
   return (
-    <div className="overflow-y-auto flex-1 thin-scrollbar pb-24 px-1">
+    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
       <EditFormHeader geometry={geometry} />
 
-      <div className="space-y-3">
+      <div className="space-y-3 rounded-lg border border-border bg-white p-3">
         <div>
-          <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
+          <label className="mb-1 block text-sm font-medium text-shell-label">
             Type
           </label>
-          <p className="text-[12px] text-gray-800 bg-gray-50 border border-gray-200 rounded px-2 py-1.5">
+          <p className="rounded-control border border-border bg-slate-50 px-2.5 py-2 text-sm text-shell-text">
             {typeLabel} ({geometry.type})
           </p>
         </div>
 
         <div>
-          <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
+          <label htmlFor="geometry-description" className="mb-1 block text-sm font-medium text-shell-label">
             Omschrijving
           </label>
           <input
+            id="geometry-description"
             type="text"
             value={draft.omschrijving}
             onChange={(e) =>
               setDraft((d) => ({ ...d, omschrijving: e.target.value }))
             }
-            className="inputClass w-full !p-1.5 text-[12px]"
+            className="inputClass w-full"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
+          <label htmlFor="geometry-organization" className="mb-1 block text-sm font-medium text-shell-label">
             Organisatie
           </label>
           <select
+            id="geometry-organization"
             value={draft.organisatie}
             onChange={(e) =>
               setDraft((d) => ({ ...d, organisatie: e.target.value }))
             }
-            className={`inputClass w-full !p-1.5 text-[12px] ${
+            className={`inputClass w-full ${
               draft.organisatie ? "text-black font-semibold" : "text-gray-400"
             }`}
           >
@@ -85,15 +87,16 @@ export default function EditFormBody({
         </div>
 
         <div>
-          <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
+          <label htmlFor="geometry-activity" className="mb-1 block text-sm font-medium text-shell-label">
             Activiteit
           </label>
           <select
+            id="geometry-activity"
             value={draft.activiteit}
             onChange={(e) =>
               setDraft((d) => ({ ...d, activiteit: e.target.value }))
             }
-            className={`inputClass w-full !p-1.5 text-[12px] ${
+            className={`inputClass w-full ${
               draft.activiteit ? "text-black font-semibold" : "text-gray-400"
             }`}
           >
@@ -106,10 +109,11 @@ export default function EditFormBody({
         </div>
 
         <div>
-          <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
+          <label htmlFor="geometry-note" className="mb-1 block text-sm font-medium text-shell-label">
             Specifiek letten op
           </label>
           <textarea
+            id="geometry-note"
             value={draft.specifiek_letten_op}
             onChange={(e) =>
               setDraft((d) => ({
@@ -118,12 +122,12 @@ export default function EditFormBody({
               }))
             }
             rows={3}
-            className="inputClass w-full !p-1.5 text-[12px] resize-y min-h-[4rem]"
+            className="inputClass min-h-[4rem] w-full resize-y"
           />
         </div>
 
         <div className="flex flex-col gap-2 pt-1">
-          <label className="flex items-center gap-2 cursor-pointer text-[12px] text-gray-800">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-shell-text">
             <input
               type="checkbox"
               checked={draft.vertrouwelijk}
@@ -133,18 +137,18 @@ export default function EditFormBody({
                   vertrouwelijk: e.target.checked,
                 }))
               }
-              className="rounded border-gray-300"
+              className="checkboxClass"
             />
             Vertrouwelijk
           </label>
-          <label className="flex items-center gap-2 cursor-pointer text-[12px] text-gray-800">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-shell-text">
             <input
               type="checkbox"
               checked={draft.herhalen}
               onChange={(e) =>
                 setDraft((d) => ({ ...d, herhalen: e.target.checked }))
               }
-              className="rounded border-gray-300"
+              className="checkboxClass"
             />
             Herhalen
           </label>
@@ -152,20 +156,15 @@ export default function EditFormBody({
 
         {geometry.regio_id != null && (
           <div>
-            <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
+            <label className="mb-1 block text-sm font-medium text-shell-label">
               Regio
             </label>
-            <p className="text-[12px] text-gray-600 bg-gray-50 border border-gray-100 rounded px-2 py-1.5">
+            <p className="rounded-control border border-border bg-slate-50 px-2.5 py-2 text-sm text-shell-text">
               {String(geometry.regio_id)}
             </p>
           </div>
         )}
 
-        <div>
-          <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
-            Punten
-          </label>
-        </div>
       </div>
     </div>
   );

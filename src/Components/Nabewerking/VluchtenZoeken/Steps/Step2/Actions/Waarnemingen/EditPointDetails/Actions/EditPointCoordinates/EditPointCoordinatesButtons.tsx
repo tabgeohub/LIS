@@ -22,7 +22,7 @@ export function EditPointCoordinatesButtons(
             step: "Second step - Edit point coordinates",
           });
         }}
-        className="secondary-button"
+        className="secondary-button mr-auto"
       >
         {props.vorigeLabel}
       </button>

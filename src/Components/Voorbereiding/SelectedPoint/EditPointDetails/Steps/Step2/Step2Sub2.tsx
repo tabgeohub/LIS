@@ -46,7 +46,14 @@ export default function Step2Sub2({
     latitude: values.latitude,
     longitude: values.longitude,
     patchCoords: (patch) => {
-      setValues(nextValuesAfterCoordinatePatch(values, patch));
+      const nextValues = nextValuesAfterCoordinatePatch(values, patch);
+      if (
+        Object.is(nextValues.x, values.x) &&
+        Object.is(nextValues.y, values.y) &&
+        Object.is(nextValues.longitude, values.longitude) &&
+        Object.is(nextValues.latitude, values.latitude)
+      ) return;
+      setValues(nextValues);
       const message = coordinateSystemChangeLogMessage(values.coordinateSystem);
       if (!message) return;
       logAction({
@@ -63,7 +70,7 @@ export default function Step2Sub2({
 
   return (
     <div>
-      <div className="mt-6 space-y-3">
+      <div className="space-y-3 rounded-lg border border-shell-border bg-white p-3">
         <SelectFormik
           label="Coördinatensysteem"
           name="coordinateSystem"
@@ -95,7 +102,7 @@ export default function Step2Sub2({
         )}
       </div>
 
-      <div className="flex justify-end gap-x-1 text-[12px] mt-6">
+      <div className="mt-4 flex flex-wrap justify-end gap-2">
         <button
           type="button"
           onClick={() => {
@@ -106,7 +113,7 @@ export default function Step2Sub2({
               step: "Edit point details - Step 2",
             });
           }}
-          className="secondary-button"
+          className="secondary-button mr-auto"
         >
           Vorige
         </button>

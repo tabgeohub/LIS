@@ -10,7 +10,7 @@ export default function TemplateFlight() {
   const [name, setName] = useState("");
 
   return (
-    <div className="h-full">
+    <div className="h-full min-h-0">
       {renderWizardStep(step, {
         1: <Step1 name={name} setName={setName} />,
         2: <Step2 />,

@@ -64,15 +64,15 @@ export default function Points({
   };
 
   return (
-    <div>
+    <div className="flex h-full min-h-0 flex-col">
       <Header
         pointsData={pointsData}
         setFase={setFase}
         setStarredPoints={setStarredPoints}
         starredPoints={starredPoints}
       />
-      <div className="relative w-full border rounded shadow h-[67vh]">
-        <div className="z-0 thin-scrollbar h-[60vh] overflow-y-auto">
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <div className="flight-plan-list thin-scrollbar min-h-0 flex-1 overflow-y-auto">
           {pointsData.map((point) => (
             <PointsListRow
               key={point.id}
@@ -106,7 +106,7 @@ export default function Points({
           {clickedPoint && clickedPointPosition && (
             <div
               ref={popupRef}
-              className="fixed bg-red-500 max-w-[250px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-50"
+              className="fixed z-50 max-w-[250px] rounded-lg border border-border bg-white shadow-jubilation"
               style={{
                 top: clickedPointPosition.top - 30,
                 left: clickedPointPosition.left + 30,

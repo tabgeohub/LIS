@@ -8,7 +8,7 @@ export function CreateImageBtnView(props: {
   return (
     <>
       <label
-        className="secondary-button flex items-center"
+        className="primary-button inline-flex cursor-pointer items-center focus-within:ring-2 focus-within:ring-primary/40"
         htmlFor={props.fileInputId}
       >
         <span>
@@ -17,14 +17,14 @@ export function CreateImageBtnView(props: {
               .editPointDetails.addNewImage
           }
         </span>
-      </label>
       <input
         id={props.fileInputId}
         type="file"
         accept="image/*"
         onChange={props.onFileChange}
-        className="mt-2 p-2 border border-gray-300 rounded sr-only"
+        className="sr-only"
       />
+      </label>
     </>
   );
 }

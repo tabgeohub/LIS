@@ -6,9 +6,14 @@ import { useDirectDownload } from "./hooks/useDirectDownload";
 import ErrorBanner from "./components/ErrorBanner";
 import LoadingPhase from "./components/LoadingPhase";
 import SuccessPhase from "./components/SuccessPhase";
+import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
+import { useContent } from "hooks/useContent";
+import useLogAction from "hooks/useLogAction";
 
 export default function Step3() {
   const { zippingStatus, setStep } = useCreateReportState();
+  const content = useContent();
+  const logAction = useLogAction();
 
   const {
     downloadInfo,
@@ -30,7 +35,21 @@ export default function Step3() {
     zippingStatus === "finish." && isUploading && !downloadInfo && !errorMsg;
 
   return (
-    <div>
+    <ScrollButtonsLayout className="observation-layout" buttons={
+      errorMsg ? (
+        <button type="button" className="secondary-button mr-auto" onClick={() => setStep(2)}>
+          {content.common.vorige}
+        </button>
+      ) : zippingStatus === "finish." && downloadInfo ? (
+        <button type="button" className="quiet-button" onClick={() => {
+          setStep(2);
+          logAction({ message: "User clicked 'Previous' button", step: "Third step" });
+        }}>
+          {content.nabewerking.createReport.step3.done.buttons.close}
+        </button>
+      ) : null
+    }>
+    <div className="p-3">
       <ErrorBanner errorMsg={errorMsg} />
 
       {!errorMsg && (
@@ -46,11 +65,11 @@ export default function Step3() {
               isDownloading={isDownloading}
               onDirectDownload={handleDirectDownload}
               onCopyLink={handleCopyLink}
-              onClose={() => setStep(2)}
             />
           )}
         </>
       )}
     </div>
+    </ScrollButtonsLayout>
   );
 }

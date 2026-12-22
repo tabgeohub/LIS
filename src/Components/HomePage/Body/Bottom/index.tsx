@@ -4,6 +4,7 @@ import ClickedTableFunctions from "./ClickedTableFunctions";
 import PointsView from "./PointsView";
 import { useOpenTable } from "hooks/zustand/ui";
 import PlansView from "./PlansView";
+import { tableActionMenuClass } from "./bottomPanelClasses";
 
 export default function Bottom({
   vluchtnummer,
@@ -21,7 +22,7 @@ export default function Bottom({
   return (
     <div className="relative h-full w-full min-w-0 max-w-full flex flex-col overflow-hidden">
       {showTableDiv && (
-        <div className="absolute bottom-full right-4 w-full bg-white max-w-80 shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-10">
+        <div className={tableActionMenuClass}>
           <ClickedTableFunctions />
         </div>
       )}

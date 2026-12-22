@@ -9,7 +9,6 @@ import { EnrichedPointType } from "Types";
 import { useOpenTable } from "hooks/zustand/ui";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
-import { WIZARD_BUTTON_BAR_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
 import { buildCreatePointPayload } from "Components/Voorbereiding/EnrichedAddPoint/helpers/buildCreatePointPayload";
 
 export default function Buttons({
@@ -91,7 +90,7 @@ export default function Buttons({
 
   return (
     <WizardButtonBar
-      className={WIZARD_BUTTON_BAR_CLASS}
+      className="contents"
       buttons={[
         { label: labels.vorige, onClick: handleBack },
         { label: labels.update, onClick: () => setStepAdd(2) },

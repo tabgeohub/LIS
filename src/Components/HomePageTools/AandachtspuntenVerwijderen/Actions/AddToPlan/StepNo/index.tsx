@@ -12,9 +12,9 @@ import FlightPlanListShell from "Components/Common/FlightPlanListShell";
 export default function StepNo() {
   const [subStep, setSubStep] = useState(1);
   const [selectedPlan, setSelectedPlan] = useState<FlightPlanType | null>(null);
-  const { selectedPoint } = useDeletePointState();
+  const { selectedPoint, setMainStep } = useDeletePointState();
   const { user } = useAuth();
-  const { data: prepreparedFlightPlans } = usePrepreparedFlightPlans({
+  const { data: prepreparedFlightPlans, isPending, isError, refetch } = usePrepreparedFlightPlans({
     regioId: user.role,
     userId: user.user_id,
   });
@@ -25,7 +25,17 @@ export default function StepNo() {
       : null
   );
 
-  if (!prepreparedFlightPlans) return null;
+  if (isPending || isError || !prepreparedFlightPlans) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col bg-shell-ribbon p-3">
+        <div role={isError ? "alert" : "status"} className="rounded-lg border border-shell-border bg-white p-4 text-sm text-shell-label">
+          {isError ? "Vluchtplannen laden is niet gelukt." : "Vluchtplannen laden..."}
+          {isError && <button type="button" className="quiet-button ml-2" onClick={() => refetch()}>Opnieuw proberen</button>}
+        </div>
+        <button type="button" className="quiet-button mt-3 self-end" onClick={() => setMainStep("main")}>{content.common.annuleren}</button>
+      </div>
+    );
+  }
 
   const filteredPlans = prepreparedFlightPlans.filter(
     (plan) => !plan.points.flatMap((p) => p.id).includes(selectedPoint?.id!)
@@ -36,7 +46,7 @@ export default function StepNo() {
   }
 
   return (
-    <div className="h-[55vh]">
+    <div className="min-h-0 flex-1">
       <FlightPlanListShell
         plans={filteredPlans}
         selectedPlanId={selectedPlan?.id}
@@ -46,7 +56,7 @@ export default function StepNo() {
           )
         }
         footer={
-          <Buttons selectedPlan={selectedPlan!} setSubStep={setSubStep} />
+          <Buttons selectedPlan={selectedPlan} setSubStep={setSubStep} />
         }
       />
     </div>

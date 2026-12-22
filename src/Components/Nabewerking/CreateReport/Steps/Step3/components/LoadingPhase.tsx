@@ -16,14 +16,14 @@ export default function LoadingPhase({
 
   if (zippingStatus.startsWith("error:")) {
     return (
-      <div className="px-3 pt-2 flex flex-col items-center text-center gap-3">
-        <p className="text-[14px] font-medium text-red-600">
+      <div className="flex flex-col items-center gap-3 rounded-lg border border-border bg-white p-4 text-center">
+        <p className="text-sm font-medium text-red-600">
           Rapport genereren mislukt
         </p>
-        <p className="text-[12px] text-gray-600">{zippingStatus.slice(6)}</p>
+        <p className="text-sm text-shell-label">{zippingStatus.slice(6)}</p>
         <button
           type="button"
-          className="secondary-button"
+          className="secondary-button self-start"
           onClick={() => {
             setZippingStatus("");
             setStep(2);
@@ -37,10 +37,10 @@ export default function LoadingPhase({
 
   if (zippingStatus !== "finish.") {
     return (
-      <div className="px-3 pt-2 flex flex-col items-center text-center">
-        <p className="text-[14px] font-medium mb-2">{zippingStatus}</p>
+      <div role="status" className="flex flex-col items-center rounded-lg border border-border bg-white p-4 text-center">
+        <p className="mb-2 text-sm font-medium">{zippingStatus}</p>
         <LoadingBars />
-        <p className="text-[12px] text-gray-500 mt-2">
+        <p className="mt-2 text-sm text-shell-label">
           {content?.nabewerking?.createReport?.step3?.progressHint}
         </p>
       </div>
@@ -49,12 +49,12 @@ export default function LoadingPhase({
 
   if (isPreparingLink) {
     return (
-      <div className="px-3 pt-2 flex flex-col items-center text-center">
-        <p className="text-[14px] font-medium mb-2">
+      <div role="status" className="flex flex-col items-center rounded-lg border border-border bg-white p-4 text-center">
+        <p className="mb-2 text-sm font-medium">
           {content.nabewerking.createReport.step3.preparingLink}
         </p>
         <LoadingBars />
-        <p className="text-[12px] text-gray-500 mt-2">
+        <p className="mt-2 text-sm text-shell-label">
           {content?.nabewerking?.createReport?.step3?.uploadingHint}
         </p>
       </div>

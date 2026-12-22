@@ -67,8 +67,8 @@ export default function Buttons({
 
   return (
     <>
-      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
-        <button type="button" className="danger-button">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-shell-border bg-white p-3">
+        <button type="button" className="danger-button mr-auto" onClick={() => setSelectedBottomTab("deletePoint")}>
           Verwijderen
         </button>
 

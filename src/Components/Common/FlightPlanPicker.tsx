@@ -12,6 +12,7 @@ import {
 import FlightPlanClickableRow from "./FlightPlanClickableRow";
 import { FlightPlanPlaceholders } from "./FlightPlanListLoading";
 import FlightPlanSummary from "./FlightPlanSummary";
+import { flightPlanListCountClass } from "./flightPlanSummaryChrome";
 import FlightPlanFilterPanel from "./FlightPlanFilterPanel";
 import { usePlansFilterStore } from "hooks/filters/usePlansFilterStore";
 import { panelBodyClass } from "Components/HomePage/Body/Left/Common/leftPanelStyles";
@@ -126,7 +127,7 @@ export default function FlightPlanPicker({
             <FiFilter aria-hidden />
           </button>
         </div>
-        <p role="status" className="mt-1.5 text-right text-xs text-text-muted">
+        <p role="status" className={flightPlanListCountClass}>
           {!isPending && !isError && (
             <>{plans.length} {plans.length === 1 ? "resultaat" : "resultaten"}</>
           )}

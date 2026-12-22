@@ -14,11 +14,9 @@ export default function EditFlight({
   if (!selectedPlan) return null;
 
   return (
-    <ScrollButtonsLayout buttons={<Buttons setAction={setAction} />}>
-      <div className="h-[100%] thin-scrollbar overflow-y-auto">
-        <div className="form mt-lis-section space-y-lis-row p-lis-section pr-lis-row">
-          <FormElements />
-        </div>
+    <ScrollButtonsLayout className="observation-layout" buttons={<Buttons setAction={setAction} />}>
+      <div className="space-y-3 p-3">
+        <FormElements />
       </div>
     </ScrollButtonsLayout>
   );

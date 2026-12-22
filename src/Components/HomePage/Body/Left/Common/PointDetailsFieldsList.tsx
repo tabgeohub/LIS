@@ -26,8 +26,8 @@ export default function PointDetailsFieldsList({
     <dl className="space-y-2">
       {POINT_DETAIL_FIELDS.map((field) => (
         <div key={field}>
-          <dt className="text-xs font-medium text-shell-caption">{field}</dt>
-          <dd className="text-sm text-shell-text">{point?.[field]}</dd>
+          <dt className="text-sm font-medium text-shell-label">{field}</dt>
+          <dd className="break-words text-sm text-shell-text">{point?.[field]}</dd>
         </div>
       ))}
     </dl>

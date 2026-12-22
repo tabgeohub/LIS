@@ -1,6 +1,7 @@
 import { FaMapPin } from "react-icons/fa";
 import type { GeometryPointRow } from "./helpers/pointTypes";
 import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
+import { FiChevronRight } from "react-icons/fi";
 
 export default function EditGeometryPointsList({
   points,
@@ -19,8 +20,8 @@ export default function EditGeometryPointsList({
 
   if (points.length === 0) {
     return (
-      <div className="overflow-y-auto flex-1 thin-scrollbar pb-24 px-1">
-        <p className="text-[12px] text-gray-500 py-4">
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-3">
+        <p className="rounded-lg border border-border bg-white p-4 text-sm text-shell-label">
           Deze geometrie heeft geen punten.
         </p>
       </div>
@@ -28,12 +29,9 @@ export default function EditGeometryPointsList({
   }
 
   return (
-    <div className="overflow-y-auto flex-1 thin-scrollbar pb-24 px-1">
-      <div className="mb-3 pb-2 border-b border-gray-200">
-        <p className="text-[13px] font-semibold text-gray-800">Punten</p>
-      </div>
-
-      <ul className="divide-y divide-gray-100 border border-gray-100 rounded-md">
+    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
+      <h3 className="mb-3 text-sm font-semibold text-shell-text">Punten</h3>
+      <ul className="space-y-2">
         {points.map((p, index) => (
           <li key={p.id}>
             <button
@@ -41,14 +39,14 @@ export default function EditGeometryPointsList({
               onClick={() => onEditPoint(p.id)}
               onMouseEnter={() => onVertexHover?.(p.id)}
               onMouseLeave={() => onVertexHover?.(null)}
-              className="flex w-full items-start gap-2 px-2 py-2.5 text-left transition-colors hover:bg-primary-muted"
+              className="flight-plan-card flex w-full items-center gap-3 p-3 text-left hover:border-primary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
-              <FaMapPin className="size-4 text-primary mt-0.5 shrink-0" />
+              <span className="grid size-9 shrink-0 place-items-center rounded-md bg-blue-50 text-primary"><FaMapPin className="size-5" aria-hidden /></span>
               <div className="min-w-0 flex-1">
-                <p className="text-[12px] font-medium text-gray-800 truncate">
+                <p className="break-words text-sm font-semibold text-shell-text">
                   {p.omschrijving?.trim() || `Punt ${index + 1}`}
                 </p>
-                <p className="text-[10px] text-gray-500 font-mono">
+                <p className="mt-1 break-words text-sm text-shell-label">
                   ID {p.id}
                   {typeof p.latitude === "number" &&
                     typeof p.longitude === "number" &&
@@ -61,9 +59,8 @@ export default function EditGeometryPointsList({
                     )}
                 </p>
               </div>
-              <span className="text-[11px] text-blue-600 shrink-0 underline">
-                Bewerken
-              </span>
+              <span className="shrink-0 text-sm text-primary">Bewerken</span>
+              <FiChevronRight className="size-4 shrink-0 text-shell-caption" aria-hidden />
             </button>
           </li>
         ))}

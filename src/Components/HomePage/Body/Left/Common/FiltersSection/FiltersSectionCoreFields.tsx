@@ -4,6 +4,7 @@ import { FilterInput } from "./FilterInput";
 import FilterSelect from "./FilterSelect";
 import { useContent } from "hooks/useContent";
 import { mapRegiosForUserRole } from "./mapRegiosForUserRole";
+import { FilterCard } from "Components/Common/FilterPanelChrome";
 
 export function FiltersSectionCoreFields(props: { userRole: string }) {
   const activities = useConstSelectOptions("activiteiten");
@@ -12,7 +13,7 @@ export function FiltersSectionCoreFields(props: { userRole: string }) {
   const c = useContent().layout.filterSection;
   const f = useFilterState();
   return (
-    <div className="space-y-lis-section">
+    <FilterCard>
       <FilterInput
         label={c.naamAandachtspunt}
         value={f.naamAandachtspunt}
@@ -36,6 +37,6 @@ export function FiltersSectionCoreFields(props: { userRole: string }) {
         setValue={f.setOrganisatie}
         options={organizations}
       />
-    </div>
+    </FilterCard>
   );
 }

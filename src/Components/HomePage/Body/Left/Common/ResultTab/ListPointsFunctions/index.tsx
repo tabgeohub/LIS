@@ -18,6 +18,7 @@ import { TbBorderOuter, TbLayersLinked } from "react-icons/tb";
 import { MdDeleteOutline } from "react-icons/md";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import ResultActionsList from "../../ResultActionsList";
 import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
 import {
   downloadCsvFromRows,
@@ -131,190 +132,22 @@ export default function ListPointFunctions({
 
   const content = useContent();
 
+  const labels = content.layout.searchResult.listPointFunctions;
+
   return (
-    <div className="bg-white max-w-[250px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-50">
-      <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
-        onClick={addPoint}
-      >
-        <IoMdAdd className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.addPoints.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.addPoints.subtitle}{" "}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
-        onClick={tableView}
-      >
-        <ImTable2 className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.tableView.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.tableView.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
-        <FaListAlt className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.zoomAll.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.zoomAll.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
-        onClick={selectAll}
-      >
-        <PiSelectionForegroundThin className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.selectAll.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.selectAll.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
-        onClick={() => setFase("buffer")}
-      >
-        <TbBorderOuter className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.bufferOptions.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {
-              content.layout.searchResult.listPointFunctions.bufferOptions
-                .subtitle
-            }
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
-        onClick={exportCsv}
-      >
-        <BsFiletypeCsv className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.exportCsv.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.exportCsv.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
-        onClick={exportXlsx}
-      >
-        <BsFiletypeXlsx className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.exportXlsx.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.exportXlsx.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted"
-        onClick={exportShp}
-      >
-        <BsFiletypeJson className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.exportShp.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.exportShp.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
-        <FaFolderOpen className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.openSaved.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {content.layout.searchResult.listPointFunctions.openSaved.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
-        <FaSave className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {content.layout.searchResult.listPointFunctions.saveResults.title}
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {
-              content.layout.searchResult.listPointFunctions.saveResults
-                .subtitle
-            }
-          </p>
-        </div>
-      </div>
-
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
-        <TbLayersLinked className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {
-              content.layout.searchResult.listPointFunctions.combineResults
-                .title
-            }
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {
-              content.layout.searchResult.listPointFunctions.combineResults
-                .subtitle
-            }
-          </p>
-        </div>
-      </div>
-
-      <div className="flex gap-x-4 px-2 border-[1px] py-2 hover:bg-primary-muted">
-        <MdDeleteOutline className="text-2xl text-primary mt-1" />
-        <div className="">
-          <p className="text-[14px] font-semibold text-gray-800">
-            {
-              content.layout.searchResult.listPointFunctions.removeFromResults
-                .title
-            }
-          </p>
-          <p className="text-[12px] text-gray-500">
-            {
-              content.layout.searchResult.listPointFunctions.removeFromResults
-                .subtitle
-            }
-          </p>
-        </div>
-      </div>
-    </div>
+    <ResultActionsList actions={[
+      { key: "add", icon: <IoMdAdd />, title: labels.addPoints.title, description: labels.addPoints.subtitle, onClick: addPoint },
+      { key: "table", icon: <ImTable2 />, title: labels.tableView.title, description: labels.tableView.subtitle, onClick: tableView },
+      { key: "zoom", icon: <FaListAlt />, title: labels.zoomAll.title, description: labels.zoomAll.subtitle },
+      { key: "select", icon: <PiSelectionForegroundThin />, title: labels.selectAll.title, description: labels.selectAll.subtitle, onClick: selectAll },
+      { key: "buffer", icon: <TbBorderOuter />, title: labels.bufferOptions.title, description: labels.bufferOptions.subtitle, onClick: () => setFase("buffer") },
+      { key: "csv", icon: <BsFiletypeCsv />, title: labels.exportCsv.title, description: labels.exportCsv.subtitle, onClick: exportCsv },
+      { key: "xlsx", icon: <BsFiletypeXlsx />, title: labels.exportXlsx.title, description: labels.exportXlsx.subtitle, onClick: exportXlsx },
+      { key: "shp", icon: <BsFiletypeJson />, title: labels.exportShp.title, description: labels.exportShp.subtitle, onClick: exportShp },
+      { key: "open", icon: <FaFolderOpen />, title: labels.openSaved.title, description: labels.openSaved.subtitle },
+      { key: "save", icon: <FaSave />, title: labels.saveResults.title, description: labels.saveResults.subtitle },
+      { key: "combine", icon: <TbLayersLinked />, title: labels.combineResults.title, description: labels.combineResults.subtitle },
+      { key: "remove", icon: <MdDeleteOutline />, title: labels.removeFromResults.title, description: labels.removeFromResults.subtitle },
+    ]} />
   );
 }

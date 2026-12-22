@@ -7,6 +7,13 @@ import Buttons from "./Buttons";
 import useLogAction from "hooks/useLogAction";
 import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import FlightPlanListShell from "Components/Common/FlightPlanListShell";
+import { AddToPlanPlanLoadState } from "../AddToPlanPlanLoadState";
+import { AddToPlanSuccessCard } from "../AddToPlanSuccessCard";
+import {
+  addToPlanBodyClass,
+  addToPlanListShellClass,
+} from "../addToPlanChrome";
+import { filterPlansWithoutPoint } from "../addToPlanDisplay";
 
 export default function StepNo({
   setStep,
@@ -18,29 +25,43 @@ export default function StepNo({
   const [selectedPlan, setSelectedPlan] = useState<FlightPlanType | null>(null);
   const { clickedPoint } = usePopUpState();
   const { user } = useAuth();
-  const { data: prepreparedFlightPlans } = usePrepreparedFlightPlans({
+  const {
+    data: prepreparedFlightPlans,
+    isPending,
+    isError,
+    refetch,
+  } = usePrepreparedFlightPlans({
     regioId: user.role,
     userId: user.user_id,
   });
   usePanelHelp(subStep === 1 ? "Selecteer een vluchtplan" : null);
 
-  if (!prepreparedFlightPlans) return null;
+  if (isPending || isError || !prepreparedFlightPlans) {
+    return (
+      <AddToPlanPlanLoadState
+        isError={isError}
+        onRetry={() => {
+          void refetch();
+        }}
+      />
+    );
+  }
 
-  const filteredPlans = prepreparedFlightPlans.filter(
-    (plan) => !plan.points.flatMap((p) => p.id).includes(clickedPoint.id)
+  const filteredPlans = filterPlansWithoutPoint(
+    prepreparedFlightPlans,
+    clickedPoint.id
   );
 
   if (subStep === 2) {
     return (
-      <div className="p-3 text-sm text-slate-700">
-        Aandachtspunt(en) is/zijn toegevoegd aan vluchtplan &apos;
-        {clickedPoint.omschrijving}&apos;.
+      <div className={addToPlanBodyClass}>
+        <AddToPlanSuccessCard plan={selectedPlan} />
       </div>
     );
   }
 
   return (
-    <div className="h-[55vh]">
+    <div className={`flex min-h-0 flex-1 flex-col ${addToPlanListShellClass}`}>
       <FlightPlanListShell
         plans={filteredPlans}
         selectedPlanId={selectedPlan?.id}

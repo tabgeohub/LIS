@@ -24,12 +24,14 @@ export default function ViewPlan({
   }
 
   return (
-    <ViewPlanSteps
-      step={step}
-      vluchtnummer={vluchtnummer}
-      setVluchtnummer={setVluchtnummer}
-      handleCancel={handleCancel}
-      refetch={refetch}
-    />
+    <div className="h-full min-h-0">
+      <ViewPlanSteps
+        step={step}
+        vluchtnummer={vluchtnummer}
+        setVluchtnummer={setVluchtnummer}
+        handleCancel={handleCancel}
+        refetch={refetch}
+      />
+    </div>
   );
 }

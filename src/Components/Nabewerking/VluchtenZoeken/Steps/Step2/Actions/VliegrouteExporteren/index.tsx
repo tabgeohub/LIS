@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
+import FlightPlanSummary from "Components/Common/FlightPlanSummary";
+import { FiCheckCircle, FiCopy, FiDownload, FiMap } from "react-icons/fi";
 import {
   buildFlightPathZipBlob,
   uploadFlightPathZip,
@@ -35,6 +37,7 @@ export default function VliegrouteExporteren({
     url: string;
     filename: string;
   } | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -47,8 +50,9 @@ export default function VliegrouteExporteren({
   const content = useContent();
 
   const exportFlightPath = async (): Promise<void> => {
-    if (!canExportFlightPath(selectedPlan)) return;
+    if (exporting || !canExportFlightPath(selectedPlan)) return;
 
+    setExporting(true);
     try {
       const { blob, filename } = await buildFlightPathZipBlob(
         selectedPlan as FinishedFlightPlanType
@@ -60,121 +64,99 @@ export default function VliegrouteExporteren({
         content.nabewerking.vluchtenZoeken.step2.exportFlightPath.toasts
           .uploadFailed
       );
+    } finally {
+      setExporting(false);
     }
   };
 
-  const handleCopyLink = () => {
+  const handleCopyLink = async () => {
     if (downloadInfo?.url) {
-      navigator.clipboard.writeText(downloadInfo.url);
-      toast.success(
-        content.nabewerking.vluchtenZoeken.step2.exportFlightPath.toasts
-          .copySuccess
-      );
+      try {
+        await navigator.clipboard.writeText(downloadInfo.url);
+        toast.success(exportText.toasts.copySuccess);
+      } catch {
+        toast.error("Het kopiëren van de link is mislukt.");
+      }
     }
+  };
+
+  const exportText = content.nabewerking.vluchtenZoeken.step2.exportFlightPath;
+  const hasPath = Boolean(selectedPlan?.path?.length);
+  const goBack = () => {
+    setAction("none");
+    logAction({
+      message: "User clicked 'Previous' button",
+      step: "Second step - Export flight path",
+    });
   };
 
   return (
-    <div>
-      {!downloadInfo && (
-        <>
-          <div className="text-sm text-gray-500">
-            {content.nabewerking.vluchtenZoeken.step2.exportFlightPath.readyText.replace(
-              "{vluchtnummer}",
-              String(selectedPlan?.vluchtnummer)
-            )}
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="thin-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+        {selectedPlan && (
+          <div className="flight-plan-card p-3">
+            <FlightPlanSummary plan={{ ...selectedPlan, omschrijving: "", hoofdthema: "", aanvullende: "" }} />
           </div>
-
-          <div className="mt-6 flex justify-end gap-x-2">
+        )}
+        <section className="rounded-lg border border-border bg-white p-3">
+          <div className="flex items-start gap-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-primary">
+              {downloadInfo ? <FiCheckCircle className="size-5" aria-hidden /> : <FiMap className="size-5" aria-hidden />}
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm font-semibold text-shell-text">{exportText.buttons.export}</h3>
+              <p className="mt-1 break-words text-sm text-shell-label" role="status">
+                {exporting
+                  ? "Bezig met exporteren..."
+                  : downloadInfo
+                    ? exportText.readyText.replace("{vluchtnummer}", selectedPlan?.vluchtnummer ?? "") + " " + exportText.afterUploadInstruction
+                    : hasPath
+                      ? "Exporteer de gevlogen route als ZIP-bestand."
+                      : exportText.errors.noPath}
+              </p>
+            </div>
+          </div>
+          {downloadInfo && (
+            <div className="mt-4 flex flex-col gap-2">
+              <a href={downloadInfo.url} download={downloadInfo.filename}
+                className="primary-button min-h-11 gap-2 text-center no-underline">
+                <FiDownload className="size-5 shrink-0" aria-hidden />
+                <span className="break-words">{exportText.downloadLinkText}</span>
+              </a>
             <button
               type="button"
               onClick={() => {
-                setAction("none");
-
-                logAction({
-                  message: "User clicked 'Previous' button",
-                  step: "Second step - Export flight path",
-                });
-              }}
-              className="secondary-button"
-            >
-              {content.common.vorige}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                exportFlightPath();
-
-                logAction({
-                  message: "User clicked 'Export flight path' button",
-                  step: "Second step - Export flight path",
-                });
-              }}
-              className="primary-button"
-            >
-              {
-                content.nabewerking.vluchtenZoeken.step2.exportFlightPath
-                  .buttons.export
-              }
-            </button>
-          </div>
-        </>
-      )}
-
-      {downloadInfo && (
-        <div className="text-sm text-gray-500">
-          <div>
-            {
-              content.nabewerking.vluchtenZoeken.step2.exportFlightPath
-                .afterUploadInstruction
-            }
-          </div>
-          <a
-            href={downloadInfo.url}
-            download={downloadInfo.filename}
-            className="primary-button mt-lis-section inline-flex text-[12px] no-underline"
-          >
-            {
-              content.nabewerking.vluchtenZoeken.step2.exportFlightPath
-                .downloadLinkText
-            }
-          </a>
-
-          <div className="mt-lis-row flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row">
-            <button
-              type="button"
-              onClick={() => {
-                handleCopyLink();
+                void handleCopyLink();
 
                 logAction({
                   message: "User clicked 'Copy link' button",
                   step: "Second step - Export flight path",
                 });
               }}
-              className="secondary-button"
+              className="secondary-button min-h-11 gap-2"
             >
-              {
-                content.nabewerking.vluchtenZoeken.step2.exportFlightPath
-                  .buttons.copyLink
-              }
+              <FiCopy className="size-5 shrink-0" aria-hidden />
+              {exportText.buttons.copyLink}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAction("none");
-
-                logAction({
-                  message: "User clicked 'Previous' button",
-                  step: "Second step - Export flight path",
-                });
-              }}
-              className="quiet-button"
-            >
-              {content.common.vorige}
-            </button>
-          </div>
-        </div>
-      )}
+            </div>
+          )}
+        </section>
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border bg-white p-3">
+        <button type="button" onClick={goBack} className="secondary-button">
+          {content.common.vorige}
+        </button>
+        {!downloadInfo && (
+          <button type="button" disabled={!hasPath || exporting} aria-busy={exporting}
+            className="primary-button gap-2" onClick={() => {
+              void exportFlightPath();
+              logAction({ message: "User clicked 'Export flight path' button", step: "Second step - Export flight path" });
+            }}>
+            <FiDownload className="size-5 shrink-0" aria-hidden />
+            {exportText.buttons.export}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

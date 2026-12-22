@@ -8,7 +8,7 @@ export default function DuplicateFlightPlan({
   refetch: () => void;
 }) {
   return (
-    <div>
+    <div className="h-full min-h-0">
       <Step2 refetch={refetch} handleCancel={handleCancel} />
     </div>
   );

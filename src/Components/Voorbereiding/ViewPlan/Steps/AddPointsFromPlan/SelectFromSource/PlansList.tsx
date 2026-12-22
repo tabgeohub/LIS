@@ -48,7 +48,7 @@ export default function PlansList({
             onChange={(e) => setFilter(e.target.value)}
           />
         </label>
-        <p role="status" className="mt-1.5 text-right text-xs text-slate-500">
+        <p role="status" className="mt-1.5 text-right text-sm leading-[22px] tabular-nums text-shell-label">
           {visible.length} {visible.length === 1 ? "resultaat" : "resultaten"}
         </p>
       </div>

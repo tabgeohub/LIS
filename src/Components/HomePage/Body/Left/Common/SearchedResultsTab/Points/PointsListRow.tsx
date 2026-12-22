@@ -12,7 +12,7 @@ export function PointsListRow(props: {
   onGoTo: () => void;
   onToggleStar: (e: React.MouseEvent) => void;
   onOpenDetails: () => void;
-  onOpenMore: (e: React.MouseEvent<SVGElement>) => void;
+  onOpenMore: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onEdit: () => void;
   onDelete: () => void;
   onViewPlans: () => void;
@@ -20,31 +20,26 @@ export function PointsListRow(props: {
 }) {
   return (
     <div
-      className="px-4 py-1 border-b hover:bg-neutral-100"
+      className="flight-plan-card flex-col gap-2 p-3"
       onMouseEnter={props.onHover}
       onMouseLeave={props.onLeave}
       onClick={props.onGoTo}
     >
-      <div className="flex items-center justify-between">
-        <div className="relative flex items-center gap-2 text-sm font-medium text-gray-800">
-          <FaStar
-            className={`cursor-pointer ${
+      <div className="flex w-full min-w-0 items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-shell-text">
+          <button type="button" aria-label={props.isStarred ? "Selectie opheffen" : "Selecteren"} aria-pressed={props.isStarred} onClick={props.onToggleStar}
+            className="grid size-9 shrink-0 place-items-center rounded-control hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <FaStar aria-hidden
+            className={`size-5 ${
               props.isStarred ? "text-blue-500" : "text-gray-400"
             }`}
-            onClick={props.onToggleStar}
           />
-          <span>{props.point.omschrijving}</span>
+          </button>
+          <span className="break-words">{props.point.omschrijving}</span>
         </div>
-        <div className="relative flex gap-x-2 my-auto">
-          <IoIosArrowForward
-            className="text-gray-500 my-auto"
-            onClick={props.onOpenDetails}
-          />
-          <span className="text-gray-500 my-auto text-xl font-bold">|</span>
-          <TfiMoreAlt
-            className="text-gray-500 my-auto"
-            onClick={props.onOpenMore}
-          />
+        <div className="flex shrink-0 items-center gap-1 text-shell-label">
+          <button type="button" aria-label="Details bekijken" onClick={props.onOpenDetails} className="grid size-9 place-items-center rounded-control hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><IoIosArrowForward aria-hidden /></button>
+          <button type="button" aria-label="Meer acties" onClick={props.onOpenMore} className="grid size-9 place-items-center rounded-control hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><TfiMoreAlt aria-hidden /></button>
         </div>
       </div>
       <PointsRowActionLinks

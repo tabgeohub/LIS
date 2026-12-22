@@ -28,7 +28,7 @@ export function useFotoPanelModel(input: {
     ui,
     validAttachments: filterValidAttachments({
       attachments: input.attachmentPoint?.attachments,
-    }),
+    }).sort((a, b) => a.taken_at - b.taken_at),
     mapView,
     redGraphicsLayer,
     input,

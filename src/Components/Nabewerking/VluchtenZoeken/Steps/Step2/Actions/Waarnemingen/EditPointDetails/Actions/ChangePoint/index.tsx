@@ -11,6 +11,17 @@ import Filter from "./Filter";
 import { useUpdateData } from "api-hooks/mutations";
 import LoadingBars from "Components/Common/LoadingBars";
 import useLogAction from "hooks/useLogAction";
+import {
+  canSubmitReplacement,
+  filterReplacementCandidates,
+  keepReplacementSelection,
+  replacementEmptyMessage,
+} from "./changePointPicker";
+import {
+  changePointEmptyClass,
+  changePointListClass,
+  changePointShellClass,
+} from "./changePointChrome";
 
 export default function ChangePoint({
   setAction,
@@ -21,6 +32,9 @@ export default function ChangePoint({
 
   const [filterTerm, setFilterTerm] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
+  const [mapFilteredPoints, setMapFilteredPoints] = useState<
+    EnrichedPointType[] | null
+  >(null);
 
   const { selectedPoint } = useFinishedPlansState();
 
@@ -35,9 +49,19 @@ export default function ChangePoint({
   }, []);
 
   const { update, loading } = useUpdateData(`/points/${selectedPoint?.id}`);
+  const candidatePoints = mapFilteredPoints ?? points;
+  const visiblePoints = filterReplacementCandidates(candidatePoints, filterTerm);
+  const emptyMessage = replacementEmptyMessage({
+    candidateCount: candidatePoints.length,
+    matchCount: visiblePoints.length,
+  });
+  const canSubmit = canSubmitReplacement({
+    selectedId: newSelectedPoint?.id,
+    loading,
+  });
 
   function handleSubmit() {
-    if (!newSelectedPoint || !selectedPoint) return;
+    if (!newSelectedPoint || !selectedPoint || loading) return;
 
     const newUpdatedPoint = {
       omschrijving: newSelectedPoint.omschrijving,
@@ -56,12 +80,15 @@ export default function ChangePoint({
       id: selectedPoint.id,
     };
 
-    update({ data: newUpdatedPoint, onSuccess: (responseData) => {
-      if (!responseData.result) return;
+    update({
+      data: newUpdatedPoint,
+      onSuccess: (responseData) => {
+        if (!responseData.result) return;
 
-      resetFeatures();
-      setAction("form");
-    },});
+        resetFeatures();
+        setAction("form");
+      },
+    });
 
     logAction({
       message: "User clicked 'Submit' button to change point",
@@ -72,46 +99,60 @@ export default function ChangePoint({
     });
   }
 
+  function handleMapFilter(nextPoints: EnrichedPointType[]) {
+    setMapFilteredPoints(nextPoints);
+    setNewSelectedPoint((current) =>
+      keepReplacementSelection(current, nextPoints)
+    );
+  }
+
+  if (openFilter) {
+    return (
+      <Filter
+        setOpenFilter={setOpenFilter}
+        sourcePoints={points}
+        setFilteredPoints={handleMapFilter}
+      />
+    );
+  }
+
   return (
-    <>
-      {!openFilter && (
-        <div className="h-[62vh] overflow-hidden relative">
-          <Header setFilterTerm={setFilterTerm} />
+    <div className={changePointShellClass}>
+      <Header
+        filterTerm={filterTerm}
+        setFilterTerm={setFilterTerm}
+        onOpenFilter={() => setOpenFilter(true)}
+        pointCount={candidatePoints.length}
+      />
 
-          <div className="h-[45vh] overflow-y-auto divide-y-2 thin-scrollbar">
-            {points
-              .filter((point) =>
-                point.omschrijving
-                  .toLowerCase()
-                  .includes(filterTerm.toLowerCase())
-              )
-              .map((point) => (
-                <div>
-                  <SinglePoint
-                    selectedPoint={newSelectedPoint!}
-                    setSelectedPoint={setNewSelectedPoint}
-                    point={point}
-                    key={point.id}
-                  />
-                </div>
-              ))}
-          </div>
+      <div className={changePointListClass}>
+        {emptyMessage ? (
+          <p className={changePointEmptyClass} role="status">
+            {emptyMessage}
+          </p>
+        ) : (
+          visiblePoints.map((point) => (
+            <SinglePoint
+              selectedPoint={newSelectedPoint}
+              setSelectedPoint={setNewSelectedPoint}
+              point={point}
+              key={point.id}
+            />
+          ))
+        )}
+      </div>
 
-          <Buttons
-            setOpenFilter={setOpenFilter}
-            setAction={setAction}
-            handleSubmit={handleSubmit}
-          />
+      <Buttons
+        setAction={setAction}
+        handleSubmit={handleSubmit}
+        canSubmit={canSubmit}
+      />
 
-          {loading && (
-            <div className="absolute top-0 left-0 w-full h-full bg-gray-500/20 bg-opacity-50 z-10">
-              <LoadingBars />
-            </div>
-          )}
+      {loading && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-gray-500/20">
+          <LoadingBars />
         </div>
       )}
-
-      {openFilter && <Filter />}
-    </>
+    </div>
   );
 }

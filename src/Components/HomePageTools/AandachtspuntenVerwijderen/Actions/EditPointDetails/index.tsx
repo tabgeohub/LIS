@@ -17,16 +17,14 @@ export default function EditPointDetails() {
   }, [state.selectedPoint]);
 
   return (
-    <div className="p-1">
-      <div className="mt-2 relative">
-        {step === 1 && <Step1 setStep={setStep} />}
-        {step === 2 && (
-          <>
-            <EditPointDetailsHeader title="Aandachtspunt" />
-            <Step2 setStep={setStep} />
-          </>
-        )}
-      </div>
+    <div className="flex h-full min-h-0 flex-col bg-white">
+      {step === 1 && <Step1 setStep={setStep} />}
+      {step === 2 && (
+        <div className="flex min-h-0 flex-1 flex-col">
+          <EditPointDetailsHeader title="Aandachtspunt" />
+          <Step2 setStep={setStep} />
+        </div>
+      )}
     </div>
   );
 }

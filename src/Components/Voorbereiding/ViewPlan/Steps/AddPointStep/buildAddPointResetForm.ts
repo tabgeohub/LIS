@@ -8,6 +8,7 @@ export function buildAddPointResetForm(s: Stores) {
     resetAddPointFormState({
       graphicsLayer: s.map.graphicsLayer,
       graphicsLayerHover: s.map.graphicsLayerHover,
+      redGraphicsLayer: s.map.redGraphicsLayer,
       setOpenTable: s.setOpenTable,
       setOpenFilter: s.setOpenFilter,
       setAddPointStep: s.setAddPointStep,

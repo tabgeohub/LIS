@@ -1,5 +1,3 @@
-import { InputCompNum } from "Components/Common/FormComponents/InputCompNum";
-import SelectComp from "Components/Common/FormComponents/SelectComp";
 import type { EditPointStep2Sub2Props } from "Components/Common/EditPoint/editPointStep2Sub2Props";
 import { useContent } from "hooks/useContent";
 import useLogAction from "hooks/useLogAction";
@@ -42,6 +40,12 @@ export default function Step2Sub2({
     latitude,
     longitude,
     patchCoords: (patch) => {
+      if (
+        (patch.rdX === undefined || Object.is(patch.rdX, xcoordinaat_rd)) &&
+        (patch.rdY === undefined || Object.is(patch.rdY, ycoordinaat_rd)) &&
+        (patch.latitude === undefined || Object.is(patch.latitude, latitude)) &&
+        (patch.longitude === undefined || Object.is(patch.longitude, longitude))
+      ) return;
       applyDeletePointCoordinatePatch({ coordinateSystem, patch });
 
       logAction({
@@ -60,56 +64,31 @@ export default function Step2Sub2({
 
   return (
     <div>
-      <div className="mt-6 space-y-3">
-        <SelectComp
-          value={coordinateSystem}
-          setValue={setCoordinateSystem}
-          label="Coördinatensysteem"
-          options={[
-            {
-              value: "RD",
-              label: "RD",
-            },
-            {
-              value: "WGS84",
-              label: "WGS84",
-            },
-          ]}
-        />
+      <div className="space-y-3 rounded-lg border border-shell-border bg-white p-3">
+        <label className="block space-y-1 text-sm font-medium text-shell-label">
+          <span>Coördinatensysteem</span>
+          <select className="inputClass !w-full !text-sm" value={coordinateSystem} onChange={(event) => setCoordinateSystem(event.target.value)}>
+            <option value="RD">RD</option>
+            <option value="WGS84">WGS84</option>
+          </select>
+        </label>
 
         {coordinateSystem === "RD" && (
           <>
-            <InputCompNum
-              label="X"
-              value={xcoordinaat_rd}
-              setValue={setXCoordinaat_rd}
-            />
-
-            <InputCompNum
-              label="Y"
-              value={ycoordinaat_rd}
-              setValue={setYCoordinaat_rd}
-            />
+            <CoordinateInput label="X" value={xcoordinaat_rd} setValue={setXCoordinaat_rd} />
+            <CoordinateInput label="Y" value={ycoordinaat_rd} setValue={setYCoordinaat_rd} />
           </>
         )}
 
         {coordinateSystem === "WGS84" && (
           <>
-            <InputCompNum
-              label="Longitude"
-              value={longitude}
-              setValue={setLongitude}
-            />
-            <InputCompNum
-              label="Latitude"
-              value={latitude}
-              setValue={setLatitude}
-            />
+            <CoordinateInput label="Longitude" value={longitude} setValue={setLongitude} />
+            <CoordinateInput label="Latitude" value={latitude} setValue={setLatitude} />
           </>
         )}
       </div>
 
-      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+      <div className="mt-4 flex flex-wrap justify-end gap-2">
         <button
           type="button"
           onClick={() => {
@@ -120,7 +99,7 @@ export default function Step2Sub2({
               step: "Edit point details - Step 2",
             });
           }}
-          className="secondary-button"
+          className="secondary-button mr-auto"
         >
           Vorige
         </button>
@@ -130,5 +109,14 @@ export default function Step2Sub2({
         </button>
       </div>
     </div>
+  );
+}
+
+function CoordinateInput({ label, value, setValue }: { label: string; value: number; setValue: (value: number) => void }) {
+  return (
+    <label className="block space-y-1 text-sm font-medium text-shell-label">
+      <span>{label}</span>
+      <input type="number" className="inputClass !w-full !text-sm" value={value || ""} onChange={(event) => setValue(Number(event.target.value))} />
+    </label>
   );
 }

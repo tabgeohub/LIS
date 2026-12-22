@@ -5,11 +5,12 @@ import { useTabState } from "hooks/zustand/ui";
 import useLogAction from "hooks/useLogAction";
 import { usePointsStore } from "hooks/features";
 import { useFetchInitialFeatures } from "hooks/features/useFetchInitialFeatures";
-import { CgClose } from "react-icons/cg";
+import { FiAlertTriangle } from "react-icons/fi";
 import { useContent } from "hooks/useContent";
 import { useUpdateData } from "api-hooks/mutations";
 import { useAuth } from "hooks/zustand/ui";
 import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay";
+import { panelCloseButtonClass, panelSectionHeaderClass, panelSectionTitleClass } from "Components/HomePage/Body/Left/Common/leftPanelStyles";
 
 export default function DeletePoint() {
   const logAction = useLogAction();
@@ -19,7 +20,7 @@ export default function DeletePoint() {
   const { setSelectedTab } = useTabState();
   const { setSelectedBottomTab } = useSelectedBottomTabState();
   const { user } = useAuth();
-  const { clickedPointId } = usePopUpState();
+  const { clickedPointId, clickedPoint } = usePopUpState();
   const { points } = usePointsStore();
   const { fetchInitialFeatures } = useFetchInitialFeatures();
   const { mapView } = useMapViewState();
@@ -51,12 +52,13 @@ export default function DeletePoint() {
   }
 
   return (
-    <div className="relative mt-2 p-1">
-      <div className="flex justify-between items-center p-1">
-        <p />
-        <p className="text-gray-400">{labels.title}</p>
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      <div className={panelSectionHeaderClass}>
+        <h4 className={panelSectionTitleClass}>{labels.title}</h4>
         <button
           type="button"
+          className={panelCloseButtonClass}
+          aria-label="Paneel sluiten"
           onClick={() => {
             closePanel();
             logAction({
@@ -65,19 +67,21 @@ export default function DeletePoint() {
             });
           }}
         >
-          <CgClose className="text-gray-400" />
+          ×
         </button>
       </div>
 
-      <div className="w-full h-[1px] bg-gray-200" />
-
-      <div>
-        <p className="text-gray-800 leading-3 text-[12px] mt-4">
-          {labels.confirm}
-        </p>
-
-        <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
-          <button type="button" onClick={handleSubmit} className="danger-button">
+      <div className="min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3">
+        <div className="flex items-start gap-3 rounded-lg border border-red-200 bg-white p-4">
+          <span className="grid size-10 shrink-0 place-items-center rounded-md bg-red-50 text-red-700"><FiAlertTriangle className="size-5" aria-hidden /></span>
+          <div className="min-w-0 space-y-1">
+            {clickedPoint.omschrijving && <p className="break-words text-sm font-semibold text-shell-text">{clickedPoint.omschrijving}</p>}
+            <p className="text-sm leading-6 text-shell-label">{labels.confirm}</p>
+          </div>
+        </div>
+      </div>
+        <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-shell-border bg-white p-3">
+          <button type="button" onClick={handleSubmit} disabled={loading} className="danger-button">
             {labels.delete}
           </button>
 
@@ -95,8 +99,6 @@ export default function DeletePoint() {
             {labels.cancel}
           </button>
         </div>
-      </div>
-
       <WizardLoadingOverlay show={loading} message={labels.loading} />
     </div>
   );

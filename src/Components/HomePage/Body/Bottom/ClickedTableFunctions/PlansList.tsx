@@ -8,6 +8,7 @@ import {
   MdDelete,
 } from "react-icons/md";
 import { useDeleteData } from "api-hooks/mutations";
+import { plansActionCardClass } from "../bottomPanelClasses";
 import MenuItem from "../common/MenuItem";
 import {
   panMapToFlightPlan,
@@ -41,7 +42,7 @@ export default function PlansList() {
   const content = useContent();
 
   return (
-    <div className="absolute top-10 right-0 z-10 bg-white rounded-md shadow-md w-80 max-h-[calc(100vh-120px)] overflow-y-auto border border-gray-300 thin-scrollbar">
+    <div className={plansActionCardClass}>
       <MenuItem
         icon={<MdListAlt className="text-2xl text-primary mt-1" />}
         title={content.bottomSection.plansList.compactView.title}

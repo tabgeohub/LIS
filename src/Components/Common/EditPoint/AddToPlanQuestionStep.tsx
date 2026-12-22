@@ -1,3 +1,12 @@
+import {
+  addToPlanBodyClass,
+  addToPlanChoiceListClass,
+  addToPlanChoiceRowClass,
+  addToPlanFooterClass,
+  addToPlanLegendClass,
+  addToPlanQuestionCardClass,
+} from "./addToPlanQuestionChrome";
+
 export default function AddToPlanQuestionStep({
   question,
   yesLabel,
@@ -27,34 +36,50 @@ export default function AddToPlanQuestionStep({
   const noId = `${radioName}-no`;
 
   return (
-    <div className="p-2">
-      {showQuestion ? <p className="text-[12px]">{question}</p> : null}
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className={addToPlanBodyClass}>
+        <fieldset className={addToPlanQuestionCardClass}>
+          {showQuestion ? (
+            <legend className={addToPlanLegendClass}>{question}</legend>
+          ) : (
+            <legend className="sr-only">{question}</legend>
+          )}
 
-      <div className="mt-4 space-y-2">
-        <div className="flex items-center gap-x-2 text-sm">
-          <input
-            onClick={() => onAnswerChange("radio1")}
-            checked={answer === "radio1"}
-            type="radio"
-            id={yesId}
-            name={radioName}
-          />
-          <label htmlFor={yesId}>{yesLabel}</label>
-        </div>
+          <div className={addToPlanChoiceListClass}>
+            <label
+              htmlFor={yesId}
+              className={addToPlanChoiceRowClass(answer === "radio1")}
+            >
+              <input
+                onChange={() => onAnswerChange("radio1")}
+                checked={answer === "radio1"}
+                type="radio"
+                id={yesId}
+                name={radioName}
+                className="size-4 accent-primary"
+              />
+              {yesLabel}
+            </label>
 
-        <div className="flex items-center gap-x-2 text-sm">
-          <input
-            onClick={() => onAnswerChange("radio2")}
-            checked={answer === "radio2"}
-            type="radio"
-            id={noId}
-            name={radioName}
-          />
-          <label htmlFor={noId}>{noLabel}</label>
-        </div>
+            <label
+              htmlFor={noId}
+              className={addToPlanChoiceRowClass(answer === "radio2")}
+            >
+              <input
+                onChange={() => onAnswerChange("radio2")}
+                checked={answer === "radio2"}
+                type="radio"
+                id={noId}
+                name={radioName}
+                className="size-4 accent-primary"
+              />
+              {noLabel}
+            </label>
+          </div>
+        </fieldset>
       </div>
 
-      <div className="flex justify-end gap-x-1 text-[12px] mt-6">
+      <div className={addToPlanFooterClass}>
         <button type="button" onClick={onNext} className="primary-button">
           {nextLabel}
         </button>

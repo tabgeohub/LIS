@@ -14,36 +14,36 @@ export default function FlightPlansListCheckbox() {
   }
 
   return (
-    <div className="h-full overflow-auto">
-      <div className="flex gap-x-2 pl-2 pt-2">
+    <div className="flex h-full min-h-0 flex-col bg-shell-ribbon">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-shell-border bg-white px-3 py-2">
         <button
           type="button"
-          className="text-primary text-xs font-semibold"
+          className="rounded text-sm font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           onClick={() => state.setSelectedPlanIds(state.plans.map((plan) => plan.id))}
         >
           Selecteer alle
         </button>
-        <span className="text-gray-500 text-xs font-semibold">|</span>
+        <span className="text-shell-border" aria-hidden="true">|</span>
         <button
           type="button"
-          className="text-primary text-xs font-semibold"
+          className="rounded text-sm font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           onClick={() => state.setSelectedPlanIds([])}
         >
           Deselecteer alle
         </button>
       </div>
-      <div className="flight-plan-list mt-1">
+      <div className="flight-plan-list min-h-0 flex-1 overflow-y-auto p-3">
         {state.plans.map((plan) => (
           <label
             key={plan.id}
             data-selected={selectedIds.has(plan.id)}
-            className="flight-plan-card cursor-pointer gap-2 p-3"
+            className="flight-plan-card cursor-pointer gap-3 p-3 transition-colors hover:border-primary focus-within:ring-2 focus-within:ring-primary/40"
           >
             <input
               type="checkbox"
               checked={selectedIds.has(plan.id)}
               onChange={() => state.togglePlan(plan.id)}
-              className="mt-1.5 shrink-0 accent-primary"
+              className="mt-1.5 size-4 shrink-0 accent-primary"
             />
             <FlightPlanSummary
               plan={plan}
@@ -58,8 +58,8 @@ export default function FlightPlansListCheckbox() {
 
 function StatusMessage({ text }: { text: string }) {
   return (
-    <div className="h-full overflow-auto">
-      <p className="px-2 py-2 text-[12px] text-text-muted">{text}</p>
+    <div className="h-full overflow-auto bg-shell-ribbon p-3">
+      <p role="status" className="rounded-lg border border-shell-border bg-white p-4 text-sm text-shell-label">{text}</p>
     </div>
   );
 }

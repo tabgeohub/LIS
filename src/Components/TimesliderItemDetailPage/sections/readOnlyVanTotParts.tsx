@@ -37,7 +37,7 @@ export function ReadOnlyRangeTrack() {
 export function ReadOnlyVanPill({ label }: { label: string }) {
   return (
     <div className="flex overflow-hidden rounded-lg shadow-sm ring-1 ring-gray-200/90">
-      <div className="flex items-center bg-gray-500 px-2.5 py-1.5 text-[11px] font-bold uppercase leading-none tracking-wide text-white">
+      <div className="flex items-center bg-shell-ribbon px-2.5 py-1.5 text-sm font-medium leading-none text-shell-label">
         VAN
       </div>
       <div className="flex min-w-[5.75rem] items-center justify-center bg-white px-3 py-1.5 text-sm font-normal tabular-nums text-gray-900">
@@ -53,7 +53,7 @@ export function ReadOnlyTotPill({ label }: { label: string }) {
       <div className="flex min-w-[5.75rem] items-center justify-center bg-white px-3 py-1.5 text-sm font-normal tabular-nums text-gray-900">
         {label}
       </div>
-      <div className="flex items-center bg-gray-500 px-2.5 py-1.5 text-[11px] font-bold uppercase leading-none tracking-wide text-white">
+      <div className="flex items-center bg-shell-ribbon px-2.5 py-1.5 text-sm font-medium leading-none text-shell-label">
         TOT
       </div>
     </div>

@@ -11,15 +11,16 @@ export default function Wgs84Fields({
 }) {
   return (
     <div className="pt-1 border-t border-gray-100">
-      <p className="text-[11px] font-medium text-gray-600 mb-2">
+      <p className="mb-2 text-sm font-medium text-shell-label">
         WGS84 (breedte / lengte)
       </p>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2">
         <div>
-          <label className="block text-[10px] text-gray-500 mb-0.5">
+          <label htmlFor="geometry-point-latitude" className="mb-1 block text-sm text-shell-label">
             Breedtegraad
           </label>
           <input
+            id="geometry-point-latitude"
             type="text"
             inputMode="decimal"
             value={form.latitude}
@@ -41,14 +42,15 @@ export default function Wgs84Fields({
 
               patch({ latitude: nextLatitude });
             }}
-            className="inputClass w-full !p-1.5 text-[12px]"
+            className="inputClass w-full"
           />
         </div>
         <div>
-          <label className="block text-[10px] text-gray-500 mb-0.5">
+          <label htmlFor="geometry-point-longitude" className="mb-1 block text-sm text-shell-label">
             Lengtegraad
           </label>
           <input
+            id="geometry-point-longitude"
             type="text"
             inputMode="decimal"
             value={form.longitude}
@@ -70,7 +72,7 @@ export default function Wgs84Fields({
 
               patch({ longitude: nextLongitude });
             }}
-            className="inputClass w-full !p-1.5 text-[12px]"
+            className="inputClass w-full"
           />
         </div>
       </div>

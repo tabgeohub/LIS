@@ -1,6 +1,7 @@
 import { useOpenTable } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
 import { useGetFlightTimesDistance } from "Components/HomePage/hooks/map/useGetFlightTimesDistance";
+import { detailLabelClass } from "../../bottomPanelClasses";
 
 type DetailFieldProps = {
   label: string;
@@ -10,7 +11,7 @@ type DetailFieldProps = {
 function DetailField({ label, value }: DetailFieldProps) {
   return (
     <div className="mb-2">
-      <div className="text-xs text-gray-500">{label}</div>
+      <div className={detailLabelClass}>{label}</div>
       <div className="text-sm font-medium">{value ?? "-"}</div>
     </div>
   );

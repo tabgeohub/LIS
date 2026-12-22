@@ -1,4 +1,3 @@
-import InputComp from "Components/Common/FormComponents/InputComp";
 import { useFinishedPlansState } from "Components/Nabewerking/VluchtenZoeken/useFinishedPlansState";
 import { useEffect, useState } from "react";
 import Buttons from "../Buttons";
@@ -11,7 +10,10 @@ import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import { toast } from "react-hot-toast";
 import { applyGeometryCommentUpdate } from "./applyGeometryCommentUpdate";
 import type { EditObservationFormProps } from "../../../common/editObservationFormProps";
-import { ObservationDetailFields } from "../../../common/ObservationDetailFields";
+import {
+  ObservationDetailFields,
+  ObservationReadOnlyField,
+} from "../../../common/ObservationDetailFields";
 import { formatFinishedAtDisplay } from "../../../common/formatFinishedAtDisplay";
 
 export default function Form({
@@ -79,6 +81,7 @@ export default function Form({
 
   return (
     <ScrollButtonsLayout
+      className="observation-layout"
       buttons={
         <Buttons
           handleUpdate={handleUpdate}
@@ -102,14 +105,12 @@ export default function Form({
         showSpoed={Boolean(currentPoint?.spoed)}
         spoedEmail={currentPoint?.spoedemail}
         leadingFields={
-          <InputComp
+          <ObservationReadOnlyField
+            label="Geometrie naam"
             value={
               selectedGeometry.geometry_omschrijving ||
               `Geometrie ${selectedGeometry.id}`
             }
-            label="Geometrie naam"
-            setValue={() => {}}
-            disabled
           />
         }
       />

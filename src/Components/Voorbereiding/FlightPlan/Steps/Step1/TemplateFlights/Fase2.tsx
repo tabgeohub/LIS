@@ -29,7 +29,7 @@ export default function Fase2({
       buttons={
         <button
           type="button"
-          className="secondary-button"
+          className="secondary-button mr-auto"
           onClick={() => setFase(1)}
         >
           {content.common.vorige}

@@ -1,8 +1,13 @@
 import DeletePoint from "../DeletePoint";
 import { FinishedPointType } from "Types/finished_plans";
-import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import type { EditObservationButtonsProps } from "../../../common/editObservationFormProps";
+import {
+  observationDetailFooterClass,
+  observationFooterActionsClass,
+  observationFooterNavClass,
+  observationFooterSaveClass,
+} from "../../observationEditChrome";
 
 export default function Buttons({
   setAction,
@@ -16,31 +21,44 @@ export default function Buttons({
     content.nabewerking.vluchtenZoeken.step2.waarnemingen.editPointDetails;
 
   return (
-    <div className="mt-6 flex gap-x-1 justify-end mr-2">
-      <WizardButtonBar
-        className=""
-        buttons={[
-          {
-            label: labels.vorige,
-            onClick: withLog("User clicked 'Cancel' button", () => setOpenEdit(false)),
-          },
-          {
-            label: details.fotoBtn,
-            onClick: withLog("User clicked 'Foto's' button", () => setAction("foto")),
-          },
-          {
-            label: details.changePointBtn,
-            onClick: withLog("User clicked 'Change point' button", () =>
-              setAction("changePoint")
-            ),
-          },
-        ]}
-      />
-      <DeletePoint setOpenEdit={setOpenEdit} />
-      <WizardButtonBar
-        className=""
-        buttons={[{ label: labels.opslaan, onClick: handleUpdate }]}
-      />
+    <div className={observationDetailFooterClass}>
+      <button
+        type="button"
+        className={observationFooterNavClass}
+        onClick={withLog("User clicked 'Cancel' button", () =>
+          setOpenEdit(false)
+        )}
+      >
+        {labels.vorige}
+      </button>
+      <div className={observationFooterActionsClass}>
+        <button
+          type="button"
+          className={observationFooterNavClass}
+          onClick={withLog("User clicked 'Foto's' button", () =>
+            setAction("foto")
+          )}
+        >
+          {details.fotoBtn}
+        </button>
+        <button
+          type="button"
+          className={observationFooterNavClass}
+          onClick={withLog("User clicked 'Change point' button", () =>
+            setAction("changePoint")
+          )}
+        >
+          {details.changePointBtn}
+        </button>
+        <DeletePoint setOpenEdit={setOpenEdit} />
+        <button
+          type="button"
+          className={observationFooterSaveClass}
+          onClick={handleUpdate}
+        >
+          {labels.opslaan}
+        </button>
+      </div>
     </div>
   );
 }

@@ -24,6 +24,10 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontSize: {
+        xs: ["0.875rem", "1.25rem"],
+        sm: ["1rem", "1.375rem"],
+      },
       colors: {
         primary: {
           DEFAULT: "#1F73D9",

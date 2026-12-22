@@ -12,8 +12,7 @@ type SubmitSelectionInput = {
 /** Shared props + navigation + submit wiring for AddToPlan step button bars. */
 export function useAddToPlanStepButtons(props: AddToPlanStepButtonsProps) {
   const { setSubStep, setStep, selectedPlan } = props;
-  const { cancelToKaartlagenlijst, setSelectedBottomTab } =
-    useAddToPlanWizardNavigation();
+  const { cancelToKaartlagenlijst } = useAddToPlanWizardNavigation();
   const { update } = useUpdateData(`/flightPlans/vluchtplans/points`);
 
   return {
@@ -26,8 +25,7 @@ export function useAddToPlanStepButtons(props: AddToPlanStepButtonsProps) {
         update,
         addedPointIds: input.addedPointIds,
         afterSubmit: input.afterSubmit,
-        onSuccess:
-          input.onSuccess ?? (() => setSelectedBottomTab("Kaartlagenlijst")),
+        onSuccess: input.onSuccess,
       }),
   };
 }

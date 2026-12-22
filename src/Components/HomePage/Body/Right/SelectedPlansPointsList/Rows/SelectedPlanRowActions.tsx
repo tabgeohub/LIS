@@ -15,7 +15,7 @@ export default function SelectedPlanRowActions({
   dropdownTitle?: string;
 }) {
   return (
-    <div className="ml-auto flex shrink-0 items-center gap-0.5 self-start pt-0.5">
+    <div className="ml-auto flex shrink-0 items-center gap-1 self-start">
       <a
         href={detailHref}
         target="_blank"
@@ -23,9 +23,9 @@ export default function SelectedPlanRowActions({
         title={externalLinkTitle}
         aria-label={externalLinkTitle}
         onClick={(e) => e.stopPropagation()}
-        className="rounded p-1 text-primary transition-colors hover:bg-primary/10 hover:text-primary"
+        className="grid size-10 place-items-center rounded-control text-primary transition-colors hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
-        <FaExternalLinkAlt className="size-3.5" />
+        <FaExternalLinkAlt className="size-4" />
       </a>
       <button
         type="button"
@@ -36,7 +36,7 @@ export default function SelectedPlanRowActions({
           e.stopPropagation();
           onDropdownClick?.();
         }}
-        className="rounded p-1 text-primary transition-colors hover:bg-primary/10 hover:text-primary"
+        className="grid size-10 place-items-center rounded-control text-primary transition-colors hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       >
         <LuSquareChevronDown
           className={`size-[1.125rem] transition-transform duration-200 ease-out ${

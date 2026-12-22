@@ -6,7 +6,7 @@ export default function FormFooterBar({
   children: ReactNode;
 }) {
   return (
-    <div className="flex bg-white absolute left-0 bottom-0 items-center border-t border-gray-300 justify-end w-full gap-x-2 py-1.5 pr-3 pl-2 flex-wrap">
+    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border bg-white p-3">
       {children}
     </div>
   );

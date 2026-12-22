@@ -1,38 +1,36 @@
-import { useContent } from "hooks/useContent";
-import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
+import { changePointFooterClass } from "./changePointChrome";
 
 export default function Buttons({
   setAction,
-  setOpenFilter,
   handleSubmit,
+  canSubmit,
 }: {
   setAction: (value: string) => void;
-  setOpenFilter: (value: boolean) => void;
   handleSubmit: () => void;
+  canSubmit: boolean;
 }) {
   const { withLog, labels } = useWizardButtons("Second step - Change point");
-  const content = useContent();
-  const details =
-    content.nabewerking.vluchtenZoeken.step2.waarnemingen.editPointDetails;
 
   return (
-    <WizardButtonBar
-      className="flex gap-x-2 justify-end mt-2"
-      buttons={[
-        {
-          label: labels.vorige,
-          onClick: withLog("User clicked 'Previous' button", () => setAction("form")),
-        },
-        {
-          label: details.kaartfilter,
-          onClick: withLog("User clicked 'Filter' button", () => setOpenFilter(true)),
-        },
-        {
-          label: labels.volgende,
-          onClick: handleSubmit,
-        },
-      ]}
-    />
+    <div className={changePointFooterClass}>
+      <button
+        type="button"
+        className="secondary-button !min-h-10"
+        onClick={withLog("User clicked 'Previous' button", () =>
+          setAction("form")
+        )}
+      >
+        {labels.vorige}
+      </button>
+      <button
+        type="button"
+        className="primary-button !min-h-10 ml-auto"
+        disabled={!canSubmit}
+        onClick={handleSubmit}
+      >
+        {labels.volgende}
+      </button>
+    </div>
   );
 }

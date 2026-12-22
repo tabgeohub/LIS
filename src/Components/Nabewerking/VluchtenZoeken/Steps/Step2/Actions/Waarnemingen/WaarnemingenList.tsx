@@ -14,7 +14,12 @@ export function WaarnemingenList(props: {
   setSelectedPoint: (point: FinishedPointType | null) => void;
 }) {
   return (
-    <div className="divide-y-2 pb-10">
+    <div className="flight-plan-list">
+      {props.filteredGeometries.length === 0 && props.filteredPoints.length === 0 && (
+        <p role="status" className="p-4 text-center text-sm text-slate-600">
+          Geen waarnemingen gevonden.
+        </p>
+      )}
       {props.filteredGeometries?.map((geometry) => (
         <SingleGeometry
           geometry={geometry}

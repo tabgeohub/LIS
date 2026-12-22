@@ -12,7 +12,7 @@ export default function SelectedPlansPointsList() {
   return (
     <div className="flex h-full flex-col overflow-hidden bg-white">
       <SelectedPlansPointsListHeader count={listItems.length} />
-      <div className="min-h-0 flex-1 overflow-auto thin-scrollbar bg-white">
+      <div className="min-h-0 flex-1 overflow-auto thin-scrollbar bg-shell-ribbon">
         {listItems.length === 0 ? (
           <SelectedPlansPointsListEmpty />
         ) : (

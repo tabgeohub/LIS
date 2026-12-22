@@ -88,7 +88,7 @@ export function PanelHelpButton({
         <div
           id={popupId}
           role="tooltip"
-          className="absolute left-0 top-full z-30 mt-1 w-[min(280px,calc(100vw-2rem))] rounded-control border border-border bg-white p-2 text-left text-[12px] leading-relaxed text-text shadow-jubilation"
+          className="absolute left-0 top-full z-30 mt-1 w-[min(280px,calc(100vw-2rem))] rounded-control border border-border bg-white p-2 text-left text-sm leading-relaxed text-text shadow-jubilation"
         >
           {sentences.map((sentence) => (
             <p key={sentence} className="[&+p]:mt-1.5">

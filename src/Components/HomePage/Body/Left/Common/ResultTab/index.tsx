@@ -12,7 +12,7 @@ export default function ResultTab() {
   >();
 
   return (
-    <div>
+    <div className="h-full min-h-0">
       {fase === "list" && (
         <PointsList
           clickedPoint={clickedPoint}

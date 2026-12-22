@@ -36,7 +36,7 @@ export default function Users() {
           ref={menuButtonRef}
           type="button"
           aria-expanded={openList}
-          aria-haspopup="menu"
+          aria-haspopup="dialog"
           onClick={(e) => {
             e.stopPropagation();
             setOpenList((open) => !open);

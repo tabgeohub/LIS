@@ -8,6 +8,7 @@ import FlightPlanStandardFields, {
 } from "Components/Common/FlightPlanForm/FlightPlanStandardFields";
 import { useFlightPlanFormSelectOptions } from "Components/Common/FlightPlanForm/useFlightPlanFormSelectOptions";
 import { nabewerkingVluchtenZoekenFieldLabels } from "Components/HomePage/hooks/flightPlan/flightPlanFormLabels";
+import FlightPlanSummary from "Components/Common/FlightPlanSummary";
 
 export default function FormElements() {
   const { pilootOptions, typeLuchtvaartuigOptions } =
@@ -29,24 +30,53 @@ export default function FormElements() {
 
   return (
     <>
+      {store.selectedPlan && (
+        <div className="flight-plan-card p-3">
+          <FlightPlanSummary
+            plan={{
+              ...store.selectedPlan,
+              omschrijving: "",
+              hoofdthema: "",
+              aanvullende: "",
+            }}
+          />
+        </div>
+      )}
+      <section className="space-y-3 rounded-lg border border-border bg-white p-3">
+        <h3 className="text-sm font-semibold text-shell-text">Vluchtgegevens</h3>
+        <FlightPlanStandardFields
+          fields={fields}
+          labels={nabewerkingVluchtenZoekenFieldLabels(content)}
+          pilootOptions={pilootOptions}
+          typeLuchtvaartuigOptions={typeLuchtvaartuigOptions}
+          section="flight"
+          waarnemerDisabled
+          datumDisabled
+          geplandeVliegduurDisabled
+          className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1 [&_.react-datepicker-wrapper]:w-full"
+        />
+      </section>
+      <section className="space-y-3 rounded-lg border border-border bg-white p-3">
+        <h3 className="text-sm font-semibold text-shell-text">Aanvullende gegevens</h3>
       <FlightPlanStandardFields
         fields={fields}
         labels={nabewerkingVluchtenZoekenFieldLabels(content)}
         pilootOptions={pilootOptions}
         typeLuchtvaartuigOptions={typeLuchtvaartuigOptions}
-        waarnemerDisabled
-        datumDisabled
-        geplandeVliegduurDisabled
+        section="details"
         omschrijvingAsTextArea
+        className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1 [&_textarea]:!w-full"
       />
-
+      </section>
+      <section className="space-y-3 rounded-lg border border-border bg-white p-3">
+      <h3 className="text-sm font-semibold text-shell-text">Uitvoering</h3>
+      <div className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1">
       <InputComp
         label={labels.begintijdEnDatum}
         value={String(beginTime)}
         setValue={() => {}}
         disabled
       />
-
       <InputComp
         label={labels.eindtijdEnDatum}
         value={String(endTime)}
@@ -67,6 +97,8 @@ export default function FormElements() {
         setValue={() => {}}
         disabled
       />
+      </div>
+      </section>
     </>
   );
 }

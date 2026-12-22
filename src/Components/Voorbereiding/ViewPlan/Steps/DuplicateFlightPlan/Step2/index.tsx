@@ -1,7 +1,10 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import Buttons from "./Buttons";
 import Form from "./Form";
-import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
+import {
+  duplicateFlightPlanBodyClass,
+  duplicateFlightPlanFooterClass,
+  duplicateFlightPlanShellClass,
+} from "../duplicateFlightPlanChrome";
 
 export default function Step2({
   handleCancel,
@@ -11,13 +14,13 @@ export default function Step2({
   refetch: () => void;
 }) {
   return (
-    <ScrollButtonsLayout
-      className="h-full"
-      buttons={<Buttons refetch={refetch} handleCancel={handleCancel} />}
-    >
-      <div className="h-[60vh] py-4 px-2 space-y-4 overflow-y-scroll">
+    <div className={duplicateFlightPlanShellClass}>
+      <div className={duplicateFlightPlanBodyClass}>
         <Form />
       </div>
-    </ScrollButtonsLayout>
+      <div className={duplicateFlightPlanFooterClass}>
+        <Buttons refetch={refetch} handleCancel={handleCancel} />
+      </div>
+    </div>
   );
 }

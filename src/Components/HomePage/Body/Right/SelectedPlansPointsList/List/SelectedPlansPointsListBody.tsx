@@ -30,13 +30,14 @@ export default function SelectedPlansPointsListBody({
   };
 
   return (
-    <div className="divide-y divide-border">
+    <div className="space-y-2 p-3">
       {items.map((item) => {
         const isOpen = expandedRowKey === item.key;
 
         return (
           <div
             key={item.key}
+            className="overflow-hidden rounded-lg border border-shell-border bg-white"
             onMouseEnter={() =>
               item.type === "point"
                 ? onPointEnter(item.point)

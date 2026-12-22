@@ -6,8 +6,10 @@ import "./index.css";
 import App from "./App";
 import proj4 from "proj4";
 import { queryClient } from "lib/queryClient";
+import { applyDisplayScale } from "helpers/dom/displayScale";
 
 axios.defaults.withCredentials = true;
+applyDisplayScale();
 
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement

@@ -3,6 +3,11 @@ import Buttons from "./Buttons";
 import Form from "./Form";
 import CancelModal from "Components/Common/CancelModal";
 import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
+import {
+  addPointBodyClass,
+  addPointFooterClass,
+  addPointShellClass,
+} from "../../addPointStepChrome";
 
 export default function Step3({
   handleCancel,
@@ -18,15 +23,19 @@ export default function Step3({
   const { setStep } = useViewPlanState();
 
   return (
-    <div className="max-h-[97%] pb-2 overflow-y-auto thin-scrollbar">
-      <Form />
+    <div className={addPointShellClass}>
+      <div className={addPointBodyClass}>
+        <Form />
+      </div>
 
-      <Buttons
-        handleCancel={handleCancel}
-        resetFormAndState={resetFormAndState}
-        setStepPoint={setStep}
-        setStepAdd={setStepAdd}
-      />
+      <div className={addPointFooterClass}>
+        <Buttons
+          handleCancel={handleCancel}
+          resetFormAndState={resetFormAndState}
+          setStepPoint={setStep}
+          setStepAdd={setStepAdd}
+        />
+      </div>
 
       <CancelModal
         handleCancel={() => setOpenCancelModal(false)}

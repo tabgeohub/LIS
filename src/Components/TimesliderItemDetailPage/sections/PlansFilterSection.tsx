@@ -20,15 +20,15 @@ export default function PlansFilterSection({
       className="flex min-h-12 shrink-0 flex-col gap-1.5 border-b border-gray-200 bg-gray-50 px-4 pb-2.5 pt-1.5 scroll-mt-14"
       aria-label="Plannen in deze selectie"
     >
-      <span className="shrink-0 text-[11px] font-medium uppercase tracking-wide text-gray-400">
+      <span className="shrink-0 text-sm font-semibold text-shell-label">
         Plannen
       </span>
       {loading ? (
-        <span className="text-xs text-gray-500">Laden…</span>
+        <span className="text-sm text-shell-label">Laden…</span>
       ) : emptyHint ? (
-        <span className="text-xs text-gray-500">{emptyHint}</span>
+        <span className="text-sm text-shell-label">{emptyHint}</span>
       ) : plans.length === 0 ? (
-        <span className="text-xs text-gray-500">Geen plannen</span>
+        <span className="text-sm text-shell-label">Geen plannen</span>
       ) : (
         <div className="flex min-w-0 flex-1 gap-3 overflow-x-auto pb-2 pl-5 pr-5 pt-1">
           {plans.map((p) => {
@@ -66,13 +66,13 @@ export default function PlansFilterSection({
                       className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200"
                       aria-hidden
                     >
-                      <span className="text-[10px] font-medium text-gray-400">
+                      <span className="text-sm font-medium text-shell-label">
                         Geen foto
                       </span>
                     </div>
                   )}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-2 pb-1.5 pt-6">
-                    <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-white drop-shadow">
+                    <span className="line-clamp-2 text-sm font-semibold leading-tight text-white drop-shadow">
                       {label}
                     </span>
                   </div>

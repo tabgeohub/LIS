@@ -7,9 +7,10 @@ export default function Step1({
   setStep: (value: number) => void;
 }) {
   return (
-    <div className="h-[65vh] overflow-y-auto thin-scrollbar flex flex-col p-2 pb-5">
-      <Form />
-
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-2">
+        <Form />
+      </div>
       <Buttons setStep={setStep} />
     </div>
   );

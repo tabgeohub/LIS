@@ -6,7 +6,7 @@ export default function Navigation({
   pointsData: EnrichedPointType[];
 }) {
   return (
-    <div className="absolute z-20 bg-white bottom-0 left-0 w-full px-4 py-2 text-sm text-gray-700 flex justify-between items-center border-t">
+    <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border bg-white px-3 py-2 text-sm text-shell-label">
       <span>
         Weergeven resultaat 1 - {pointsData.length} (Totaal: {pointsData.length}
         )

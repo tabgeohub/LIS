@@ -54,7 +54,7 @@ export default function ScrollButtonsLayout({
               <input
                 placeholder="Filter resultaten"
                 onChange={(e) => handleFilter(e.target.value)}
-                className="inputClass !py-1.5 placeholder:text-[12px]"
+                className="inputClass !py-1.5"
               />
             )}
           </div>

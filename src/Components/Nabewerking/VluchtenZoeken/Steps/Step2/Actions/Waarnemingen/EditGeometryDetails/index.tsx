@@ -18,7 +18,7 @@ export default function EditGeometryDetails({
   // }, [actions]);
 
   return (
-    <div className="h-[70vh] overflow-auto thin-scrollbar">
+    <div className="relative h-full min-h-0">
       {actions === "form" && (
         <Form setOpenEdit={setOpenEdit} setAction={setAction} />
       )}

@@ -1,15 +1,18 @@
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
-import { WIZARD_BUTTON_BAR_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
 
 /** Shared Vorige / Volgende / Annuleren bar for AddToPlan step buttons. */
 export function AddToPlanWizardButtonBar(props: {
   onBack: () => void;
   onNext: () => void;
   onCancel: () => void;
+  className?: string;
 }) {
   return (
     <WizardButtonBar
-      className={WIZARD_BUTTON_BAR_CLASS}
+      className={
+        props.className ??
+        "flex w-full flex-wrap items-center justify-end gap-2"
+      }
       buttons={[
         { label: "Vorige", onClick: props.onBack },
         { label: "Volgende", onClick: props.onNext },

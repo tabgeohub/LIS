@@ -10,6 +10,7 @@ type CreateVariables<T> = {
 type CreateInput<T, R> = {
   data: T;
   onSuccess?: (responseData: R) => void;
+  onError?: (message: string) => void;
   disableErrorMessage?: boolean;
   disableSuccessMessage?: boolean;
 };
@@ -45,9 +46,11 @@ export function useCreateData<T, R extends { message?: string; id?: number }>(
       input.onSuccess?.(responseData);
       return responseData.id ?? null;
     } catch (error) {
+      const message = mutation.getMutationErrorMessage(error);
       if (!input.disableErrorMessage) {
-        toast.error(mutation.getMutationErrorMessage(error));
+        toast.error(message);
       }
+      input.onError?.(message);
       return null;
     }
   }

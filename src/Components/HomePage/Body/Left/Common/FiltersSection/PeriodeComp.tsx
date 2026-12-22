@@ -12,8 +12,8 @@ export default function PeriodeComp({
   setTot: (value: string) => void;
 }) {
   return (
-    <fieldset className="space-y-lis-row rounded-control border border-border bg-surface px-lis-section py-lis-section">
-      <legend className="px-1 text-xs font-semibold tracking-wide text-text-muted">
+    <fieldset className="space-y-3 rounded-lg border border-shell-border bg-white p-4">
+      <legend className="px-1 text-sm font-semibold text-shell-label">
         Periode
       </legend>
       <FilterInput

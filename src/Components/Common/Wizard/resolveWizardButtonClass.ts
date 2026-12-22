@@ -11,6 +11,8 @@ export type WizardButtonConfig = {
   hidden?: boolean;
   /** Optional override; otherwise inferred from Dutch/English label. */
   variant?: WizardButtonVariant;
+  /** Push this button to the start of a space-between / justify-end footer. */
+  align?: "start";
 };
 
 export type WizardButtonClassName =

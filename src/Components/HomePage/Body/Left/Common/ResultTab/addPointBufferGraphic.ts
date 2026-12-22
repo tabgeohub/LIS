@@ -1,6 +1,7 @@
 import Graphic from "@arcgis/core/Graphic";
 import Circle from "@arcgis/core/geometry/Circle";
 import { BLUE_BUFFER_SYMBOL } from "@helpers/ArcGISHelpers/bufferPointsOnLayerCore";
+import type { BufferUnitOptionValue } from "../bufferOptions/bufferUnitOptions";
 import { bufferCenterPoint } from "./bufferCenterPoint";
 
 type BufferPoint = {
@@ -13,7 +14,7 @@ export function addPointBufferGraphic(input: {
   graphicsLayer: __esri.GraphicsLayer;
   point: BufferPoint;
   distance: number;
-  unit: "kilometers" | "meters";
+  unit: BufferUnitOptionValue;
   spatialReference?: __esri.SpatialReference;
 }) {
   const circle = new Circle({

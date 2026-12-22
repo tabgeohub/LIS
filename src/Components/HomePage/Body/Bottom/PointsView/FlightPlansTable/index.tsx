@@ -12,6 +12,11 @@ import {
   removePlanStarGraphics,
 } from "@helpers/ArcGISHelpers/planStarGraphics";
 import { useHoverFlightPlanFromOriginalMap } from "hooks/hover-click/planHoverClickHandlers";
+import {
+  MORE_ACTIONS_LABEL,
+  rowIconButtonClass,
+  starButtonLabel,
+} from "../../bottomPanelClasses";
 import DraggableTableHeader from "../common/components/DraggableTableHeader";
 
 const allColumnsPlans = [
@@ -127,17 +132,26 @@ export default function FlightPlansTable({
               >
                 <td className="px-2 py-1 align-middle whitespace-nowrap">
                   <div className="flex items-center gap-1">
-                    <FaStar
-                      className={`cursor-pointer text-xl ${
-                        isStarred ? "text-primary" : "text-text-muted"
-                      }`}
+                    <button
+                      type="button"
+                      aria-pressed={isStarred}
+                      aria-label={starButtonLabel(isStarred)}
+                      className={rowIconButtonClass}
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleStarPlan(plan);
                       }}
-                    />
+                    >
+                      <FaStar
+                        aria-hidden
+                        className={`block h-4 w-4 shrink-0 ${
+                          isStarred ? "text-primary" : "text-text-muted"
+                        }`}
+                      />
+                    </button>
                     <button
                       type="button"
+                      aria-label={MORE_ACTIONS_LABEL}
                       onClick={(e) => {
                         const rect = (
                           e.currentTarget as HTMLButtonElement
@@ -147,9 +161,9 @@ export default function FlightPlansTable({
                           left: rect.left,
                         });
                       }}
-                      className="p-0.5"
+                      className={rowIconButtonClass}
                     >
-                      <TfiMoreAlt className="h-4 w-4 shrink-0" />
+                      <TfiMoreAlt aria-hidden className="h-4 w-4 shrink-0" />
                     </button>
                   </div>
                 </td>

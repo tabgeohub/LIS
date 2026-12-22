@@ -4,8 +4,6 @@ import { buildFlightPlanPayloadFields } from "Components/HomePage/hooks/flightPl
 import { useUpdateData } from "api-hooks/mutations";
 import { useAuth } from "hooks/zustand/ui";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
-import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
-import { PANEL_ACTION_ROW_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
 import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay";
 import { pickFlightPlanFormValues } from "Components/HomePage/hooks/flightPlan/pickFlightPlanCreateFields";
 import {
@@ -51,23 +49,19 @@ export default function Buttons({
 
   return (
     <>
-      <WizardButtonBar
-        className={PANEL_ACTION_ROW_CLASS}
-        buttons={[
-          {
-            label: labels.vorige,
-            onClick: withLog("User clicked 'Previous' button", () => setAction("none")),
-          },
-          {
-            label: labels.opslaan,
-            onClick: handleSubmit,
-          },
-          {
-            label: labels.annuleren,
-            onClick: withLog("User clicked 'Cancel' button", () => setAction("none")),
-          },
-        ]}
-      />
+      <div className="flex w-full flex-wrap items-center justify-end gap-2">
+        <button type="button" className="secondary-button mr-auto"
+          onClick={withLog("User clicked 'Previous' button", () => setAction("none"))}>
+          {labels.vorige}
+        </button>
+        <button type="button" className="quiet-button"
+          onClick={withLog("User clicked 'Cancel' button", () => setAction("none"))}>
+          {labels.annuleren}
+        </button>
+        <button type="button" className="primary-button" onClick={handleSubmit}>
+          {labels.opslaan}
+        </button>
+      </div>
       <WizardLoadingOverlay show={loading} variant="offset" />
     </>
   );

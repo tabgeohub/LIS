@@ -9,19 +9,20 @@ export default function Buttons({
   selectedPlan,
 }: {
   setSubStep: (step: number) => void;
-  selectedPlan: FlightPlanType;
+  selectedPlan: FlightPlanType | null;
 }) {
   const { withLog, logStep, labels } = useWizardButtons("Add to plan - Step no");
   const { setSelectedPoint, setMainStep, selectedPoint } = useDeletePointState();
-  const { update } = useUpdateData(`/flightPlans/vluchtplans/points`);
+  const { update, loading } = useUpdateData(`/flightPlans/vluchtplans/points`);
 
   function handleSubmit() {
+    if (!selectedPlan || !selectedPoint || loading) return;
     update({
       data: {
         id: selectedPlan.id,
         points: [
           ...selectedPlan.points.flatMap((point) => point.id),
-          selectedPoint?.id,
+          selectedPoint.id,
         ],
       },
       onSuccess: () => setSubStep(2),
@@ -32,12 +33,12 @@ export default function Buttons({
 
   return (
     <WizardButtonBar
-      className="flex justify-end gap-x-1 text-[12px] mr-4 mb-0"
+      className="flex flex-wrap justify-end gap-2"
       buttons={[
         {
           label: labels.volgende,
           onClick: handleSubmit,
-          disabled: selectedPlan === null,
+          disabled: !selectedPlan || !selectedPoint || loading,
         },
         {
           label: labels.annuleren,

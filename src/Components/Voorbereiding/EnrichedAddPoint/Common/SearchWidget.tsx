@@ -1,64 +1,48 @@
 import { useMapViewState } from "hooks/zustand/ui";
-import { useRef, useState } from "react";
-import { IoSearch } from "react-icons/io5";
+import { useEffect, useRef } from "react";
 import Search from "@arcgis/core/widgets/Search";
+import { addPointSearchShellClass } from "Components/Voorbereiding/ViewPlan/Steps/AddPointStep/addPointStepChrome";
 
 export default function SearchWidget() {
-  const [showSearch, setShowSearch] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState(null);
-
-  const { mapView, searchWidget, setSearchWidget } = useMapViewState();
+  const mapView = useMapViewState((state) => state.mapView);
+  const setSearchWidget = useMapViewState((state) => state.setSearchWidget);
   const searchWidgetRef = useRef<HTMLDivElement | null>(null);
 
-  const toggleSearchVisibility = () => {
-    setShowSearch(!showSearch);
-    if (!searchWidget && mapView && searchWidgetRef.current) {
-      const newSearchWidget = new Search({
-        view: mapView,
-        container: searchWidgetRef.current,
-        includeDefaultSources: true,
-      });
+  useEffect(() => {
+    if (!mapView || mapView.destroyed || !searchWidgetRef.current) return;
 
-      setSearchWidget(newSearchWidget);
+    // Keep ArcGIS nodes outside React's child list so panel re-renders cannot wipe the widget.
+    const host = document.createElement("div");
+    searchWidgetRef.current.appendChild(host);
 
-      handleSearchClick();
-    }
-  };
+    const search = new Search({
+      view: mapView,
+      container: host,
+      includeDefaultSources: true,
+    });
 
-  const handleSearchClick = () => {
-    if (!searchWidget) return;
+    setSearchWidget(search);
 
-    searchWidget.on("search-complete", (event) => {
-      if (event.results && event.results.length > 0) {
-        // @ts-ignore
-        setSelectedLocation(event.results[0].results[0].feature.geometry);
+    const complete = search.on("search-complete", (event) => {
+      const geometry = event.results?.[0]?.results?.[0]?.feature?.geometry;
+      if (geometry) {
+        mapView.goTo({
+          target: geometry,
+          zoom: 15,
+        });
       }
     });
 
-    mapView?.goTo({
-      target: selectedLocation,
-      zoom: 15,
-    });
-  };
+    return () => {
+      complete.remove();
+      search.destroy();
+      host.remove();
+    };
+  }, [mapView, setSearchWidget]);
 
   return (
-    <div>
-      <button
-        type="button"
-        onClick={toggleSearchVisibility}
-        className="secondary-button"
-      >
-        <IoSearch className="text-lg" />
-      </button>
-      <div
-        ref={searchWidgetRef}
-        style={{
-          position: "absolute",
-          zIndex: 1,
-          display: showSearch ? "block" : "none",
-          top: "40px",
-        }}
-      ></div>
+    <div className={addPointSearchShellClass}>
+      <div ref={searchWidgetRef} className="w-full min-w-0" />
     </div>
   );
 }

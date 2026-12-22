@@ -9,8 +9,7 @@ import { RemoveFlightPlanList } from "./RemoveFlightPlanList";
 export default function RemoveFlightPlan() {
   const model = useRemoveFlightPlanModel();
   const content = useContent();
-  const emptyMessage =
-    content.voorbereiding.vluchtplanVerwijderen.noPlans + " ";
+  const emptyMessage = content.voorbereiding.vluchtplanVerwijderen.noPlans;
 
   if (model.openFilter && model.plans) {
     return (
@@ -27,7 +26,7 @@ export default function RemoveFlightPlan() {
         setFilterTerm={model.setFilterTerm}
         onOpenFilter={() => model.setOpenFilter(true)}
         className="h-full"
-        buttons={<Buttons />}
+        buttons={<Buttons visiblePlans={model.allPlans} />}
       >
         <RemoveFlightPlanList
           showAllPlans={model.showAllPlans}

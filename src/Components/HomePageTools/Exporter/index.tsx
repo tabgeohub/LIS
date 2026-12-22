@@ -63,7 +63,7 @@ export default function Exporter({
 
   return (
     <Modal
-      className={modalPanelChromeHostClass}
+      className={`${modalPanelChromeHostClass} max-h-[90vh] !overflow-y-auto`}
       isOpen={openExporter}
       setIsOpen={setOpenExporter}
     >

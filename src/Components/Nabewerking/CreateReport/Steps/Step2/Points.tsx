@@ -1,5 +1,6 @@
 import { FinishedPointType } from "Types/finished_plans";
-import { FaMapMarkedAlt } from "react-icons/fa";
+import { TbMapPin } from "react-icons/tb";
+import { FiImage } from "react-icons/fi";
 import { usePointHandlers } from "./hooks/usePointHandlers";
 import { useMemo } from "react";
 import { sortPointsByImageCount } from "Components/HomePage/helpers/points/sortPointsByImageCount";
@@ -27,26 +28,30 @@ export default function Points({
     <>
       {orderedPoints.map((point) => (
         <div
-          className={`flex items-center space-x-3 p-2 py-1 hover:bg-gray-100 transition-all duration-300 ${
-            selectedPoints.includes(point.id) && "bg-gray-200"
-          }`}
+          className="flight-plan-card items-center gap-3 p-3"
+          data-selected={selectedPoints.includes(point.id)}
           key={point.id}
           onMouseEnter={() => handleHoveredPoint(point)}
           onMouseLeave={handleRemoveHoveredPoint}
         >
           <input
             type="checkbox"
-            className="h-[12px] w-[12px] cursor-pointer"
-            onClick={() => onSelectPoint(point)}
+            className="checkboxClass"
+            onChange={() => onSelectPoint(point)}
             checked={selectedPoints.includes(point.id)}
+            aria-label={`Selecteer ${point.omschrijving}`}
           />
-          <div
+          <button type="button"
             onClick={() => onFocusPoint(point.id)}
-            className="flex items-center space-x-1 w-full cursor-pointer"
+            className="flex min-w-0 flex-1 items-center gap-3 rounded text-left text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <FaMapMarkedAlt className="size-4 text-blue-500" />
-            <p>{point.omschrijving}</p>
-          </div>
+            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-blue-50 text-blue-700"><TbMapPin className="size-5" aria-hidden /></span>
+            <span className="min-w-0 flex-1"><span className="block break-words font-semibold text-shell-text">{point.omschrijving}</span>
+              <span className="mt-1 flex items-center gap-3 text-sm text-shell-label"><span>Punt</span>
+                {Boolean(point.attachments?.filter(Boolean).length) && <span className="inline-flex items-center gap-1"><FiImage aria-hidden />{point.attachments.filter(Boolean).length}<span className="sr-only">foto's</span></span>}
+              </span>
+            </span>
+          </button>
         </div>
       ))}
     </>

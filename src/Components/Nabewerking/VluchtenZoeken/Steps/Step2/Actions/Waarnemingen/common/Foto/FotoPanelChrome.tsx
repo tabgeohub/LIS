@@ -11,7 +11,7 @@ export function FotoPanelBackFooter(input: {
   onBack: () => void;
 }) {
   return (
-    <div className="absolute bottom-0 left-0 flex w-full items-center justify-end gap-x-lis-row border-t border-border bg-white px-lis-section py-lis-row">
+    <div className="flex shrink-0 items-center justify-start gap-2 border-t border-border bg-white p-3">
       <button type="button" onClick={input.onBack} className="secondary-button">
         {input.vorigeLabel}
       </button>
@@ -29,7 +29,10 @@ export function FotoPanelActionsFooter(input: {
   onAttachmentsUpdated: (newAttachments: AttachmentType[]) => void;
 }) {
   return (
-    <div className="absolute bottom-0 left-0 flex w-full flex-wrap items-center justify-end gap-x-lis-row gap-y-lis-row border-t border-border bg-white px-lis-section py-lis-row">
+    <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border bg-white p-3">
+      <button type="button" onClick={input.onBack} className="secondary-button">
+        {input.vorigeLabel}
+      </button>
       <CreateImageBtn
         setLoading={input.setLoading}
         attachmentPoint={input.attachmentPoint}
@@ -37,9 +40,6 @@ export function FotoPanelActionsFooter(input: {
         fileInputId={input.fileInputId}
         onAttachmentsUpdated={input.onAttachmentsUpdated}
       />
-      <button type="button" onClick={input.onBack} className="secondary-button">
-        {input.vorigeLabel}
-      </button>
     </div>
   );
 }

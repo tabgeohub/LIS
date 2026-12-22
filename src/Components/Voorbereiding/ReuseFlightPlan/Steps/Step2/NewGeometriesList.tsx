@@ -6,6 +6,7 @@ import {
 import { useReuseFlightPlan } from "Components/Voorbereiding/ReuseFlightPlan/useReuseFlightPlan";
 import { useEffect, useState } from "react";
 import SelectableGeometryList from "./SelectableGeometryList";
+import { reuseSectionHeadingClass } from "./reuseStep2Chrome";
 
 export default function NewGeometriesList() {
   const { selectedPlan, newGeometries, setNewGeometries } =
@@ -13,7 +14,6 @@ export default function NewGeometriesList() {
   const { dbGeometries } = useGeometriesStore();
   const [planGeometries, setPlanGeometries] = useState<Geometry[]>([]);
 
-  // Get geometries that are not in the selected plan
   useEffect(() => {
     const planGeoms = (selectedPlan as any)?.geometries || [];
     const planGeometryIds = planGeoms.map((g: any) => g.id);
@@ -27,15 +27,14 @@ export default function NewGeometriesList() {
 
   const content = useContent();
 
-  // Don't render if no geometries available
   if (!planGeometries || planGeometries.length === 0) {
     return null;
   }
 
   return (
-    <>
-      <p className="text-[12px] text-gray-700 px-2">
-        {content.voorbereiding.vluchtplanHergebruiken.step2.text3} (Geometrieën)
+    <div className="pb-3">
+      <p className={reuseSectionHeadingClass}>
+        {content.voorbereiding.vluchtplanHergebruiken.step2.geometriesText3}
       </p>
 
       <SelectableGeometryList
@@ -43,6 +42,6 @@ export default function NewGeometriesList() {
         selectedIds={newGeometries}
         setSelectedIds={setNewGeometries}
       />
-    </>
+    </div>
   );
 }

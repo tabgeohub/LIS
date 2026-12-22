@@ -1,4 +1,5 @@
 import { MutableRefObject, RefObject } from "react";
+import { horizontalScrollButtonClass } from "../../../bottomPanelClasses";
 import { scrollHorizontally } from "../functions/scrollHorizontally";
 import { syncScrollPositions } from "../functions/syncScrollPositions";
 
@@ -35,10 +36,11 @@ export default function HorizontalScrollControls({
     <div className="flex items-center gap-2 mb-1 min-w-0 max-w-full shrink-0">
       <button
         type="button"
+        aria-label="Naar links"
         onClick={() =>
           scrollHorizontally({ direction: "left", tableScrollRef, topScrollRef })
         }
-        className="px-2 py-1 text-xs border rounded hover:bg-gray-100"
+        className={horizontalScrollButtonClass}
       >
         ←
       </button>
@@ -56,10 +58,11 @@ export default function HorizontalScrollControls({
       </div>
       <button
         type="button"
+        aria-label="Naar rechts"
         onClick={() =>
           scrollHorizontally({ direction: "right", tableScrollRef, topScrollRef })
         }
-        className="px-2 py-1 text-xs border rounded hover:bg-gray-100"
+        className={horizontalScrollButtonClass}
       >
         →
       </button>

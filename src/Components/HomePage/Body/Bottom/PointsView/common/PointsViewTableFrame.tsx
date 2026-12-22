@@ -17,7 +17,7 @@ export function PointsViewTableFrame({
             : undefined,
       }}
     >
-      <table className="min-w-max border border-border text-left text-[11px] text-text-muted shadow-sm rtl:text-right">
+      <table className="min-w-max border border-border text-left text-sm text-shell-label shadow-sm rtl:text-right">
         {children}
       </table>
     </div>

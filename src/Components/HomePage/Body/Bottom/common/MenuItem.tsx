@@ -1,4 +1,9 @@
 import React from "react";
+import {
+  actionRowButtonClass,
+  actionRowDescriptionClass,
+  actionRowTitleClass,
+} from "../bottomPanelClasses";
 
 interface MenuItemProps {
   icon: React.ReactNode;
@@ -14,19 +19,19 @@ function MenuItem({
   onClick,
 }: MenuItemProps) {
   return (
-    <div
-      className="flex cursor-pointer items-start gap-3 border-b border-border p-2 hover:bg-primary-muted"
+    <button
+      type="button"
+      className={actionRowButtonClass}
       onClick={onClick}
     >
       <div>{icon}</div>
 
       <div>
-        <p className="text-[14px] font-semibold text-text">{title}</p>
-        <p className="text-[12px] text-text-muted">{description}</p>
+        <p className={actionRowTitleClass}>{title}</p>
+        <p className={actionRowDescriptionClass}>{description}</p>
       </div>
-    </div>
+    </button>
   );
 }
 
 export default React.memo(MenuItem);
-

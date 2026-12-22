@@ -14,19 +14,21 @@ export default function InputFormik({
   disabled?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-6 gap-x-2 items-center">
-      <label className="col-span-2" htmlFor={name}>
+    <div className="space-y-1">
+      <label className="block text-sm font-medium text-shell-label" htmlFor={name}>
         {label}
       </label>
 
-      <div className="col-span-4">
+      <div>
         <Field
           name={name}
-          type={type}
+          id={name}
+          as={type === "textarea" ? "textarea" : "input"}
+          type={type === "textarea" ? undefined : type}
           required={required}
           disabled={disabled}
           placeholder={label}
-          className="inputClass !w-[80%] !text-xs"
+          className="inputClass !w-full !text-sm"
         />
       </div>
     </div>

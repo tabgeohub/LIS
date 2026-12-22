@@ -1,6 +1,6 @@
 export default function SelectedPlansPointsListEmpty() {
   return (
-    <p className="px-3 py-4 text-[12px] text-text-muted">
+    <p className="m-3 rounded-lg border border-shell-border bg-white p-4 text-sm text-shell-label">
       Selecteer vluchtplannen om points en geometries te tonen.
     </p>
   );

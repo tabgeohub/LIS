@@ -13,10 +13,20 @@ export function clearPopupSelection(input: {
   input.selectedPointGraphicsLayer?.removeAll();
 }
 
+export function shouldOpenPointDetailsAfterPopup(input: {
+  selectedTab: TabType | string;
+  selectedBottomTab?: string;
+}) {
+  if (input.selectedTab !== "none") return false;
+  if (input.selectedBottomTab === "addToPlan") return false;
+  return !isPopupTabBlocked(input.selectedTab as TabType);
+}
+
 export function openPopupForClickedPoint(input: {
   clickedPointId: number;
   points: EnrichedPointType[];
   selectedTab: TabType;
+  selectedBottomTab?: string;
   selectedPointGraphicsLayer: __esri.GraphicsLayer;
   setClickedPoint: (value: EnrichedPointType) => void;
   setOpenModal: (open: boolean) => void;
@@ -40,7 +50,12 @@ export function openPopupForClickedPoint(input: {
   input.setOpenModal(true);
   createYellowCircle(input.selectedPointGraphicsLayer, foundPoint);
 
-  if (input.selectedTab === "none" && !isPopupTabBlocked(input.selectedTab)) {
+  if (
+    shouldOpenPointDetailsAfterPopup({
+      selectedTab: input.selectedTab,
+      selectedBottomTab: input.selectedBottomTab,
+    })
+  ) {
     input.setSelectedBottomTab("viewSelectedPointDetails");
     input.setSelectedTab("none");
     input.setOpenSideBar(true);

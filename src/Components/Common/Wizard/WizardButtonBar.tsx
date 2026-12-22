@@ -15,7 +15,12 @@ function renderButtons(buttons: WizardButtonConfig[]) {
     <button
       key={button.label}
       type="button"
-      className={resolveWizardButtonClass(button)}
+      className={`${resolveWizardButtonClass(button)}${
+        button.align === "start" ||
+        button.label.trim().toLowerCase() === "vorige"
+          ? " mr-auto"
+          : ""
+      }`}
       disabled={button.disabled}
       onClick={button.onClick}
     >

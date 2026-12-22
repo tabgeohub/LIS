@@ -2,6 +2,10 @@ import type { Dispatch, DragEventHandler, SetStateAction } from "react";
 import { IoClose } from "react-icons/io5";
 import { MdFilterAlt } from "react-icons/md";
 import { RxDragHandleDots2 } from "react-icons/rx";
+import {
+  tableHeaderButtonClass,
+  tableHeaderClass,
+} from "../../../bottomPanelClasses";
 
 type DraggableTableHeaderProps<Column extends string> = {
   columns: Column[];
@@ -28,10 +32,10 @@ export default function DraggableTableHeader<Column extends string>({
   removeColumn,
 }: DraggableTableHeaderProps<Column>) {
   return (
-    <thead className="text-[12px] sticky top-0 bg-white z-10">
+    <thead className={tableHeaderClass}>
       <tr>
         <th className="px-2 py-2">
-          <MdFilterAlt className="text-gray-500 text-xl" />
+          <MdFilterAlt className="text-gray-500 text-xl" aria-hidden />
         </th>
         {columns.map((column) => (
           <th
@@ -43,12 +47,22 @@ export default function DraggableTableHeader<Column extends string>({
             onDrop={() => handleDrop(column, columns, setColumns)}
           >
             <div className="flex justify-between items-center gap-1">
-              <button title="Drag column">
-                <RxDragHandleDots2 />
+              <button
+                type="button"
+                title="Drag column"
+                aria-label="Drag column"
+                className={tableHeaderButtonClass}
+              >
+                <RxDragHandleDots2 aria-hidden />
               </button>
               <span>{column}</span>
-              <button onClick={() => removeColumn(column, setColumns)}>
-                <IoClose />
+              <button
+                type="button"
+                aria-label="Kolom verwijderen"
+                className={tableHeaderButtonClass}
+                onClick={() => removeColumn(column, setColumns)}
+              >
+                <IoClose aria-hidden />
               </button>
             </div>
           </th>

@@ -1,4 +1,3 @@
-import { CgClose } from "react-icons/cg";
 import { useEffect, useState } from "react";
 
 import { usePopUpState } from "hooks/zustand/ui";
@@ -11,6 +10,7 @@ import Step2 from "./Steps/Step2";
 import { EnrichedPointType } from "Types";
 import useLogAction from "hooks/useLogAction";
 import { PanelHelpButton } from "Components/HomePage/Body/Left/Common/PanelHelp/PanelHelpButton";
+import { panelCloseButtonClass, panelSectionHeaderClass, panelSectionTitleClass } from "Components/HomePage/Body/Left/Common/leftPanelStyles";
 
 export default function EditPointDetails() {
   const { clickedPointId, clickedPoint } = usePopUpState();
@@ -45,7 +45,7 @@ export default function EditPointDetails() {
   }, [clickedPointId, clickedPoint]);
 
   return (
-    <div className="p-1">
+    <div className="flex min-h-0 flex-1 flex-col">
       <Formik
         initialValues={{
           ...formValues,
@@ -62,7 +62,7 @@ export default function EditPointDetails() {
         onSubmit={() => {}}
         enableReinitialize
       >
-        <Form className="mt-2 relative">
+        <Form className="relative flex min-h-0 flex-1 flex-col">
           {step === 1 && (
             <>
               <Header title="Aandachtspunt wijzigen" />
@@ -91,14 +91,14 @@ function Header({ title }: { title: string }) {
   const { setSelectedBottomTab } = useSelectedBottomTabState();
 
   return (
-    <>
-      <div className="relative flex justify-between items-center p-1">
+      <div className={panelSectionHeaderClass}>
         <PanelHelpButton className="absolute left-1 top-1/2 z-30 -translate-y-1/2" />
-        <p></p>
-
-        <p className="text-gray-400">{title}</p>
+        <h4 className={panelSectionTitleClass}>{title}</h4>
 
         <button
+          type="button"
+          className={panelCloseButtonClass}
+          aria-label="Paneel sluiten"
           onClick={() => {
             setSelectedTab("none");
             setSelectedBottomTab("Kaartlagenlijst");
@@ -109,11 +109,9 @@ function Header({ title }: { title: string }) {
             });
           }}
         >
-          <CgClose className="text-gray-400" />
+          ×
         </button>
       </div>
 
-      <div className="w-full h-[1px] bg-gray-200" />
-    </>
   );
 }

@@ -1,7 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useHoveredGraphicState } from "hooks/zustand/ui";
-import { mapHoverChipClass } from "./mapChromeStyles";
 import { lisFadeRight } from "@helpers/motion/lisMotion";
+import {
+  pathPointHoverChipClass,
+  pathPointHoverKindClass,
+  pathPointHoverLabelClass,
+} from "./pathPointDetailsChrome";
 
 export default function HoveredPointPopup() {
   const { hovered } = useHoveredGraphicState();
@@ -11,18 +15,16 @@ export default function HoveredPointPopup() {
       {hovered && (
         <motion.div
           {...lisFadeRight}
-          className={`absolute right-14 top-3 z-[10001] ${mapHoverChipClass}`}
+          className={`absolute right-14 top-3 z-[10001] ${pathPointHoverChipClass}`}
         >
-          <p className="text-xs text-text-muted">
+          <p className={pathPointHoverKindClass}>
             {hovered.point?.type === "geometry"
               ? hovered.point?.geometryType === "polygon"
                 ? "Veelhoek"
                 : "Lijn"
               : "Aandachtspunt"}
           </p>
-          <p className="max-w-[240px] truncate text-sm font-semibold text-text">
-            {hovered.label}
-          </p>
+          <p className={pathPointHoverLabelClass}>{hovered.label}</p>
         </motion.div>
       )}
     </AnimatePresence>

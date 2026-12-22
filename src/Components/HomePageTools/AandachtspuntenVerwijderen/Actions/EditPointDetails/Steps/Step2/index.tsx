@@ -30,7 +30,7 @@ export default function Step2({
   });
 
   return (
-    <div className="p-2">
+    <div className="min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3 thin-scrollbar">
       {subStep === 1 && (
         <Step2Sub1
           subStep={subStep}

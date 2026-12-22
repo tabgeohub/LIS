@@ -3,13 +3,14 @@ import { MdLocationOn } from "react-icons/md";
 import { attachmentDisplayUrl } from "@helpers/arcgis/attachmentDisplayUrl";
 import { AttachmentType } from "Types/finished_plans";
 import FotoEmptyState from "./FotoEmptyState";
+import type { Dispatch, SetStateAction } from "react";
 
 export default function FotoAttachmentGrid(input: {
   validAttachments: AttachmentType[];
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
   activeIndex: number;
-  setActiveIndex: (value: number) => void;
+  setActiveIndex: Dispatch<SetStateAction<number>>;
   onDelete: (attachmentId: number) => void;
   onShowLocation: (location: string | null | undefined) => void;
 }) {
@@ -18,35 +19,36 @@ export default function FotoAttachmentGrid(input: {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-2 p-2">
+    <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3">
       {input.validAttachments
-        .sort((a, b) => a.taken_at - b.taken_at)
         .map((attachment, index) => (
-          <div key={attachment.id} className="relative group">
-            <div className="absolute top-2 left-2 bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold z-20 shadow-lg">
-              {index + 1}
-            </div>
-            <img
-              src={attachmentDisplayUrl(attachment.url)}
-              alt={String(attachment.id)}
+          <div key={attachment.id} className="overflow-hidden rounded-lg border border-border bg-white">
+            <button
+              type="button"
+              aria-label={`Foto ${index + 1} openen`}
               onClick={() => {
                 input.setActiveIndex(index);
                 input.setIsOpen(true);
               }}
-              className="object-cover aspect-square cursor-pointer hover:scale-105 transition-all rounded shadow-md w-full"
-            />
+              className="block w-full overflow-hidden bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary"
+            >
+              <img src={attachmentDisplayUrl(attachment.url)} alt=""
+                className="aspect-square w-full object-cover transition-opacity hover:opacity-90" />
+            </button>
+            <div className="flex min-h-11 items-center justify-between gap-1 px-3 py-1">
+              <span className="text-sm font-medium text-shell-text">Foto {index + 1}</span>
             {attachment.location && (
               <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  input.onShowLocation(attachment.location);
-                }}
-                className="absolute bottom-2 right-2 bg-blue-500 hover:bg-blue-600 text-white p-1.5 rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100 z-10"
+                type="button"
+                onClick={() => input.onShowLocation(attachment.location)}
+                className="grid size-9 shrink-0 place-items-center rounded-control text-primary hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                 title="Show location on map"
+                aria-label={`Show location on map, foto ${index + 1}`}
               >
-                <MdLocationOn className="size-4" />
+                <MdLocationOn className="size-5" aria-hidden />
               </button>
             )}
+            </div>
           </div>
         ))}
 

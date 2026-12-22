@@ -5,6 +5,11 @@ import FlightPlanStandardFields, {
 import { useHydrateDuplicateFlightPlanForm } from "./useHydrateDuplicateFlightPlanForm";
 import { DuplicateFlightPlanFormHeader } from "./DuplicateFlightPlanFormHeader";
 import { useFlightPlanStandardSelectProps } from "Components/Common/FlightPlanForm/useFlightPlanStandardSelectProps";
+import {
+  duplicateFlightPlanCardClass,
+  duplicateFlightPlanFieldGroups,
+  duplicateFlightPlanHeadingClass,
+} from "../duplicateFlightPlanChrome";
 
 export default function Form() {
   const selectProps = useFlightPlanStandardSelectProps();
@@ -18,6 +23,12 @@ export default function Form() {
     <FlightPlanStandardFields
       fields={fields}
       {...selectProps}
+      stacked
+      grouped={{
+        cardClass: duplicateFlightPlanCardClass,
+        headingClass: duplicateFlightPlanHeadingClass,
+        groups: duplicateFlightPlanFieldGroups,
+      }}
       header={
         <DuplicateFlightPlanFormHeader
           aanmaker={store.aanmaker}

@@ -12,12 +12,10 @@ export function ChangeFlightPlanStatusList(props: {
 
   return (
     <div className="flight-plan-list">
-      {(!props.filteredPlans || props.filteredPlans.length === 0) && (
-        <div className="flex flex-col items-center justify-center">
-          <p className="text-center text-gray-400 text-[12px]">
-            {props.emptyLabel}
-          </p>
-        </div>
+      {plans && plans.length === 0 && (
+        <p role="status" className="p-4 text-center text-sm text-shell-label">
+          {props.filterTerm ? "Geen vluchtplannen gevonden." : props.emptyLabel}
+        </p>
       )}
       {plans?.map((plan) => (
         <SinglePlan plan={plan} key={plan.id} />

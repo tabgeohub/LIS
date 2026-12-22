@@ -5,6 +5,6 @@ export function EditFormView(
   props: EditFormProps & { ctrl: EditFormController }
 ) {
   return (
-    <div className="flex flex-col h-[90%]">{renderEditFormScreen(props)}</div>
+    <div className="flex h-full min-h-0 flex-col">{renderEditFormScreen(props)}</div>
   );
 }

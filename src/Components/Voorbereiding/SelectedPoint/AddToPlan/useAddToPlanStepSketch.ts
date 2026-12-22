@@ -19,9 +19,13 @@ export function useAddToPlanStepSketch(input: {
       });
       setPolygonPoints([]);
       input.initPolygonDrawer();
-    } else {
-      setTopMessage({ message: "", show: false });
-      input.cleanupSketch();
+      return () => {
+        setTopMessage({ message: "", show: false });
+        input.cleanupSketch();
+      };
     }
+
+    setTopMessage({ message: "", show: false });
+    input.cleanupSketch();
   }, [input.step]);
 }

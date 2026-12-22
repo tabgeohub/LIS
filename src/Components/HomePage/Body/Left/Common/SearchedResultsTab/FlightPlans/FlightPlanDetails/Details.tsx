@@ -12,8 +12,9 @@ export default function Details({
   if (!flightPlan) return null;
 
   return (
-    <div className="space-y-2 px-2 h-[65vh] overflow-y-scroll">
-      <div className="py-2">Details</div>
+    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
+      <div className="space-y-3 rounded-lg border border-border bg-white p-3">
+      <h3 className="text-sm font-semibold text-shell-text">Details</h3>
 
       <div>
         <p className="text-gray-500 text-sm">Aanmaker vliegplan</p>
@@ -126,6 +127,7 @@ export default function Details({
         <p className="text-sm">
           {flightPlan?.status ? flightPlan?.status : "-"}
         </p>
+      </div>
       </div>
     </div>
   );

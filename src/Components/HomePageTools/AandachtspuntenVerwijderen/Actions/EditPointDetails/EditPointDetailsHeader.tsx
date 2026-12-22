@@ -1,26 +1,25 @@
-import { CgClose } from "react-icons/cg";
 import { useTabState } from "hooks/zustand/ui";
 import { useSelectedBottomTabState } from "hooks/zustand/ui";
+import { panelCloseButtonClass, panelSectionHeaderClass, panelSectionTitleClass } from "Components/HomePage/Body/Left/Common/leftPanelStyles";
 
 export function EditPointDetailsHeader({ title }: { title: string }) {
   const { setSelectedTab } = useTabState();
   const { setSelectedBottomTab } = useSelectedBottomTabState();
 
   return (
-    <>
-      <div className="flex justify-between items-center p-1">
-        <p></p>
-        <p className="text-gray-400">{title}</p>
+      <div className={panelSectionHeaderClass}>
+        <h4 className={panelSectionTitleClass}>{title}</h4>
         <button
+          type="button"
+          aria-label="Paneel sluiten"
+          className={panelCloseButtonClass}
           onClick={() => {
             setSelectedTab("none");
             setSelectedBottomTab("Kaartlagenlijst");
           }}
         >
-          <CgClose className="text-gray-400" />
+          ×
         </button>
       </div>
-      <div className="w-full h-[1px] bg-gray-200" />
-    </>
   );
 }

@@ -30,7 +30,7 @@ export default function FlightPlanChoice({
       </span>
       <span className="min-w-0 flex-1 break-words">
         <span className="block text-sm font-semibold leading-5 text-text">{title}</span>
-        <span className="mt-0.5 block text-xs leading-[18px] text-slate-600">{description}</span>
+        <span className="mt-0.5 block text-xs text-slate-600">{description}</span>
       </span>
       <FiChevronRight aria-hidden className="size-4 shrink-0 text-slate-400 group-hover:text-primary" />
     </button>

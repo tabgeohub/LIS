@@ -1,12 +1,16 @@
 import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { IoCloseOutline } from "react-icons/io5";
 import type { PathPointType } from "hooks/zustand/ui";
 import { PopupDetailsBody } from "./PopupDetailsBody";
 import {
-  mapFloatingPanelClass,
-  mapPopupCloseClass,
-  mapPopupHeaderClass,
-} from "./mapChromeStyles";
+  pathPointDetailsBodyClass,
+  pathPointDetailsCloseClass,
+  pathPointDetailsHeaderClass,
+  pathPointDetailsPanelClass,
+  pathPointDetailsTitleClass,
+} from "./pathPointDetailsChrome";
+import { shouldStackPathPointDetailRows } from "./shouldStackPathPointDetailRows";
 import { lisFadeRight } from "@helpers/motion/lisMotion";
 
 export function MapPathPointPopup(input: {
@@ -26,15 +30,31 @@ function PopupDetails(input: {
   selectedPathPoint: PathPointType;
   onClose: () => void;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [stacked, setStacked] = useState(false);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const update = () =>
+      setStacked(shouldStackPathPointDetailRows(panel.clientWidth));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <motion.div
       {...lisFadeRight}
-      style={{ overflowY: "auto" }}
-      className={`absolute right-14 top-3 z-50 w-[220px] max-w-[calc(100%-4.5rem)] max-h-[calc(100%-1rem)] overflow-y-auto ${mapFloatingPanelClass}`}
+      ref={panelRef}
+      className={pathPointDetailsPanelClass}
+      role="dialog"
+      aria-labelledby="padpuntdetails-title"
     >
       <PopupDetailsHeader onClose={input.onClose} />
-      <div className="px-3 pb-3">
-        <PopupDetailsBody point={input.selectedPathPoint} />
+      <div className={pathPointDetailsBodyClass}>
+        <PopupDetailsBody point={input.selectedPathPoint} stacked={stacked} />
       </div>
     </motion.div>
   );
@@ -42,12 +62,14 @@ function PopupDetails(input: {
 
 function PopupDetailsHeader(input: { onClose: () => void }) {
   return (
-    <div className={mapPopupHeaderClass}>
-      <p className="text-sm font-semibold text-text">Padpuntdetails</p>
+    <div className={pathPointDetailsHeaderClass}>
+      <p id="padpuntdetails-title" className={pathPointDetailsTitleClass}>
+        Padpuntdetails
+      </p>
       <button
         type="button"
         onClick={input.onClose}
-        className={mapPopupCloseClass}
+        className={pathPointDetailsCloseClass}
         aria-label="Sluiten"
       >
         <IoCloseOutline className="text-lg" aria-hidden />

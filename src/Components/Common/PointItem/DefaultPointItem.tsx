@@ -38,15 +38,14 @@ export default function DefaultPointItem(
         )}
         <FaMapMarkedAlt className="size-6 text-primary" />
       </div>
-      <div className="flex flex-col ml-6 text-[10px]">
-        <div className="flex gap-x-1 font-medium">
+      <div className="ml-6 flex min-w-0 flex-col break-words text-xs">
+        <div className="text-sm font-medium">
           <p className="text-gray-800">{point.omschrijving}</p>
         </div>
         {details.map(([label, value]) => (
-          <div className="flex gap-x-1" key={label}>
-            <p className="text-gray-600">{label} </p>
-            <p className="text-gray-600">{value}</p>
-          </div>
+          <p className="text-slate-600" key={label}>
+            {label} {value}
+          </p>
         ))}
       </div>
     </div>

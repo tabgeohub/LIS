@@ -342,7 +342,8 @@
         "text2": "Aandachtspunten uit gekopieerde vluchtplan:",
         "text3": "Aandachtspunten die op 'herhalend' staan:",
         "geometriesText1": "Voeg geometrieën toe aan het vluchtplan.",
-        "geometriesText2": "Geometrieën uit gekopieerde vluchtplan:"
+        "geometriesText2": "Geometrieën uit gekopieerde vluchtplan:",
+        "geometriesText3": "Geometrieën die op 'herhalend' staan:"
       }
     },
     "vluchtplanVoorbereiding": {
@@ -568,10 +569,10 @@
     },
     "emailijst": {
       "list": {
-        "text": "Selecteer de vlucht waarvan de voorbereiding afgerond moet worden. De voorbereide vlucht wordt vervolgens gesynchroniseerd naar de mobiele omgeving, zodat deze gedownload kan worden voor de vlucht."
+        "text": "Selecteer een e-mailadres om het te wijzigen of te verwijderen."
       },
       "deleteModal": {
-        "text": "Are you sure you want to delete this email?"
+        "text": "Weet u zeker dat u dit e-mailadres wilt verwijderen?"
       },
       "edit": {
         "emailadres": "E-mailadres",

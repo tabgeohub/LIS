@@ -29,7 +29,7 @@ export function EditFormMetadataScreen(props: {
         e.preventDefault();
         props.onSave?.(props.draft, props.pointsDraft);
       }}
-      className="flex flex-col flex-1 min-h-0 p-2"
+      className="flex min-h-0 flex-1 flex-col"
     >
       <EditFormBody
         geometry={props.geometry}
@@ -54,7 +54,7 @@ export function EditFormPointsListScreen(props: {
   backToMetadata: () => void;
 }) {
   return (
-    <div className="flex flex-col flex-1 min-h-0 p-2 relative">
+    <div className="relative flex min-h-0 flex-1 flex-col">
       <EditGeometryPointsList
         points={props.pointsDraft}
         onEditPoint={props.openPointEdit}
@@ -64,7 +64,7 @@ export function EditFormPointsListScreen(props: {
         <button
           type="button"
           onClick={props.backToMetadata}
-          className="secondary-button inline-flex items-center gap-1.5"
+          className="secondary-button mr-auto inline-flex items-center gap-1.5"
         >
           <IoIosArrowBack className="size-4 shrink-0" aria-hidden />
           Terug naar geometrie
@@ -85,7 +85,7 @@ export function EditFormPointEditScreen(props: {
     <form
       id="edit-point-form"
       onSubmit={props.submitPoint}
-      className="flex flex-col flex-1 min-h-0 p-2 relative"
+      className="relative flex min-h-0 flex-1 flex-col"
     >
       <EditGeometryPointPanel
         form={props.pointForm}
@@ -95,12 +95,12 @@ export function EditFormPointEditScreen(props: {
         <button
           type="button"
           onClick={props.backToPointsList}
-          className="secondary-button inline-flex items-center gap-1.5"
+          className="secondary-button mr-auto inline-flex items-center gap-1.5"
         >
           <IoIosArrowBack className="size-4 shrink-0" aria-hidden />
           Terug naar punten
         </button>
-        <button type="submit" className="primary-button">
+        <button type="submit" className="primary-button" disabled={props.isUpdatingPoint}>
           {props.isUpdatingPoint ? "Updaten..." : "Update punt"}
         </button>
       </FormFooterBar>

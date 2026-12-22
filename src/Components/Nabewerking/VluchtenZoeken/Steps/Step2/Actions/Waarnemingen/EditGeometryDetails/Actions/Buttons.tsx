@@ -1,6 +1,5 @@
 import { useContent } from "hooks/useContent";
 import { FinishedGeometryType } from "Types/finished_plans";
-import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import type { EditObservationButtonsProps } from "../../common/editObservationFormProps";
 
@@ -17,22 +16,34 @@ export default function Buttons({
     content.nabewerking.vluchtenZoeken.step2.waarnemingen.editPointDetails.fotoBtn;
 
   return (
-    <WizardButtonBar
-      className="mt-6 flex gap-x-1 justify-end mr-2"
-      buttons={[
-        {
-          label: labels.vorige,
-          onClick: withLog("User clicked 'Cancel' button", () => setOpenEdit(false)),
-        },
-        {
-          label: fotoLabel,
-          onClick: withLog("User clicked 'Foto's' button", () => setAction("foto")),
-        },
-        {
-          label: labels.opslaan,
-          onClick: handleUpdate,
-        },
-      ]}
-    />
+    <div className="flex w-full min-w-0 items-center gap-2 overflow-x-auto">
+      <button
+        type="button"
+        className="secondary-button shrink-0"
+        onClick={withLog("User clicked 'Cancel' button", () =>
+          setOpenEdit(false)
+        )}
+      >
+        {labels.vorige}
+      </button>
+      <div className="ml-auto flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          className="secondary-button shrink-0"
+          onClick={withLog("User clicked 'Foto's' button", () =>
+            setAction("foto")
+          )}
+        >
+          {fotoLabel}
+        </button>
+        <button
+          type="button"
+          className="primary-button shrink-0"
+          onClick={handleUpdate}
+        >
+          {labels.opslaan}
+        </button>
+      </div>
+    </div>
   );
 }

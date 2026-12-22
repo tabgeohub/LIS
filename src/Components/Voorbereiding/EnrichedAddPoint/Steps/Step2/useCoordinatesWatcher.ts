@@ -1,7 +1,7 @@
-import { applyCoordinateSyncPatchToSetters } from "@helpers/geo/applyCoordinateSyncPatchToSetters";
 import { useCoordinateSystemSync } from "hooks/editPoint/useCoordinateSystemSync";
 import { useEnrichedPointState } from "Components/Voorbereiding/EnrichedAddPoint/state/useEnrichedPointState";
 import { pickEnrichedCoordinateControls } from "Components/Voorbereiding/EnrichedAddPoint/state/pickEnrichedCoordinateControls";
+import { applyEnrichedCoordinatePatchIfChanged } from "./applyEnrichedCoordinatePatchIfChanged";
 
 export default function useCoordinatesWatcher() {
   const coords = pickEnrichedCoordinateControls(useEnrichedPointState());
@@ -12,6 +12,15 @@ export default function useCoordinatesWatcher() {
     rdY: coords.yCoord,
     latitude: coords.latitude,
     longitude: coords.longitude,
-    patchCoords: (patch) => applyCoordinateSyncPatchToSetters(patch, coords),
+    patchCoords: (patch) => {
+      applyEnrichedCoordinatePatchIfChanged({
+        patch,
+        xCoord: coords.xCoord,
+        yCoord: coords.yCoord,
+        longitude: coords.longitude,
+        latitude: coords.latitude,
+        setters: coords,
+      });
+    },
   });
 }

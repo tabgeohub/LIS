@@ -7,6 +7,11 @@ import { useState } from "react";
 import { FaStar } from "react-icons/fa6";
 import { TfiMoreAlt } from "react-icons/tfi";
 import { TbPolygon, TbLine } from "react-icons/tb";
+import {
+  GEOMETRY_MORE_TITLE,
+  rowIconButtonClass,
+  starButtonLabel,
+} from "../../bottomPanelClasses";
 import DraggableTableHeader from "../common/components/DraggableTableHeader";
 
 const allColumnsGeometries = [
@@ -82,13 +87,16 @@ export default function GeometriesTable({
                   <div className="flex items-center gap-1 leading-none">
                     <button
                       type="button"
+                      aria-pressed={isStarred}
+                      aria-label={starButtonLabel(isStarred)}
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleStarGeometry(geometry);
                       }}
-                      className="p-0.5"
+                      className={rowIconButtonClass}
                     >
                       <FaStar
+                        aria-hidden
                         className={`block h-4 w-4 shrink-0 ${
                           isStarred ? "text-primary" : "text-text-muted"
                         }`}
@@ -98,11 +106,12 @@ export default function GeometriesTable({
                     {/* Geometry popup functionality not yet implemented */}
                     <button
                       type="button"
-                      className="p-0.5 opacity-50 cursor-not-allowed"
+                      className={`${rowIconButtonClass} opacity-50 cursor-not-allowed`}
                       disabled
-                      title="Geometry actions coming soon"
+                      title={GEOMETRY_MORE_TITLE}
+                      aria-label={GEOMETRY_MORE_TITLE}
                     >
-                      <TfiMoreAlt className="block h-4 w-4 shrink-0" />
+                      <TfiMoreAlt aria-hidden className="block h-4 w-4 shrink-0" />
                     </button>
                   </div>
                 </td>

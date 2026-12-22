@@ -7,7 +7,7 @@ import {
 } from "hooks/filters/usePointsFilterStore";
 import type { Geometry } from "hooks/features";
 import type { EnrichedPointType } from "Types";
-import SelectComp from "Components/Common/FormComponents/SelectComp";
+import { FilterActions, FilterCard, FilterDateField, filterControlClass, filterFieldClass } from "Components/Common/FilterPanelChrome";
 
 export type PointGeometryFilterLabels = {
   activity: string;
@@ -27,6 +27,7 @@ export default function PointGeometryFilterPanel({
   herhalen,
   labels,
   closeBeforeFilter = false,
+  sourcePoints,
 }: {
   setOpenFilter: (value: boolean) => void;
   setFilteredPoints: (value: EnrichedPointType[]) => void;
@@ -35,6 +36,8 @@ export default function PointGeometryFilterPanel({
   herhalen: boolean | null;
   labels: PointGeometryFilterLabels;
   closeBeforeFilter?: boolean;
+  /** Filter this list instead of the global points catalog. */
+  sourcePoints?: EnrichedPointType[];
 }) {
   const activities = useConstSelectOptions("activiteiten");
   const filterPoints = useFilterPoints();
@@ -43,7 +46,7 @@ export default function PointGeometryFilterPanel({
 
   function applyFilter() {
     if (closeBeforeFilter) setOpenFilter(false);
-    filterPoints(herhalen, setFilteredPoints);
+    filterPoints(herhalen, setFilteredPoints, sourcePoints);
     if (setFilteredGeometries) {
       filterGeometries(herhalen, setFilteredGeometries);
     }
@@ -51,40 +54,40 @@ export default function PointGeometryFilterPanel({
   }
 
   return (
-    <div className="flex flex-col gap-y-2">
-      <SelectComp
-        label={labels.activity}
-        value={store.activityFilter}
-        setValue={store.setActivityFilter}
-        options={activities}
-      />
-      <SelectComp
-        label="Periode"
-        value={store.periodFilter}
-        setValue={(value) => store.setPeriodFilter(value as PeriodType)}
-        options={[
-          { label: labels.all, value: "Alle" },
-          { label: labels.lastFourWeeks, value: "Laatste 4 weken" },
-          { label: labels.customPeriod, value: "Periodoe van-tot" },
-        ]}
-      />
+    <div className="space-y-3">
+      <FilterCard>
+      <label className={filterFieldClass}>
+        <span>{labels.activity}</span>
+        <select aria-label={labels.activity} className={filterControlClass} value={store.activityFilter} onChange={(event) => store.setActivityFilter(event.target.value)}>
+          {activities.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+        </select>
+      </label>
+      <label className={filterFieldClass}>
+        <span>Periode</span>
+        <select aria-label="Periode" className={filterControlClass} value={store.periodFilter} onChange={(event) => store.setPeriodFilter(event.target.value as PeriodType)}>
+          <option value="Alle">{labels.all}</option>
+          <option value="Laatste 4 weken">{labels.lastFourWeeks}</option>
+          <option value="Periodoe van-tot">{labels.customPeriod}</option>
+        </select>
+      </label>
 
       {store.periodFilter === "Periodoe van-tot" && (
         <>
-          <DateFilterInput
+          <FilterDateField
             label={labels.dateFrom}
             value={store.dateFrom}
-            setValue={store.setDateFrom}
+            onChange={store.setDateFrom}
           />
-          <DateFilterInput
+          <FilterDateField
             label={labels.dateTo}
             value={store.dateTo}
-            setValue={store.setDateTo}
+            onChange={store.setDateTo}
           />
         </>
       )}
 
-      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+      </FilterCard>
+      <FilterActions>
         <button type="button" onClick={applyFilter} className="primary-button">
           {labels.apply}
         </button>
@@ -95,29 +98,7 @@ export default function PointGeometryFilterPanel({
         >
           {labels.cancel}
         </button>
-      </div>
-    </div>
-  );
-}
-
-function DateFilterInput({
-  label,
-  value,
-  setValue,
-}: {
-  label: string;
-  value: string;
-  setValue: (value: string) => void;
-}) {
-  return (
-    <div className="grid grid-cols-6 gap-x-2 items-center">
-      <p className="col-span-2 labelClass">{label}</p>
-      <input
-        className="inputClass col-span-4 !w-[75%]"
-        type="date"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-      />
+      </FilterActions>
     </div>
   );
 }

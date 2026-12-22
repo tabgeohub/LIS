@@ -8,6 +8,7 @@ import {
 } from "hooks/features";
 import type { FlightPlanType } from "Types";
 import SelectableGeometryList from "./SelectableGeometryList";
+import { reuseSectionHeadingClass } from "./reuseStep2Chrome";
 
 function resolvePlanGeometries(input: {
   selectedPlan: FlightPlanType;
@@ -39,8 +40,8 @@ export default function CurrentGeometriesList() {
   if (!planGeometries.length) return null;
 
   return (
-    <div className="px-2">
-      <p className="text-[12px] text-gray-700 pt-2">
+    <div className="pb-3">
+      <p className={reuseSectionHeadingClass}>
         {content.voorbereiding.vluchtplanHergebruiken.step2.geometriesText2}
       </p>
 
@@ -49,7 +50,6 @@ export default function CurrentGeometriesList() {
         selectedIds={currentGeometries}
         setSelectedIds={setCurrentGeometries}
       />
-
     </div>
   );
 }

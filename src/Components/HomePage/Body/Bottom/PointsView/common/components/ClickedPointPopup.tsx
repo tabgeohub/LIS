@@ -1,5 +1,6 @@
 import { RefObject } from "react";
 import { EnrichedPointType } from "Types";
+import { pointActionCardClass } from "../../../bottomPanelClasses";
 import ClickedPointFunctions from "../../../ClickedPointFunctions";
 
 interface ClickedPointPopupProps {
@@ -18,7 +19,7 @@ export default function ClickedPointPopup({
   return (
     <div
       ref={popupRef}
-      className="fixed bg-white w-64 max-w-64 shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-50"
+      className={pointActionCardClass}
       style={{
         bottom: window.innerHeight - clickedPointPosition.top + 30,
         left: clickedPointPosition.left + 30,

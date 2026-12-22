@@ -3,27 +3,19 @@ import { useContent } from "hooks/useContent";
 import { useReuseFlightPlan } from "Components/Voorbereiding/ReuseFlightPlan/useReuseFlightPlan";
 import { useEffect, useMemo } from "react";
 import { usePointsStore } from "hooks/features";
-import { useConstSelectOptions } from "hooks/consts/useConstSelectOptions";
 import usePointHover from "hooks/hover-click/usePointHover";
 import FeatureCard from "../../../FlightPlan/Common/FeatureCard";
+import {
+  reuseSectionDividerClass,
+  reuseSectionHeadingClass,
+  reuseSectionListClass,
+} from "./reuseStep2Chrome";
 
 export default function CurrentPointsList() {
   const { selectedPlan, currentPoints, setCurrentPoints } =
     useReuseFlightPlan();
   const { dbPoints } = usePointsStore();
   const { handleHoveredPoint, handleRemoveHoverePoint } = usePointHover();
-  const activities = new Map(
-    useConstSelectOptions("activiteiten").map(({ value, label }) => [
-      String(value),
-      label,
-    ])
-  );
-  const organizations = new Map(
-    useConstSelectOptions("organisaties").map(({ value, label }) => [
-      String(value),
-      label,
-    ])
-  );
   const content = useContent();
   const selected = new Set(currentPoints);
 
@@ -50,40 +42,24 @@ export default function CurrentPointsList() {
   if (!points.length) return null;
 
   return (
-    <div className="px-2 pb-3">
-      <p className="pb-1.5 pt-2 text-xs text-slate-600">
+    <div className="pb-3">
+      <div className={reuseSectionDividerClass} role="separator" />
+      <p className={reuseSectionHeadingClass}>
         {content.voorbereiding.vluchtplanHergebruiken.step2.text2}
       </p>
-      <div className="flight-plan-list thin-scrollbar max-h-56 overflow-y-auto">
+      <div className={reuseSectionListClass}>
         {points.map((point) => {
           const enriched = point as {
             id: number;
             omschrijving: string;
-            activiteit_id?: string;
-            organisatie_id?: string;
-            specifiek_letten_op?: string;
-            datum?: string;
             herhalen?: number;
           };
           return (
             <FeatureCard
               key={enriched.id}
               type="point"
+              density="name"
               title={enriched.omschrijving}
-              activity={
-                enriched.activiteit_id
-                  ? activities.get(String(enriched.activiteit_id)) ??
-                    String(enriched.activiteit_id)
-                  : undefined
-              }
-              organization={
-                enriched.organisatie_id
-                  ? organizations.get(String(enriched.organisatie_id)) ??
-                    String(enriched.organisatie_id)
-                  : undefined
-              }
-              note={enriched.specifiek_letten_op}
-              date={enriched.datum}
               repeat={Number(enriched.herhalen) === 1}
               selected={selected.has(enriched.id)}
               onMouseEnter={() => {

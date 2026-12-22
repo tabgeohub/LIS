@@ -67,7 +67,7 @@ export default function DeletePoint({
             step: "Second step - Edit point",
           });
         }}
-        className="danger-button"
+        className="danger-button !min-h-10"
       >
         {content.common.verwijderen}
       </button>

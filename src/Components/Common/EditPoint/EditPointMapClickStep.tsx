@@ -1,5 +1,6 @@
 import { CgSpinner } from "react-icons/cg";
 import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
+import { FiMapPin } from "react-icons/fi";
 
 export default function EditPointMapClickStep({
   instructionText,
@@ -26,20 +27,21 @@ export default function EditPointMapClickStep({
 
   return (
     <div>
-      <div className="mt-4 flex aspect-square w-[35px] cursor-pointer items-center justify-center rounded-control border border-border bg-surface transition-all duration-theme group hover:border-primary hover:bg-primary">
-        <div className="h-2 w-2 rounded-full border border-border bg-primary transition-all duration-theme group-hover:bg-white" />
+      <div className="flex items-start gap-3 rounded-lg border border-shell-border bg-white p-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-blue-50 text-primary"><FiMapPin className="size-5" aria-hidden /></span>
+        <p className="text-sm leading-6 text-shell-text">{instructionText}</p>
       </div>
 
-      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
-        <button onClick={onSave} className="primary-button">
+      <div className="mt-4 flex flex-wrap justify-end gap-2">
+        <button type="button" onClick={onSave} className="primary-button">
           {saveLabel}
         </button>
 
-        <button onClick={onEnterCoordinates} className="secondary-button">
+        <button type="button" onClick={onEnterCoordinates} className="secondary-button">
           {enterCoordinatesLabel}
         </button>
 
-        <button onClick={onCancel} className="secondary-button">
+        <button type="button" onClick={onCancel} className="secondary-button">
           {cancelLabel}
         </button>
       </div>

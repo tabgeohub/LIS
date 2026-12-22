@@ -11,6 +11,11 @@ import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/use
 import CoordinateFields from "Components/Common/CoordinateFields";
 import useCoordinatesWatcher from "Components/Voorbereiding/EnrichedAddPoint/Steps/Step2/useCoordinatesWatcher";
 import { syncEnrichedCoordsForPreview } from "Components/Voorbereiding/EnrichedAddPoint/Steps/Step2/syncEnrichedCoordsForPreview";
+import {
+  addPointBodyClass,
+  addPointFooterClass,
+  addPointShellClass,
+} from "../../addPointStepChrome";
 
 export default function Step2({
   handleCancel,
@@ -46,39 +51,41 @@ export default function Step2({
   );
 
   return (
-    <div className="text-gray-800 leading-3 text-[13px]">
-      <CoordinateFields
-        coordinateSystem={coords.coordinateSystem}
-        setCoordinateSystem={state.setCoordinateSystem}
-        xCoord={coords.xCoord}
-        setXCoord={coords.setXCoord}
-        yCoord={coords.yCoord}
-        setYCoord={coords.setYCoord}
-        longitude={coords.longitude}
-        setLongitude={coords.setLongitude}
-        latitude={coords.latitude}
-        setLatitude={coords.setLatitude}
-        labels={{
-          coordinateSystem:
-            content.voorbereiding.vluchtplanInformatie.addPointStep.step2
-              .Coördinatensysteem,
-          coordinates:
-            content.voorbereiding.vluchtplanInformatie.addPointStep.step2
-              .coordinates,
-          x: content.voorbereiding.vluchtplanInformatie.addPointStep.step2.x,
-          y: content.voorbereiding.vluchtplanInformatie.addPointStep.step2.y,
-          longitude:
-            content.voorbereiding.vluchtplanInformatie.addPointStep.step2.long,
-          latitude:
-            content.voorbereiding.vluchtplanInformatie.addPointStep.step2.lat,
-        }}
-      />
+    <div className={addPointShellClass}>
+      <div className={addPointBodyClass}>
+        <CoordinateFields
+          coordinateSystem={coords.coordinateSystem}
+          setCoordinateSystem={state.setCoordinateSystem}
+          xCoord={coords.xCoord}
+          setXCoord={coords.setXCoord}
+          yCoord={coords.yCoord}
+          setYCoord={coords.setYCoord}
+          longitude={coords.longitude}
+          setLongitude={coords.setLongitude}
+          latitude={coords.latitude}
+          setLatitude={coords.setLatitude}
+          labels={{
+            coordinateSystem:
+              content.voorbereiding.vluchtplanInformatie.addPointStep.step2
+                .Coördinatensysteem,
+            coordinates:
+              content.voorbereiding.vluchtplanInformatie.addPointStep.step2
+                .coordinates,
+            x: content.voorbereiding.vluchtplanInformatie.addPointStep.step2.x,
+            y: content.voorbereiding.vluchtplanInformatie.addPointStep.step2.y,
+            longitude:
+              content.voorbereiding.vluchtplanInformatie.addPointStep.step2.long,
+            latitude:
+              content.voorbereiding.vluchtplanInformatie.addPointStep.step2.lat,
+          }}
+        />
+      </div>
 
-      <div className="mt-6 flex justify-end gap-x-1 text-[12px]">
+      <div className={addPointFooterClass}>
         <button
           type="button"
           onClick={() => setAddPointStep(1)}
-          className="secondary-button"
+          className="secondary-button mr-auto"
         >
           {content.common.vorige}
         </button>

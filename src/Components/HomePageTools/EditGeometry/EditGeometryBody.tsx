@@ -71,6 +71,8 @@ export function EditGeometryBody({ m, h }: { m: Model; h: Handlers }) {
           onOpenFilter={() => m.setOpenFilter(true)}
           dbGeometries={m.dbGeometries}
           filteredGeometries={m.filteredGeometries}
+          selectedGeometry={m.selectedGeometry}
+          onSelectGeometry={m.setSelectedGeometry}
           onEditClick={h.handleEditClick}
           onDeleteClick={h.handleDeleteClick}
         />

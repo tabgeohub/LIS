@@ -26,6 +26,7 @@ export default function Buttons({
         },
         {
           label: content.common.wijzigen,
+          variant: "secondary",
           onClick: withLog("User clicked 'Change' button", () => setStep("edit")),
           disabled: selectedEmail === null,
         },

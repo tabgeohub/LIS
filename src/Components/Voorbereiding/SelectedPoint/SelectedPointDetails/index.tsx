@@ -8,6 +8,7 @@ import { buildSelectedPointDetails } from "./selectedPointDetailsData";
 import { pointActionIcons } from "Components/Common/pointActionIcons";
 import { SelectedPointActions } from "./SelectedPointActions";
 import { SelectedPointDetailsList } from "./SelectedPointDetailsList";
+import { FiMapPin } from "react-icons/fi";
 import {
   panelBodyClass,
   panelCloseButtonClass,
@@ -83,7 +84,7 @@ export default function SelectedPointDetails() {
   };
 
   return (
-    <div>
+    <div className="flex min-h-0 flex-1 flex-col bg-shell-ribbon">
       <div className={panelSectionHeaderClass}>
         <h4 className={panelSectionTitleClass}>Beschrijving</h4>
         <button
@@ -96,9 +97,14 @@ export default function SelectedPointDetails() {
         </button>
       </div>
 
-      <div className={panelBodyClass}>
+      <div className={`min-h-0 flex-1 overflow-y-auto thin-scrollbar ${panelBodyClass}`}>
+        <div className="flex min-w-0 items-center gap-3 rounded-lg border border-shell-border bg-white p-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-md bg-blue-50 text-primary"><FiMapPin className="size-5" aria-hidden /></span>
+          <span className="min-w-0 break-words text-sm font-semibold text-shell-text">{clickedPoint.omschrijving || "Aandachtspunt"}</span>
+        </div>
         <SelectedPointActions actions={actions} />
-        <p className="text-xs font-semibold text-text-muted">{labels.details}</p>
+        <div className="rounded-lg border border-shell-border bg-white p-3">
+        <p className="text-sm font-semibold text-shell-text">{labels.details}</p>
         <SelectedPointDetailsList
           details={buildSelectedPointDetails({
             point: clickedPoint,
@@ -106,6 +112,7 @@ export default function SelectedPointDetails() {
             organizations,
           })}
         />
+        </div>
       </div>
     </div>
   );

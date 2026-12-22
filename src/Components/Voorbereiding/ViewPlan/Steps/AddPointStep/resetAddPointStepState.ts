@@ -31,6 +31,7 @@ export function removeAddPointMapGraphics(input: {
 export function resetAddPointFormState(input: {
   graphicsLayer: __esri.GraphicsLayer | null;
   graphicsLayerHover: __esri.GraphicsLayer | null;
+  redGraphicsLayer: __esri.GraphicsLayer | null;
   setOpenTable: (value: boolean) => void;
   setOpenFilter: (value: boolean) => void;
   setAddPointStep: (value: number) => void;
@@ -51,6 +52,7 @@ export function resetAddPointFormState(input: {
   input.setOpenFilter(false);
   input.graphicsLayer?.removeAll();
   input.graphicsLayerHover?.removeAll();
+  input.redGraphicsLayer?.removeAll();
   input.setAddPointStep(1);
   input.setXCoord(0);
   input.setYCoord(0);

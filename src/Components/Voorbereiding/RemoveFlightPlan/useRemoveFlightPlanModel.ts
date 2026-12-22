@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useDeleteFlightPlan } from "Components/Voorbereiding/RemoveFlightPlan/useDeleteFlightPlan";
 import { useFilterPlans } from "hooks/filters/useFilterPlans";
 import {
@@ -22,9 +22,16 @@ export function useRemoveFlightPlanModel() {
   });
 
   const allPlans = useMemo(
-    () => visibleRemovePlans({ plans, showAllPlans }),
-    [plans, showAllPlans]
+    () => visibleRemovePlans({ plans: store.filteredPlans, showAllPlans }),
+    [store.filteredPlans, showAllPlans]
   );
+
+  useEffect(() => {
+    if (!loading && store.selectedPlan && !allPlans?.some((plan) => plan.id === store.selectedPlan?.id)) {
+      store.setSelectedPlan(null);
+      store.setOpenDeleteModal(false);
+    }
+  }, [allPlans, loading, store.selectedPlan, store.setSelectedPlan, store.setOpenDeleteModal]);
 
   return {
     setFilterTerm: store.setFilterTerm,

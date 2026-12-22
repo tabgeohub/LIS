@@ -12,18 +12,19 @@ export default function SelectFormik({
   options: { label: string; value: string }[];
 }) {
   return (
-    <div className="grid grid-cols-6 gap-x-2 items-center">
-      <label className="col-span-2 labelClass" htmlFor={name}>
+    <div className="space-y-1">
+      <label className="block text-sm font-medium text-shell-label" htmlFor={name}>
         {label}
       </label>
 
-      <div className="col-span-4">
+      <div>
         <Field
           name={name}
+          id={name}
           as="select"
           required={required}
           placeholder={label}
-          className="inputClass"
+          className="inputClass !w-full !text-sm"
         >
           {options.map((option) => (
             <option

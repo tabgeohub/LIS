@@ -7,6 +7,8 @@ import { useUpdateData } from "api-hooks/mutations";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
 import { formatConfirmMessage } from "helpers/format/formatConfirmMessage";
+import FlightPlanSummary from "Components/Common/FlightPlanSummary";
+import { FiAlertTriangle } from "react-icons/fi";
 
 export default function ConfirmModal({
   open,
@@ -41,13 +43,13 @@ export default function ConfirmModal({
   }
 
   const line1 = formatConfirmMessage(modal.body.line1, {
-    plan: selectedPlan?.omschrijving ?? "",
+    plan: selectedPlan?.omschrijving?.trim() || selectedPlan?.vluchtnummer || "",
     status: "uitgevoerd",
   });
 
   return (
     <Modal
-      className={modalPanelChromeHostWideClass}
+      className={`${modalPanelChromeHostWideClass} max-h-[90vh] !overflow-y-auto`}
       isOpen={open}
       setIsOpen={setOpen}
     >
@@ -81,10 +83,27 @@ export default function ConfirmModal({
             </>
           }
         >
-          <div className="space-y-2">
-            <p className="text-sm text-text">{line1}</p>
-            <p className="text-sm text-text">{modal.body.line2}.</p>
-            <p className="text-sm text-text">{modal.body.line3}</p>
+          <div className="space-y-3">
+            {selectedPlan && (
+              <div className="flight-plan-card p-3">
+                <FlightPlanSummary
+                  plan={{
+                    ...selectedPlan,
+                    omschrijving: selectedPlan.omschrijving?.trim() === selectedPlan.vluchtnummer?.trim()
+                      ? ""
+                      : selectedPlan.omschrijving,
+                  }}
+                />
+              </div>
+            )}
+            <p className="text-sm text-shell-text">{line1}</p>
+            <div className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+              <FiAlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden />
+              <div className="space-y-2">
+                <p>{modal.body.line2}</p>
+                <p className="font-semibold">{modal.body.line3}</p>
+              </div>
+            </div>
           </div>
         </ConfirmModalChrome>
         <WizardLoadingOverlay show={loading} />

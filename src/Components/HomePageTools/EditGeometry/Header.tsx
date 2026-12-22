@@ -37,7 +37,7 @@ export default function Header({
           <FiFilter aria-hidden />
         </button>
       </div>
-      <p role="status" className="min-h-9 py-1.5 text-xs text-slate-500">
+      <p role="status" className="min-h-9 py-1.5 text-sm text-shell-label">
         {resultCount} van {dbGeometries.length} geometrie
         {dbGeometries.length !== 1 ? "ën" : ""}
       </p>

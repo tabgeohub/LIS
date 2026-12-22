@@ -3,6 +3,7 @@ import { useAuth } from "hooks/zustand/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import LogoutModal from "./LogoutModal";
+import DisplayScaleControl from "./DisplayScaleControl";
 import { useLocation } from "react-router-dom";
 import useLogAction from "hooks/useLogAction";
 import { lisFade, lisFadeDown } from "@helpers/motion/lisMotion";
@@ -25,7 +26,6 @@ function MenuLink({
   return (
     <a
       href={href}
-      role="menuitem"
       className={classNames(
         menuItemBaseClass,
         "text-primary hover:bg-primary-muted focus-visible:bg-primary-muted"
@@ -74,6 +74,7 @@ export default function UserList({
     }
 
     if (isOpen) {
+      userListRef.current?.focus();
       document.addEventListener("mousedown", handleClickOutside);
       document.addEventListener("keydown", handleEscape);
     }
@@ -111,10 +112,12 @@ export default function UserList({
           <div className="relative h-full w-full">
             <motion.div
               ref={userListRef}
-              role="menu"
+              role="dialog"
+              aria-label="Gebruikersmenu"
+              tabIndex={-1}
               {...lisFadeDown}
               onClick={(e) => e.stopPropagation()}
-              className="absolute right-0 top-3 w-[240px] origin-top-right cursor-default overflow-hidden rounded-panel border border-border bg-white shadow-jubilation"
+              className="absolute right-0 top-3 max-h-[calc(100%-0.75rem)] w-[min(19rem,100%)] origin-top-right cursor-default overflow-y-auto rounded-panel border border-border bg-white shadow-jubilation outline-none"
             >
               <div className="border-b border-border bg-surface px-4 py-2.5">
                 <p className="truncate text-sm font-semibold text-text">
@@ -144,10 +147,11 @@ export default function UserList({
                 )}
               </div>
 
+              <DisplayScaleControl />
+
               <div className="border-t border-border py-1">
                 <button
                   type="button"
-                  role="menuitem"
                   onClick={() => {
                     setOpenLogoutModal(true);
 

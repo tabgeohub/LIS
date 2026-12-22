@@ -9,10 +9,11 @@ export default function CoordinateSystemSelect({
 }) {
   return (
     <div>
-      <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
+      <label htmlFor="geometry-coordinate-system" className="mb-1 block text-sm font-medium text-shell-label">
         Coördinatensysteem
       </label>
       <select
+        id="geometry-coordinate-system"
         className="inputClass w-full"
         value={coordinateSystem}
         onChange={(e) => setCoordinateSystem(e.target.value as SpatialReference)}

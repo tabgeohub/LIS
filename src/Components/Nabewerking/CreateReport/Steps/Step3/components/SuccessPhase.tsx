@@ -1,6 +1,5 @@
 import { FaCopy, FaDownload } from "react-icons/fa6";
 import { useContent } from "hooks/useContent";
-import useLogAction from "hooks/useLogAction";
 import type { DownloadInfo } from "../types";
 
 interface SuccessPhaseProps {
@@ -8,7 +7,6 @@ interface SuccessPhaseProps {
   isDownloading: boolean;
   onDirectDownload: () => void;
   onCopyLink: () => void;
-  onClose: () => void;
 }
 
 export default function SuccessPhase({
@@ -16,23 +14,21 @@ export default function SuccessPhase({
   isDownloading,
   onDirectDownload,
   onCopyLink,
-  onClose,
 }: SuccessPhaseProps) {
   const content = useContent();
-  const logAction = useLogAction();
 
   return (
-    <div className="flex flex-col items-start p-4">
-      <p className="text-[14px]">
+    <div className="rounded-lg border border-border bg-white p-3">
+      <p className="text-sm text-shell-label">
         {content.nabewerking.createReport.step3.done.instruction}
       </p>
 
-      <div className="flex flex-col my-4 space-y-3">
+      <div className="mt-4 flex flex-col gap-2">
         <button
           onClick={onDirectDownload}
           disabled={isDownloading}
           aria-busy={isDownloading}
-          className={`primary-button flex w-[210px] items-center justify-between !px-3 !text-[14px] ${
+          className={`primary-button min-h-11 w-full gap-2 !px-3 ${
             isDownloading ? "cursor-not-allowed opacity-70" : ""
           }`}
         >
@@ -69,7 +65,7 @@ export default function SuccessPhase({
         <button
           onClick={onCopyLink}
           disabled={!downloadInfo?.url}
-          className={`secondary-button flex w-[210px] items-center justify-between !px-3 !text-[14px] ${
+          className={`secondary-button min-h-11 w-full gap-2 !px-3 ${
             !downloadInfo?.url ? "cursor-not-allowed opacity-50" : ""
           }`}
         >
@@ -80,18 +76,6 @@ export default function SuccessPhase({
         </button>
       </div>
 
-      <button
-        onClick={() => {
-          onClose();
-          logAction({
-            message: "User clicked 'Previous' button",
-            step: "Third step",
-          });
-        }}
-        className="quiet-button ml-auto"
-      >
-        {content.nabewerking.createReport.step3.done.buttons.close}
-      </button>
     </div>
   );
 }

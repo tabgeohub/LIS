@@ -16,11 +16,12 @@ export default function AddPoint({
   const [step, setStep] = useState<number>(1);
 
   return (
-    <div>
-      <div className="relative flex min-h-8 items-center px-2">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="relative flex min-h-12 shrink-0 items-center justify-center border-b border-shell-border bg-white px-12 py-2">
         <PanelHelpButton className="absolute left-1 top-1/2 z-30 -translate-y-1/2" />
+        <h4 className="text-center text-sm font-semibold text-shell-text">Aandachtspunten toevoegen aan vluchtplan</h4>
       </div>
-      {step === 1 && <Step1 setStep={setStep} setFase={setFase} />}
+      {step === 1 && <Step1 setStep={setStep} setFase={setFase} pointCount={pointsData.length} />}
 
       {step === 2 && (
         <Step2

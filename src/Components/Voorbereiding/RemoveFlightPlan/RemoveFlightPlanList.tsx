@@ -1,7 +1,14 @@
+import { FiList } from "react-icons/fi";
 import { FlightPlanType } from "Types";
 import SinglePlan from "./SinglePlan";
 import Loading from "./Loading";
 import { AllPlansCheckbox } from "./AllPlansCheckbox";
+import {
+  removeFlightPlanEmptyCardClass,
+  removeFlightPlanEmptyIconClass,
+  removeFlightPlanListClass,
+} from "./removeFlightPlanChrome";
+import { resolveRemoveFlightPlanListView } from "./resolveRemoveFlightPlanListView";
 
 export function RemoveFlightPlanList(props: {
   showAllPlans: boolean;
@@ -11,22 +18,23 @@ export function RemoveFlightPlanList(props: {
   emptyMessage: string;
 }) {
   const { loading, allPlans, emptyMessage } = props;
+  const view = resolveRemoveFlightPlanListView({ loading, allPlans });
+
   return (
     <>
       <AllPlansCheckbox
         showAllPlans={props.showAllPlans}
         setShowAllPlans={props.setShowAllPlans}
       />
-      <div className="flight-plan-list">
-        {loading && <Loading />}
-        {(!allPlans || allPlans.length === 0) && (
-          <div className="flex flex-col items-center justify-center">
-            <p className="text-center text-gray-400 text-[12px]">
-              {emptyMessage}
-            </p>
+      <div className={removeFlightPlanListClass}>
+        {view === "loading" && <Loading />}
+        {view === "empty" && (
+          <div role="status" className={removeFlightPlanEmptyCardClass}>
+            <FiList aria-hidden className={removeFlightPlanEmptyIconClass} />
+            <p className="min-w-0">{emptyMessage.trim()}</p>
           </div>
         )}
-        {!loading &&
+        {view === "list" &&
           allPlans?.map((plan: FlightPlanType) => (
             <SinglePlan key={plan.id} plan={plan} />
           ))}

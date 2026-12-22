@@ -8,15 +8,12 @@ import Waarnemingen from "./Actions/Waarnemingen";
 import { useFinishedPlansState } from "Components/Nabewerking/VluchtenZoeken/useFinishedPlansState";
 import useDrawPath from "hooks/hover-click/useDrawPath";
 import { useSingleFinishedPlan } from "api-hooks/finishedPlans";
-import { FinishedFlightPlanType } from "Types/finished_plans";
 import LoadingBars from "Components/Common/LoadingBars";
 import { useContent } from "hooks/useContent";
 import { useRenderPlanPoints } from "../../hooks/useRenderPlanPoints";
 import { useRenderPlanGeometries } from "../../hooks/useRenderPlanGeometries";
 import { useFilterPlanPoints } from "../../hooks/useFilterPlanPoints";
 import { useUpdateSelectedPlan } from "../../hooks/useUpdateSelectedPlan";
-import { panelBodyClass } from "Components/HomePage/Body/Left/Common/leftPanelStyles";
-import { classNames } from "helpers/dom/classNames";
 
 export type ActionType =
   | "none"
@@ -48,13 +45,14 @@ export default function Step2() {
   useRenderPlanGeometries();
 
   return (
-    <div className={classNames("h-full", panelBodyClass)}>
+    <div className="relative h-full">
       {action === "none" && (
-        <>
-          <NoneAction />
-
+        <div className="flex h-full min-h-0 flex-col">
+          <div className="thin-scrollbar min-h-0 overflow-y-auto">
+            <NoneAction />
+          </div>
           <Buttons setAction={setAction} />
-        </>
+        </div>
       )}
 
       {action === "vluchtBewerken" && <EditFlight setAction={setAction} />}

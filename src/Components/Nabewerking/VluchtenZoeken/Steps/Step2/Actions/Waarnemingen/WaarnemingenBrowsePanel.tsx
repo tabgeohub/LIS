@@ -21,7 +21,7 @@ export function WaarnemingenBrowsePanel(props: {
     <>
       <ScrollButtonsLayout
         setFilterTerm={model.setValue}
-        className="h-[93%]"
+        className="observation-layout"
         buttons={
           <WaarnemingenButtons
             setAction={setAction}

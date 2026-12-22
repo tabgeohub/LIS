@@ -10,6 +10,7 @@ import { useRenderGeometries } from "./hooks/useRenderGeometries";
 import Points from "./Points";
 import Geometries from "./Geometries";
 import { filterPointsForPlan } from "hooks/filters/filterPlanPoints";
+import FlightPlanSummary from "Components/Common/FlightPlanSummary";
 
 export default function Step2() {
   const {
@@ -83,16 +84,21 @@ export default function Step2() {
   }
 
   return (
-    <div className="space-y-[1px]">
-      <div className="text-[13px] ml-4 flex text-blue-500 items-center gap-x-2 mt-2 font-medium">
-        <button onClick={handleSelectAll}>Selecteer alle</button>
-
-        <div className="h-[16px] w-[1px] bg-blue-300" />
-
-        <button onClick={handleSelectNone}>Selecteer geen</button>
+    <div className="space-y-3 bg-slate-50 p-3">
+      <div className="flight-plan-card p-3">
+        <FlightPlanSummary plan={selectedPlan}
+          count={(selectedPlan.points_data?.length ?? 0) + (selectedPlan.geometries?.length ?? 0)} />
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className="panel-action-link panel-action-link--primary" onClick={handleSelectAll}>Selecteer alle</button>
+        <button type="button" className="panel-action-link panel-action-link--primary" onClick={handleSelectNone}>Selecteer geen</button>
+        <span role="status" className="ml-auto text-sm text-shell-label">{selectedPoints.length + selectedGeometries.length} geselecteerd</span>
       </div>
 
-      {/* Points */}
+      {selectedPlan.points_data.length === 0 && !(selectedPlan.geometries?.length) && (
+        <p className="p-3 text-sm text-shell-label">Geen aandachtspunten of geometrieën gevonden.</p>
+      )}
+      <div className="space-y-2">
       <Points
         points={selectedPlan.points_data}
         selectedPoints={selectedPoints}
@@ -107,6 +113,7 @@ export default function Step2() {
         onSelectGeometry={handleSelectGeometry}
         onFocusGeometry={(geometryId) => setSelectedGeometries([geometryId])}
       />
+      </div>
     </div>
   );
 }

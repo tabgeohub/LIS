@@ -23,7 +23,7 @@ export default function Head({
   return (
     <div className="min-w-0 max-w-full overflow-hidden">
       <div className="flex min-w-0 items-center justify-between gap-2 border-b border-border px-3 py-1.5">
-        <h4 className="min-w-0 truncate text-sm font-medium text-text">
+        <h4 className="min-w-0 truncate text-lg font-medium text-text">
           {isViewPlan ? `Onderdelen · ${vluchtnummer} (${pointsTable.length + (geometriesTable?.length ?? 0)})` : `Aandachtspunten vluchtplan '${vluchtnummer}' (${pointsTable.length})`}
         </h4>
         <div className="flex gap-x-2">

@@ -10,6 +10,11 @@ import { TfiMoreAlt } from "react-icons/tfi";
 import usePointListMapActions from "hooks/hover-click/usePointListMapActions";
 
 import { POINT_CORE_DISPLAY_COLUMNS } from "helpers/points/pointColumnKeys";
+import {
+  MORE_ACTIONS_LABEL,
+  rowIconButtonClass,
+  starButtonLabel,
+} from "../../bottomPanelClasses";
 import DraggableTableHeader from "../common/components/DraggableTableHeader";
 
 const allColumnsPoints = [...POINT_CORE_DISPLAY_COLUMNS];
@@ -75,13 +80,16 @@ export default function PointsTable({
                   <div className="flex items-center gap-1 leading-none">
                     <button
                       type="button"
+                      aria-pressed={isStarred}
+                      aria-label={starButtonLabel(isStarred)}
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleStarPoint(point);
                       }}
-                      className="p-0.5"
+                      className={rowIconButtonClass}
                     >
                       <FaStar
+                        aria-hidden
                         className={`block h-4 w-4 shrink-0 ${
                           isStarred ? "text-primary" : "text-text-muted"
                         }`}
@@ -90,6 +98,7 @@ export default function PointsTable({
 
                     <button
                       type="button"
+                      aria-label={MORE_ACTIONS_LABEL}
                       onClick={(e) => {
                         const rect = (
                           e.currentTarget as HTMLButtonElement
@@ -102,9 +111,9 @@ export default function PointsTable({
                           left: rect.left,
                         });
                       }}
-                      className="p-0.5"
+                      className={rowIconButtonClass}
                     >
-                      <TfiMoreAlt className="block h-4 w-4 shrink-0" />
+                      <TfiMoreAlt aria-hidden className="block h-4 w-4 shrink-0" />
                     </button>
                   </div>
                 </td>

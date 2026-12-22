@@ -1,4 +1,5 @@
 import { classNames } from "helpers/dom/classNames";
+import { pointsTabCountClass, pointsTabListClass } from "../../../bottomPanelClasses";
 
 interface TabButtonsProps {
   tab: string;
@@ -29,7 +30,7 @@ export default function TabButtons({
     <div
       role="tablist"
       aria-label="Tabelweergave"
-      className="flex min-w-0 max-w-full shrink-0 gap-1 overflow-hidden border-b border-border bg-surface-sunken px-3 pb-0 pt-2"
+      className={pointsTabListClass}
     >
       {tabs.map(({ id, label, count }) => {
         const isActive = tab === id;
@@ -52,7 +53,7 @@ export default function TabButtons({
             <span>{label}</span>
             <span
               className={classNames(
-                "inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-xs tabular-nums",
+                pointsTabCountClass,
                 isActive
                   ? "bg-primary/10 font-semibold text-primary"
                   : "bg-surface text-text-muted"

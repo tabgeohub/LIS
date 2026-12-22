@@ -1,16 +1,16 @@
-import { PointListBufferActions } from "./PointListBufferActions";
-import { PointListBufferFields } from "./PointListBufferFields";
+import { BufferOptionsForm } from "../bufferOptions/BufferOptionsForm";
 import type { PointListBufferFormInput } from "./PointListBufferFormTypes";
 
 export function PointListBufferForm(input: PointListBufferFormInput) {
   return (
-    <div className="p-4 bg-white shadow rounded w-full  space-y-4">
-      <PointListBufferFields {...input} />
-      <PointListBufferActions
-        onClear={input.onClear}
-        onCancel={input.onCancel}
-        onBuffer={input.onBuffer}
-      />
-    </div>
+    <BufferOptionsForm
+      distance={input.distance}
+      setDistance={input.setDistance}
+      unit={input.unit}
+      setUnit={input.setUnit}
+      onClear={input.onClear}
+      onCancel={input.onCancel}
+      onBuffer={input.onBuffer}
+    />
   );
 }

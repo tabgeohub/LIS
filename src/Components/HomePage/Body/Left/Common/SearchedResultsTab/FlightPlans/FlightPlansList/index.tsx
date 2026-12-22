@@ -30,7 +30,7 @@ export default function FlightPlansList({
   const [starredPlans, setStarredPlans] = useState<FlightPlanType[]>([]);
 
   return (
-    <div className="relative">
+    <div className="relative flex h-full min-h-0 flex-col">
       <Header
         flightPlansData={flightPlansData}
         setFase={setFase}

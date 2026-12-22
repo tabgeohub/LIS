@@ -62,7 +62,7 @@ export default function Step1() {
             <FiFilter aria-hidden />
           </button>
         </div>
-        <p role="status" className="mt-1.5 text-right text-xs text-slate-500">
+        <p role="status" className="mt-1.5 text-right text-sm leading-[22px] tabular-nums text-shell-label">
           {isPending
             ? "Vluchtplannen laden…"
             : `${filteredPlans.length} ${filteredPlans.length === 1 ? "resultaat" : "resultaten"}`}

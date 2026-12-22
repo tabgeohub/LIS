@@ -2,7 +2,9 @@ import { FinishedGeometryType } from "Types/finished_plans";
 import useLogAction from "hooks/useLogAction";
 import useGeometryClick from "hooks/hover-click/useGeometryClick";
 import useGeometryListHover from "hooks/hover-click/useGeometryListHover";
-import { SingleGeometryCardBody } from "./SingleGeometryCardBody";
+import { TbLine, TbPolygon } from "react-icons/tb";
+import { ObservationCard } from "./ObservationCard";
+import { geometryHasAttachments } from "./singleGeometryHelpers";
 
 type Props = {
   geometry: FinishedGeometryType;
@@ -22,10 +24,15 @@ export default function SingleGeometry({
   const selected = selectedGeometry?.id === geometry.id;
 
   return (
-    <div
+    <ObservationCard
+      title={geometry.geometry_omschrijving || `Geometrie ${geometry.id}`}
+      type={geometry.geometry_type === "polygon" ? "Veelhoek" : "Lijn"}
+      icon={geometry.geometry_type === "polygon" ? TbPolygon : TbLine}
+      tone={geometry.geometry_type === "polygon" ? "bg-amber-50 text-amber-800" : "bg-green-50 text-green-700"}
+      selected={selected}
+      attachmentCount={geometryHasAttachments(geometry).attachmentCount}
       onMouseEnter={() => handleHoveredGeometry(geometry)}
       onMouseLeave={handleRemoveHoveredGeometry}
-      className={`relative cursor-pointer p-1.5 transition-colors ${selected ? "bg-primary-muted" : "hover:bg-primary-muted"}`}
       onClick={() => {
         setSelectedGeometry(geometry);
         logAction({
@@ -33,8 +40,6 @@ export default function SingleGeometry({
           step: "Second step - Edit point",
         });
       }}
-    >
-      <SingleGeometryCardBody geometry={geometry} />
-    </div>
+    />
   );
 }

@@ -29,7 +29,7 @@ export default function ChangeFlightPlanStatus() {
       setFilterTerm={setFilterTerm}
       onOpenFilter={() => setOpenFilter(true)}
       buttons={<Buttons />}
-      className="h-full"
+      className="observation-layout"
     >
       <ChangeFlightPlanStatusList
         filteredPlans={filteredPlans}

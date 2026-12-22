@@ -4,6 +4,7 @@ import ClickedPlan from "./ClickedPlan";
 import { FlightPlanType } from "Types";
 import { useMapViewState } from "hooks/zustand/ui";
 import { FaStar } from "react-icons/fa6";
+import FlightPlanSummary from "Components/Common/FlightPlanSummary";
 import useLogAction from "hooks/useLogAction";
 import {
   addPlanStarGraphic,
@@ -90,33 +91,32 @@ export default function List({
   };
 
   return (
-    <div className="relative w-full text-sm text-gray-400">
+    <div className="flight-plan-list thin-scrollbar relative min-h-0 flex-1 overflow-y-auto text-sm text-shell-text">
       {flightPlansData.map((plan) => {
         const isStarred = starredPlans.some((p) => p.id === plan.id);
         return (
-          <div
+          <div className="flight-plan-card flex-col p-3"
             key={plan.id}
             onMouseEnter={() => HoveredPlan(plan)}
             onMouseLeave={() => handleMouseLeave(plan)}
           >
-            <div className="flex items-center justify-between border-b border-border px-2 py-[2px] hover:bg-primary-muted">
-              <div className="relative flex items-center gap-2 text-sm font-medium text-gray-800">
-                <FaStar
+            <div className="flex w-full items-start gap-2">
+              <button type="button" aria-label={isStarred ? "Selectie opheffen" : "Selecteren"} aria-pressed={isStarred}
+                className="grid size-9 shrink-0 place-items-center rounded-control hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleStarPlan(plan);
+                }}>
+                <FaStar aria-hidden
                   className={`cursor-pointer ${
                     isStarred ? "text-blue-500" : "text-gray-400"
                   }`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleStarPlan(plan);
-                  }}
                 />
-                <span>{plan.omschrijving}</span>
-              </div>
+              </button>
+              <FlightPlanSummary plan={plan} />
 
-              <div className="relative flex gap-x-2 my-auto">
-                <span className="my-auto">
-                  <IoIosArrowForward
-                    className="text-gray-500 my-auto cursor-pointer"
+              <div className="flex shrink-0 items-center gap-1 text-shell-label">
+                <button type="button" aria-label="Details bekijken" className="grid size-9 place-items-center rounded-control hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                     onClick={() => {
                       setFlightPlanDetails(true);
                       setFlightPlan(plan);
@@ -131,14 +131,10 @@ export default function List({
                           planId: plan.id,
                         },
                       });
-                    }}
-                  />
-                </span>
-                <span className="text-gray-500 my-auto text-xl font-bold">
-                  |
-                </span>
-                <TfiMoreAlt
-                  className="text-gray-500 my-auto cursor-pointer"
+                    }}>
+                  <IoIosArrowForward aria-hidden />
+                </button>
+                <button type="button" aria-label="Meer acties" className="grid size-9 place-items-center rounded-control hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                   onClick={(e) => {
                     setFlightPlan(plan);
 
@@ -157,8 +153,9 @@ export default function List({
                         planId: plan.id,
                       },
                     });
-                  }}
-                />
+                  }}>
+                  <TfiMoreAlt aria-hidden />
+                </button>
               </div>
             </div>
           </div>
@@ -168,10 +165,10 @@ export default function List({
       {clickedPointPosition && (
         <div
           ref={popupRef}
-          className="fixed bg-white max-w-[300px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-50"
+          className="fixed z-50 max-h-[min(60vh,400px)] w-[min(320px,calc(100vw-16px))] overflow-y-auto rounded-lg border border-shell-border bg-white shadow-lg thin-scrollbar"
           style={{
-            top: clickedPointPosition.top - 30,
-            left: clickedPointPosition.left + 20,
+            top: Math.max(8, Math.min(clickedPointPosition.top, window.innerHeight - 180)),
+            left: Math.max(8, Math.min(clickedPointPosition.left - 280, window.innerWidth - 328)),
           }}
         >
           <ClickedPlan flightPlan={flightPlan!} />
