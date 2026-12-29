@@ -17,7 +17,7 @@ export async function updateFlightPlanStatus(req: Request, res: Response): Promi
       await client.query("ROLLBACK"); res.status(plan ? 403 : 404).json({ code: plan ? "PLAN_REGION_FORBIDDEN" : "PLAN_NOT_FOUND" }); return;
     }
     let refusal = refuseStatusChange(plan.status, status.trim());
-    if (!refusal && status.trim() === "closed" && (await selectAttachmentsIdsByPlanId(client, id)).rows.length > 0) {
+    if (!refusal && status.trim() === "didnt-happen" && (await selectAttachmentsIdsByPlanId(client, id)).rows.length > 0) {
       refusal = { code: "RESULTS_EXIST", message: "Deze vlucht heeft inspectieresultaten en kan niet worden afgesloten." };
     }
     if (refusal) { await client.query("ROLLBACK"); res.status(409).json(refusal); return; }

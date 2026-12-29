@@ -53,12 +53,12 @@ const tests: Record<string, () => Promise<void>> = {
   },
   async "a flight without results can be closed"() {
     const plan = { status: "prepared", results: 0 };
-    const { res } = await setStatus("closed", plan);
+    const { res } = await setStatus("didnt-happen", plan);
     assert.equal(res.statusCode, 200);
-    assert.equal(plan.status, "closed");
+    assert.equal(plan.status, "didnt-happen");
   },
   async "a flight with results cannot be closed"() {
-    await refused(setStatus("closed", { status: "prepared", results: 1 }), "RESULTS_EXIST");
+    await refused(setStatus("didnt-happen", { status: "prepared", results: 1 }), "RESULTS_EXIST");
   },
   async "release and preparation still work"() {
     for (const next of ["prepared", "pre-prepared", "in-progress"]) {
@@ -70,7 +70,7 @@ const tests: Record<string, () => Promise<void>> = {
   },
   async "a plan edit cannot set finished or closed"() {
     await refused(editPlan("finished", { status: "prepared", results: 0 }), "STATUS_REQUIRES_RESULTS");
-    await refused(editPlan("closed", { status: "prepared", results: 0 }), "STATUS_CHANGE_NOT_ALLOWED");
+    await refused(editPlan("didnt-happen", { status: "prepared", results: 0 }), "STATUS_CHANGE_NOT_ALLOWED");
   },
   async "a stale plan edit cannot reopen a finished flight"() {
     await refused(editPlan("prepared", { status: "finished", results: 1 }), "PLAN_ALREADY_FINISHED");
@@ -81,7 +81,7 @@ const tests: Record<string, () => Promise<void>> = {
   },
   async "a new plan cannot start as finished or closed"() {
     await refused(newPlan("finished"), "STATUS_REQUIRES_RESULTS");
-    await refused(newPlan("closed"), "STATUS_CHANGE_NOT_ALLOWED");
+    await refused(newPlan("didnt-happen"), "STATUS_CHANGE_NOT_ALLOWED");
     assert.equal((await newPlan("pre-prepared")).res.statusCode, 201);
   },
   async "a completion without points is rejected by both writers"() {

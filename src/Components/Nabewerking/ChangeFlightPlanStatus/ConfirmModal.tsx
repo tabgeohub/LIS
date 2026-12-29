@@ -32,7 +32,7 @@ export default function ConfirmModal({
     update({
       data: {
         id: selectedPlan?.id,
-        status: "closed",
+        status: "didnt-happen",
       },
       onSuccess: () => {
         setSelectedPlan(null);
