@@ -1,7 +1,11 @@
 import type { EnrichedPointType } from "Types";
 
-type DeleteFn = (args: { id: number }) => Promise<unknown>;
+type DeleteFn = (args: {
+  id: number;
+  onSuccess: () => void;
+}) => Promise<unknown>;
 
+/** deleteData resolves after a refusal too, so only onSuccess marks a delete. */
 export async function deletePointsCollectingIds(
   selectedPoints: EnrichedPointType[],
   deleteData: DeleteFn
@@ -9,8 +13,10 @@ export async function deletePointsCollectingIds(
   const deletedIds: number[] = [];
   for (const point of selectedPoints) {
     try {
-      await deleteData({ id: point.id });
-      deletedIds.push(point.id);
+      await deleteData({
+        id: point.id,
+        onSuccess: () => deletedIds.push(point.id),
+      });
     } catch (error) {
       console.error(`Error deleting point ${point.id}:`, error);
     }

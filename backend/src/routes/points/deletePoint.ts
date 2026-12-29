@@ -5,6 +5,12 @@ import {
   runInTransaction,
   sendDeleteError,
 } from "../../helpers/entities/entityDeleteHelpers";
+import {
+  ResultsExistError,
+  sendResultsExist,
+} from "../../helpers/entities/refuseDeleteWithResults";
+import { selectPointOmschrijving } from "../../helpers/repositories/pointsRepo";
+import { pool } from "../../db";
 import { deletePointInTransaction } from "./deletePointHelpers";
 import { authorizeEntityRegion } from "../flightPlans/entityRegionAccess";
 
@@ -32,6 +38,11 @@ export async function deletePoint(req: Request, res: Response): Promise<void> {
       ...result,
     });
   } catch (err) {
+    if (err instanceof ResultsExistError) {
+      const name = await selectPointOmschrijving(pool, pointId).catch(() => null);
+      await sendResultsExist(req, res, { label: name ?? "Dit punt", error: err });
+      return;
+    }
     sendDeleteError({ res, entityLabel: "point", err });
   }
 }

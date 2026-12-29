@@ -142,6 +142,21 @@ export async function pointExistsById(db: Queryable, pointId: number) {
   return (result.rowCount ?? 0) > 0;
 }
 
+export async function lockPointsByIds(db: Queryable, pointIds: number[]) {
+  return db.query(
+    `SELECT id FROM lis.points WHERE id = ANY($1::int[]) ORDER BY id FOR UPDATE`,
+    [pointIds]
+  );
+}
+
+export async function selectPointOmschrijving(db: Queryable, pointId: number) {
+  const result = await db.query<{ omschrijving: string | null }>(
+    `SELECT omschrijving FROM lis.points WHERE id = $1`,
+    [pointId]
+  );
+  return result.rows[0]?.omschrijving?.trim() || null;
+}
+
 export async function deletePointById(db: Queryable, pointId: number) {
   return db.query("DELETE FROM lis.points WHERE id = $1 RETURNING *", [
     pointId,

@@ -6,6 +6,10 @@ import {
   runInTransaction,
   sendDeleteError,
 } from "../../helpers/entities/entityDeleteHelpers";
+import {
+  ResultsExistError,
+  sendResultsExist,
+} from "../../helpers/entities/refuseDeleteWithResults";
 import { deleteGeometryCascade } from "./deleteGeometryCascade";
 import { authorizeEntityRegion } from "../flightPlans/entityRegionAccess";
 
@@ -37,6 +41,10 @@ export async function deleteGeometry(req: Request, res: Response): Promise<void>
       ...result,
     });
   } catch (err) {
+    if (err instanceof ResultsExistError) {
+      await sendResultsExist(req, res, { label: "Deze geometrie", error: err });
+      return;
+    }
     sendDeleteError({ res, entityLabel: "geometry", err });
   }
 }

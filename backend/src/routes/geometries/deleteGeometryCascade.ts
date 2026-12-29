@@ -1,6 +1,6 @@
 import type { PoolClient } from "pg";
 import { deleteAttachmentsByPointIds } from "../../helpers/repositories/attachmentsRepo";
-import { deleteFinishedPlansByPointIds } from "../../helpers/repositories/finishedPlansRepo";
+import { assertNoResultsForPoints } from "../../helpers/entities/refuseDeleteWithResults";
 import {
   deletePointsByGeometryId,
   selectPointIdsByGeometryId,
@@ -18,8 +18,8 @@ export async function deleteGeometryPointChildren(input: {
   const { client, pointIds, removePointIdsFromFlightPlans } = input;
   if (pointIds.length === 0) return;
 
+  await assertNoResultsForPoints(client, pointIds);
   await deleteAttachmentsByPointIds(client, pointIds);
-  await deleteFinishedPlansByPointIds(client, pointIds);
   await removePointIdsFromFlightPlans(client, pointIds);
 }
 
@@ -48,6 +48,6 @@ export async function deleteGeometryCascade(input: {
     deletedGeometry: deleteResult.rows[0],
     deletedPoints: pointsDeleteResult.rowCount || 0,
     deletedAttachments: pointIds.length > 0 ? "See deleted points" : 0,
-    deletedFinishedPlans: pointIds.length > 0 ? "See deleted points" : 0,
+    deletedFinishedPlans: 0,
   };
 }

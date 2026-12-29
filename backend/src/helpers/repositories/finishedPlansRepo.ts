@@ -69,24 +69,21 @@ export async function deleteFinishedPlanByPlanAndPoint(
   );
 }
 
-export async function deleteFinishedPlansByPointId(
-  db: Queryable,
-  pointId: number
-) {
-  return db.query(`DELETE FROM lis.finished_plans WHERE point_id = $1`, [
-    pointId,
-  ]);
-}
-
-export async function deleteFinishedPlansByPointIds(
+/** Flights with results for these points. Plan fields are null if the plan is gone. */
+export async function selectFlightsWithResultsByPointIds(
   db: Queryable,
   pointIds: number[]
 ) {
-  if (pointIds.length === 0) {
-    return { rowCount: 0, rows: [] };
-  }
-  return db.query(
-    `DELETE FROM lis.finished_plans WHERE point_id = ANY($1::int[])`,
+  return db.query<{
+    plan_id: number;
+    vluchtnummer: string | null;
+    regio_id: string | null;
+  }>(
+    `SELECT DISTINCT f.plan_id, fp.vluchtnummer, fp.regio_id
+       FROM lis.finished_plans f
+       LEFT JOIN lis.flightplans fp ON fp.id = f.plan_id
+      WHERE f.point_id = ANY($1::int[])
+      ORDER BY f.plan_id`,
     [pointIds]
   );
 }

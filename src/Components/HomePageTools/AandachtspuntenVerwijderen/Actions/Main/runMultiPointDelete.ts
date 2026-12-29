@@ -4,7 +4,10 @@ import {
   deletePointsCollectingIds,
 } from "./deletePointsHelpers";
 
-type DeleteFn = (args: { id: number }) => Promise<unknown>;
+type DeleteFn = (args: {
+  id: number;
+  onSuccess: () => void;
+}) => Promise<unknown>;
 
 export type MultiPointDeleteInput = {
   selectedPoints: EnrichedPointType[];

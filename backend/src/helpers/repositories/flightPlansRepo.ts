@@ -256,6 +256,16 @@ export async function selectFlightPlansOverlappingPointIds(
   );
 }
 
+export async function lockFlightPlansByPointIds(
+  db: Queryable,
+  pointIds: number[]
+) {
+  return db.query(
+    `SELECT id FROM lis.flightplans WHERE points && $1::int[] ORDER BY id FOR UPDATE`,
+    [pointIds]
+  );
+}
+
 export async function selectFlightPlansByIds(
   db: Queryable,
   ids: number[]
