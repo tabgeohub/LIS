@@ -4,7 +4,14 @@ import { attachmentDisplayUrl } from "@helpers/arcgis/attachmentDisplayUrl";
 import { AttachmentType } from "Types/finished_plans";
 import FotoDeleteModal from "./FotoDeleteModal";
 import FotoEmptyState from "./FotoEmptyState";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { restoreFotoFocus } from "./restoreFotoFocus";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 
 export default function FotoAttachmentGrid(input: {
   validAttachments: AttachmentType[];
@@ -17,20 +24,45 @@ export default function FotoAttachmentGrid(input: {
   onShowLocation: (location: string | null | undefined) => void;
 }) {
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
-  if (input.validAttachments.length === 0) {
-    return <FotoEmptyState />;
+  const photoCount = input.validAttachments.length;
+
+  // The last photo leaves the list only after the viewer has closed, so this
+  // also runs when the count changes.
+  useEffect(() => {
+    if (input.isOpen) return;
+    // Wait until the closing dialog has released focus.
+    const timer = setTimeout(() => {
+      triggerRef.current = restoreFotoFocus({
+        panel: panelRef.current,
+        trigger: triggerRef.current,
+        activeIndex: input.activeIndex,
+      });
+    });
+    return () => clearTimeout(timer);
+  }, [input.isOpen, input.activeIndex, photoCount]);
+
+  if (photoCount === 0) {
+    return (
+      <div ref={panelRef} tabIndex={-1} className="focus:outline-none">
+        <FotoEmptyState />
+      </div>
+    );
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3">
+    <div ref={panelRef} className="grid grid-cols-2 gap-3 bg-slate-50 p-3">
       {input.validAttachments
         .map((attachment, index) => (
           <div key={attachment.id} className="overflow-hidden rounded-lg border border-border bg-white">
             <button
               type="button"
+              data-foto-open
               aria-label={`Foto ${index + 1} openen`}
-              onClick={() => {
+              onClick={(event) => {
+                triggerRef.current = event.currentTarget;
                 input.setActiveIndex(index);
                 input.setIsOpen(true);
               }}
@@ -46,8 +78,8 @@ export default function FotoAttachmentGrid(input: {
                 type="button"
                 onClick={() => input.onShowLocation(attachment.location)}
                 className="grid size-9 shrink-0 place-items-center rounded-control text-primary hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                title="Show location on map"
-                aria-label={`Show location on map, foto ${index + 1}`}
+                title="Toon locatie op kaart"
+                aria-label={`Toon locatie op kaart, foto ${index + 1}`}
               >
                 <MdLocationOn className="size-5" aria-hidden />
               </button>

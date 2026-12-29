@@ -19,7 +19,7 @@ The original numbers are stable. Some checklist items have been implemented. Che
 ## Additional open plans
 
 - [Installer deletion confirmation](../UI-Plan/01-installations-delete-confirmation.md): implemented, signed-in browser check open
-- [Observation photo viewer](../UI-Plan/02-observation-photo-viewer.md): deletion confirmation implemented, keyboard and wording open
+- [Observation photo viewer](../UI-Plan/02-observation-photo-viewer.md): implemented, signed-in browser check open
 - [Zoekresultaten row menu placement](../UI-Plan/03-zoekresultaten-row-menus.md)
 - [Geometry observation footer](../UI-Plan/04-geometry-observation-footer.md)
 - [Voorbereiding ribbon titles](../UI-Plan/05-voorbereiding-ribbon-titles.md)

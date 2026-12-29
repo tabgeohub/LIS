@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Dialog, DialogPanel } from "@headlessui/react";
 
 export function ImageGalleryLightModal({
   isOpen,
@@ -9,26 +9,16 @@ export function ImageGalleryLightModal({
   onClose: () => void;
   children: React.ReactNode;
 }) {
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-[100000] bg-overlay"
-      onClick={onClose}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") onClose();
-      }}
+    <Dialog
+      open={isOpen}
+      onClose={onClose}
+      aria-label="Fotoweergave"
+      className="relative z-[100000] focus:outline-none"
     >
-      <div onClick={(e) => e.stopPropagation()} className="h-full w-full">
+      <DialogPanel className="fixed inset-0 flex flex-col overflow-hidden bg-white">
         {children}
-      </div>
-    </div>
+      </DialogPanel>
+    </Dialog>
   );
 }

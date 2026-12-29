@@ -1,14 +1,19 @@
 import type { AttachmentType } from "Types/finished_plans";
 
+/** White outline inside a dark ring, so focus shows on light and dark photos. */
+export const galleryFocusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-[6px] focus-visible:ring-black/70";
+
 const btn =
-  "absolute top-4 z-50 border-2 border-white text-white p-2 rounded-full transition-all";
+  `absolute top-4 z-50 border-2 border-white text-white p-2 rounded-full transition-all ${galleryFocusClass}`;
 
 export function GalleryCloseButton(props: { onClose: () => void }) {
   return (
     <button
+      type="button"
       onClick={props.onClose}
       className={`${btn} right-4 bg-red-500 hover:bg-red-600`}
-      aria-label="Close gallery"
+      aria-label="Fotoweergave sluiten"
     >
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -23,10 +28,11 @@ export function GalleryLocationButton(props: {
 }) {
   return (
     <button
+      type="button"
       onClick={() => props.onShowLocation(props.location)}
       className={`${btn} right-20 bg-primary hover:bg-primary-hover`}
-      title="Show location on map"
-      aria-label="Show location on map"
+      title="Toon locatie op kaart"
+      aria-label="Toon locatie op kaart"
     >
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
         <path
@@ -45,12 +51,13 @@ export function GalleryDeleteButton(props: {
 }) {
   return (
     <button
+      type="button"
       onClick={props.onDelete}
       className={`${btn} bg-red-500 hover:bg-red-600 ${
         props.showLocation ? "right-32" : "right-20"
       }`}
-      title="Delete image"
-      aria-label="Delete image"
+      title="Foto verwijderen"
+      aria-label="Foto verwijderen"
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
         <path

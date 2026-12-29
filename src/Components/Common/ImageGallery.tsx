@@ -3,6 +3,7 @@ import { AttachmentType } from "Types/finished_plans";
 import { attachmentDisplayUrl } from "@helpers/arcgis/attachmentDisplayUrl";
 import { useImageGalleryPreload } from "./useImageGalleryPreload";
 import { ImageGalleryToolbar } from "./ImageGalleryToolbar";
+import { galleryFocusClass } from "./ImageGalleryToolbarButtons";
 import { ImageGalleryLightModal } from "./ImageGalleryLightModal";
 
 const ChevronLeftIcon = () => (
@@ -58,66 +59,73 @@ export default function ImageGallery({
 
   return (
     <ImageGalleryLightModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-      <div className="fixed inset-0 z-[100000] max-w-none w-screen h-screen p-0 rounded-none overflow-hidden flex flex-col bg-white">
-        <div className="relative flex-1 flex overflow-hidden">
-          {attachments.length > 1 && (
-            <div className="w-[120px] bg-white border-r overflow-y-auto py-4 px-2 space-y-2">
-              {attachments.map((attachment, index) => (
+      <div className="relative flex-1 flex overflow-hidden">
+        {attachments.length > 1 && (
+          <div className="w-[120px] bg-white border-r overflow-y-auto py-4 px-2 space-y-2">
+            {attachments.map((attachment, index) => (
+              <button
+                key={attachment.id}
+                type="button"
+                aria-label={`Foto ${index + 1}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                onClick={() => setActiveIndex(index)}
+                className={`block h-20 w-full overflow-hidden rounded border-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  index === activeIndex
+                    ? "border-primary ring-1 ring-primary"
+                    : "border-transparent hover:border-border"
+                }`}
+              >
                 <img
-                  key={attachment.id}
                   src={attachmentDisplayUrl(attachment.url)}
-                  alt={String(attachment.id)}
+                  alt=""
                   loading="lazy"
-                  onClick={() => setActiveIndex(index)}
-                  className={`h-[80px] w-full object-cover aspect-square cursor-pointer rounded border-2 transition-all ${
-                    index === activeIndex
-                      ? "border-blue-500 scale-105"
-                      : "border-transparent hover:border-gray-300"
-                  }`}
+                  className="size-full object-cover"
                 />
-              ))}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="relative flex-1 flex items-center justify-center bg-black overflow-hidden">
+          <ImageGalleryToolbar
+            attachments={attachments}
+            activeIndex={activeIndex}
+            onClose={() => setIsOpen(false)}
+            onDelete={onDelete ? handleDelete : undefined}
+            onShowLocation={onShowLocation}
+          />
+          {attachments.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={prevImage}
+                className={`${galleryFocusClass} absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full shadow-md transition-all z-50`}
+                aria-label="Vorige foto"
+              >
+                <ChevronLeftIcon />
+              </button>
+              <button
+                type="button"
+                onClick={nextImage}
+                className={`${galleryFocusClass} absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full shadow-md transition-all z-50`}
+                aria-label="Volgende foto"
+              >
+                <ChevronRightIcon />
+              </button>
+            </>
+          )}
+          {mainImageUrl && (
+            <img
+              src={mainImageUrl}
+              alt={`Foto ${activeIndex + 1} van ${attachments.length}`}
+              className="max-w-full max-h-full object-contain"
+              draggable={false}
+            />
+          )}
+          {attachments.length > 1 && (
+            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/50 text-white text-sm px-4 py-2 rounded">
+              {activeIndex + 1} / {attachments.length}
             </div>
           )}
-          <div className="relative flex-1 flex items-center justify-center bg-black overflow-hidden">
-            <ImageGalleryToolbar
-              attachments={attachments}
-              activeIndex={activeIndex}
-              onClose={() => setIsOpen(false)}
-              onDelete={onDelete ? handleDelete : undefined}
-              onShowLocation={onShowLocation}
-            />
-            {attachments.length > 1 && (
-              <>
-                <button
-                  onClick={prevImage}
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full shadow-md transition-all z-50"
-                  aria-label="Previous image"
-                >
-                  <ChevronLeftIcon />
-                </button>
-                <button
-                  onClick={nextImage}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full shadow-md transition-all z-50"
-                  aria-label="Next image"
-                >
-                  <ChevronRightIcon />
-                </button>
-              </>
-            )}
-            {mainImageUrl && (
-              <img
-                src={mainImageUrl}
-                alt={`Attachment ${attachments[activeIndex].id}`}
-                className="max-w-full max-h-full object-contain"
-                draggable={false}
-              />
-            )}
-            {attachments.length > 1 && (
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/50 text-white text-sm px-4 py-2 rounded">
-                {activeIndex + 1} / {attachments.length}
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </ImageGalleryLightModal>
