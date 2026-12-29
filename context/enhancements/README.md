@@ -1,45 +1,54 @@
 # UI enhancement plans
 
-Each file in this folder covers one LIS section that still needs work against [UI-rules.md](../UI-rules.md). Use the matching file before planning or changing that screen. Apply the shared design rules, keep existing Dutch titles and action order unless the task changes them, and run the verification checklist in `UI-rules.md` section 6.
+Start with the [UI rules](../UI-rules.md) and the matching open plan. Keep the original workflow, Dutch titles and action order unless the task changes them. Update the rules when an intentional design decision changes. Verify through the normal entry point using [section 6](../UI-rules.md#6-before-delivering-a-ui-change).
 
-When a change intentionally updates a design rule, update `UI-rules.md` in the same change.
+## Open enhancements
 
-## How to use a section file
+The original numbers are stable. Some checklist items have been implemented. Check the current source before repeating any work.
 
-1. Read [UI-rules.md](../UI-rules.md) for tokens, shared components, and the inventory entry.
-2. Read the section file for gaps, source files, and required changes.
-3. If the section file points at [1 - Shared chrome](01-shared-chrome.md), do that shared work first or in the same change.
-4. Keep behavior, data, and workflow steps intact unless the task says otherwise.
-5. Verify in the browser through the normal entry point.
+| Plan | Remaining work or question |
+| --- | --- |
+| [01 · Shared chrome](01-shared-chrome.md) | Check the remaining 12 px [add-to-plan footer](../../src/Components/Voorbereiding/ViewPlan/Steps/AddPointToPlan/Buttons.tsx) that overrides the shared sizing. |
+| [02 · Resultaten](02-resultaten.md) | Neither list caller passes the filtered-empty state to the shared frame. Verify both empty messages. |
+| [04 · Uploaden](04-uploaden.md) | The file picker shows the file and validation errors. Loading, success and retry feedback still need verification in an upload flow. |
+| [05 · Toevoegen kaartlagen](05-toevoegen-kaartlagen.md) | The search handler is empty. The result, empty, pending and error states cannot yet be exercised. |
+| [12 · Zoekresultaten](12-zoekresultaten.md) | Check the panel width limit for point and flight-plan menus alongside the row-menu plan below. |
+| [21 · Vlucht bewerken and Vliegroute exporteren](21-vlucht-bewerken-export.md) | Verify feedback next to the action. Export failures currently use a toast. |
+| [24 · Aandachtspunten verwijderen](24-aandachtspunten-verwijderen.md) | Confirm deletion scope. The action passes the selection while the dialog names only the first point. |
 
-## Numbered files
+## Additional open plans
 
-1 - [Shared chrome](01-shared-chrome.md)  
-2 - [Resultaten](02-resultaten.md)  
-3 - [Tekengereedschap](03-tekengereedschap.md)  
-4 - [Uploaden](04-uploaden.md)  
-5 - [Toevoegen kaartlagen](05-toevoegen-kaartlagen.md)  
-6 - [Bevragen](06-bevragen.md)  
-7 - [`/installations`](07-installations.md)  
-8 - [`/devices-updates`](08-devices-updates.md)  
-9 - [`/dashboard/flight/:id`](09-dashboard-flight-detail.md)  
-10 - [Kaartlagenlijst and Ondergrond](10-kaartlagenlijst-ondergrond.md)  
-11 - [Bottom tables](11-bottom-tables.md)  
-12 - [Zoekresultaten](12-zoekresultaten.md)  
-13 - [Aandachtspunt aanmaken](13-aandachtspunt-aanmaken.md)  
-14 - [Vluchten-template](14-vluchten-template.md)  
-15 - [Vluchtplan aanmaken](15-vluchtplan-aanmaken.md)  
-16 - [Vluchtplan hergebruiken](16-vluchtplan-hergebruiken.md)  
-17 - [Voorbereiding afronden and Aandachtspunt toevoegen](17-afronden-aandachtspunt-toevoegen.md)  
-18 - [Vluchtplaninformatie](18-vluchtplaninformatie.md)  
-19 - [Map point selection and follow-up](19-map-point-selection.md)  
-20 - [Vluchten zoeken](20-vluchten-zoeken.md)  
-21 - [Vlucht bewerken and Vliegroute exporteren](21-vlucht-bewerken-export.md)  
-22 - [Waarnemingsrapport aanmaken](22-waarnemingsrapport.md)  
-23 - [Vluchtplanstatus aanpassen](23-vluchtplanstatus.md)  
-24 - [Aandachtspunten verwijderen](24-aandachtspunten-verwijderen.md)  
-25 - [Geometrie bewerken](25-geometrie-bewerken.md)  
-26 - [`/dashboard`](26-dashboard.md)
+- [Installer deletion confirmation](../UI-Plan/01-installations-delete-confirmation.md)
+- [Observation photo viewer](../UI-Plan/02-observation-photo-viewer.md)
+- [Zoekresultaten row menu placement](../UI-Plan/03-zoekresultaten-row-menus.md)
+- [Geometry observation footer](../UI-Plan/04-geometry-observation-footer.md)
+- [Voorbereiding ribbon titles](../UI-Plan/05-voorbereiding-ribbon-titles.md)
+
+## Browser checks for implemented changes
+
+The changes in `5257a79c` passed the targeted automated tests. Browser checks remain unverified. Use test fixtures for actions that change data.
+
+| Screen | Check |
+| --- | --- |
+| 03 · Tekengereedschap | Open Tekengereedschap from the Creatie ribbon. Draw a line and a polygon. Check selected tiles, empty save, clear, cancel, validation, and pending save. Confirm 16 px titles in a 280–320 px panel and at enlarged LIS scale. |
+| 06 · Bevragen | Open Bevragen from Tools. Confirm the title, unavailable message, and 16 px type in a 280–320 px panel. |
+| 07 · Installations | Open `/installations` as a signed-in user and as admin if upload is admin-only. Check loading, empty installer, fetch error, upload busy, and delete confirmation if present. |
+| 08 · Device updates | Open `/devices-updates` unauthorized and as admin. Check loading, empty, error, pending, and busy row actions. |
+| 09 · Dashboard flight detail | Open a finished flight from `/dashboard` through the normal **Finished flight plans** entry. Check loading, error, unauthorized, and a populated flight. Confirm dashboard navigation remains available. |
+| 10 · Kaartlagenlijst and Ondergrond | Open Kaartlagenlijst. Expand groups, toggle visibility, switch Ondergrond and basemap. Use keyboard only for expand, checkbox, and radio. Confirm 16 px controls and Dutch names at enlarged LIS scale. |
+| 11 · Bottom tables | Open Aandachtspunten, Geometrieën, and Vluchtplan tables from search or a workflow. Resize, collapse, sort, star, and open row menus. Confirm map highlight stays synced to table selection. |
+| 13 · Aandachtspunt aanmaken | Open Aandachtspunt aanmaken from Creatie. Choose map and coordinates. Check missing location, near point, selected location, validation, and save. Confirm the pair stacks in a 280–320 px panel. |
+| 14 · Vluchten-template | Create a flights template through name and item selection. Check pending **Volgende**, empty selection, and long names. |
+| 15 · Vluchtplan aanmaken | Start Vluchtplan aanmaken from Voorbereiding. Exercise template, points, and import entry. Check validation, empty import, and selection. Check Voorbereiding at 1366 px Chrome, 125% zoom, LIS scale 100%. |
+| 16 · Vluchtplan hergebruiken | Open Vluchtplan hergebruiken. Select a plan, copy, and review points/geometries. Check empty search and validation. |
+| 17 · Voorbereiding afronden and Aandachtspunt toevoegen | Finalize a plan with and without a selection. Add a point to a plan. Check warning, empty picker, and confirmation. |
+| 18 · Vluchtplaninformatie | Open Vluchtplaninformatie. Select a plan, edit details, export, duplicate when allowed, add a point, and edit a point. Check disabled duplicate, view-only fields, and confirmation. Keep the map prominent when compact tables open. |
+| 19 · Map point selection and follow-up | Select a map point. Open details, edit, delete confirmation, view plans, and add to plan for Ja and Nee. Check success destination text. |
+| 20 · Vluchten zoeken | Open Nabewerking → Vluchten zoeken. Check loading, empty, filtered empty, selected flight, and back. |
+| 22 · Waarnemingsrapport aanmaken | Create a report through flight selection, inputs, loading, error, and success. Retry after a failure and confirm entered values remain. |
+| 23 · Vluchtplanstatus aanpassen | Open Vluchtplanstatus aanpassen. Select a flight, change status, cancel, and confirm. Check empty list and disabled confirm. |
+| 25 · Geometrie bewerken | Open Geometrie bewerken. Filter, select a line and a polygon, edit, cancel, and save. Check loading and validation. |
+| 26 · Dashboard | Open `/dashboard`. Visit All Users, Add User, All Roles, and Finished flight plans. Check empty, error, and form states. Confirm gray headers, 16 px body text, and 14 px uppercase table headers on the flight table. |
 
 ## Optional polish
 
