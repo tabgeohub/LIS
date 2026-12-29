@@ -7,10 +7,12 @@ export default function ResultTabClickedPointPopup({
   clickedPoint,
   position,
   popupRef,
+  onRemoveFromResults,
 }: {
   clickedPoint: EnrichedPointType;
   position: { top: number; left: number };
   popupRef: RefObject<HTMLDivElement>;
+  onRemoveFromResults?: (point: EnrichedPointType) => void;
 }) {
   return (
     <div
@@ -27,7 +29,11 @@ export default function ResultTabClickedPointPopup({
         ),
       }}
     >
-      <ClickedPointFunctions clickedPoint={clickedPoint} chrome="search" />
+      <ClickedPointFunctions
+        clickedPoint={clickedPoint}
+        chrome="search"
+        onRemoveFromResults={onRemoveFromResults}
+      />
     </div>
   );
 }

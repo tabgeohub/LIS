@@ -8,6 +8,7 @@ export default function Modal({
   children,
   unclosed = false,
   className,
+  layerClassName = "z-10",
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
@@ -15,6 +16,8 @@ export default function Modal({
   unclosed?: boolean;
   /** Size / layout extras. Radius, border, and shadow come from the shared panel base. */
   className?: string;
+  /** Stacking layer. Raise it only for a dialog opened from a full-screen overlay. */
+  layerClassName?: string;
 }) {
   function close() {
     if (unclosed) return;
@@ -26,7 +29,7 @@ export default function Modal({
     <Dialog
       open={isOpen}
       as="div"
-      className="relative z-10 focus:outline-none"
+      className={classNames("relative focus:outline-none", layerClassName)}
       onClose={close}
     >
       <div className={modalOverlayClass}>

@@ -8,6 +8,10 @@ import { useContent } from "hooks/useContent";
 import { useResultTabStarredPointActions } from "Components/HomePage/hooks/resultTab/useResultTabStarredPointActions";
 import { useResultTabTableView } from "Components/HomePage/hooks/resultTab/useResultTabTableView";
 import { useResultTabMoreMenu } from "Components/HomePage/hooks/resultTab/useResultTabMoreMenu";
+import {
+  hidePointFromTable,
+  useCanHideFromPointsTable,
+} from "Components/HomePage/hooks/results/hidePointFromTable";
 import ResultTabClickedPointPopup from "./ResultTabClickedPointPopup";
 import ResultTabPointRow from "./ResultTabPointRow";
 import ResultTabPointsFooter from "./ResultTabPointsFooter";
@@ -42,10 +46,12 @@ export default function ResultTabPointsListFrame({
   const { pointsTable } = useOpenTable();
   const tableView = useResultTabTableView();
   const actions = useResultTabStarredPointActions();
-  const { activePoint, position, popupRef, openMoreMenu } = useResultTabMoreMenu({
-    activePoint: clickedPoint,
-    setActivePoint: setClickedPoint,
-  });
+  const { activePoint, position, popupRef, openMoreMenu, dismissPopup } =
+    useResultTabMoreMenu({
+      activePoint: clickedPoint,
+      setActivePoint: setClickedPoint,
+    });
+  const canHidePoints = useCanHideFromPointsTable();
   const { setSelectedBottomTab } = useSelectedBottomTabState();
   const { setOpenSideBar } = useOpeSideBarState();
   const { setClickedPoint: setBottomClickedPoint } = usePopUpState();
@@ -55,6 +61,14 @@ export default function ResultTabPointsListFrame({
     setSelectedBottomTab(tab);
     setOpenSideBar(true);
     setBottomClickedPoint(point);
+  };
+
+  const removeFromResults = (point: EnrichedPointType) => {
+    hidePointFromTable(point.id);
+    actions.setStarredPoints(
+      actions.starredPoints.filter((item) => item.id !== point.id)
+    );
+    dismissPopup();
   };
 
   const emptyCopy = filteredEmpty
@@ -110,6 +124,7 @@ export default function ResultTabPointsListFrame({
               clickedPoint={activePoint}
               position={position}
               popupRef={popupRef}
+              onRemoveFromResults={canHidePoints ? removeFromResults : undefined}
             />
           )}
         </div>

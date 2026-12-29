@@ -4,13 +4,15 @@ import SearchedResults from "./SearchedResults";
 import FlightPlans from "./FlightPlans";
 import { useSearchedFlightPlans } from "api-hooks/flightPlans";
 import { useSearchedPoints } from "api-hooks/points";
-import { useSearchKeyword } from "hooks/zustand/ui";
+import { useHiddenSearchResults, useSearchKeyword } from "hooks/zustand/ui";
+import { withoutHidden } from "hooks/zustand/ui/hiddenSearchResults";
 import { EnrichedPointType, FlightPlanType } from "Types";
 import PointsBuffer from "./Functions/PointsBuffer";
 import PointDetails from "./Points/PointDetails";
 import Points from "./Points";
 import AddPoint from "./Functions/AddPoint";
 import { usePointsStore } from "hooks/features";
+import { hidePointFromMap } from "Components/HomePage/hooks/results/hidePointFromTable";
 import LoadingBars from "Components/Common/LoadingBars";
 
 export default function SearchedResultsTab() {
@@ -33,10 +35,10 @@ export default function SearchedResultsTab() {
     useState<FlightPlanType[]>();
 
   const { searchKeyword } = useSearchKeyword();
-  const [removedPlans, setRemovedPlans] = useState<{ keyword: string; ids: number[] }>({ keyword: searchKeyword, ids: [] });
+  const hidden = useHiddenSearchResults();
 
   useEffect(() => {
-    setRemovedPlans({ keyword: searchKeyword, ids: [] });
+    hidden.reset();
   }, [searchKeyword]);
 
   const { data: flightPlansData, isLoading: flightPlansLoading } =
@@ -77,16 +79,13 @@ export default function SearchedResultsTab() {
     );
   }
 
-  const visibleFlightPlans = removedPlans.keyword === searchKeyword
-    ? uniqueFlightPlansDats.filter((plan) => !removedPlans.ids.includes(plan.id))
-    : uniqueFlightPlansDats;
-
-  const removeFlightPlan = (id: number) => {
-    setRemovedPlans((previous) => ({
-      keyword: searchKeyword,
-      ids: [...(previous.keyword === searchKeyword ? previous.ids : []), id],
-    }));
+  const visibleFlightPlans = withoutHidden(uniqueFlightPlansDats, hidden.planIds);
+  const removePoint = (id: number) => {
+    hidden.hidePoint(id);
+    hidePointFromMap(id);
   };
+
+  const visiblePoints = withoutHidden(uniquePointsData, hidden.pointIds);
 
   return (
     <div className="h-full min-h-0">
@@ -94,7 +93,7 @@ export default function SearchedResultsTab() {
         <SearchedResults
           setFase={handleSetFase}
           flightPlansData={visibleFlightPlans}
-          pointsData={uniquePointsData!}
+          pointsData={visiblePoints}
           setTarget={setTarget}
         />
       )}
@@ -103,20 +102,25 @@ export default function SearchedResultsTab() {
         <FlightPlans
           setFase={handleSetFase}
           flightPlansData={visibleFlightPlans}
-          onRemoveFlightPlan={removeFlightPlan}
+          onRemoveFlightPlan={hidden.hidePlan}
         />
       )}
 
       {fase === "details" && (
-        <PointDetails setFase={setFase} clickedPoint={clickedPoint} />
+        <PointDetails
+          setFase={setFase}
+          clickedPoint={clickedPoint}
+          onRemovePoint={removePoint}
+        />
       )}
 
       {fase === "points" && (
         <Points
           clickedPoint={clickedPoint}
           setFase={handleSetFase}
-          pointsData={uniquePointsData}
+          pointsData={visiblePoints}
           setClickedPointDetails={setClickedPoint}
+          onRemovePoint={removePoint}
         />
       )}
 
@@ -124,7 +128,7 @@ export default function SearchedResultsTab() {
         <PointsBuffer
           setFase={handleSetFase}
           target={target}
-          pointsData={uniquePointsData}
+          pointsData={visiblePoints}
           flightPlansData={visibleFlightPlans}
           returnFase={bufferReturnFase}
         />
@@ -134,7 +138,7 @@ export default function SearchedResultsTab() {
         <AddPoint
           setFase={handleSetFase}
           flightPlansData={visibleFlightPlans}
-          pointsData={uniquePointsData}
+          pointsData={visiblePoints}
         />
       )}
     </div>

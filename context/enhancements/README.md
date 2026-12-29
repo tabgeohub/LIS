@@ -18,8 +18,8 @@ The original numbers are stable. Some checklist items have been implemented. Che
 
 ## Additional open plans
 
-- [Installer deletion confirmation](../UI-Plan/01-installations-delete-confirmation.md)
-- [Observation photo viewer](../UI-Plan/02-observation-photo-viewer.md)
+- [Installer deletion confirmation](../UI-Plan/01-installations-delete-confirmation.md): implemented, signed-in browser check open
+- [Observation photo viewer](../UI-Plan/02-observation-photo-viewer.md): deletion confirmation implemented, keyboard and wording open
 - [Zoekresultaten row menu placement](../UI-Plan/03-zoekresultaten-row-menus.md)
 - [Geometry observation footer](../UI-Plan/04-geometry-observation-footer.md)
 - [Voorbereiding ribbon titles](../UI-Plan/05-voorbereiding-ribbon-titles.md)
@@ -32,7 +32,7 @@ The changes in `5257a79c` passed the targeted automated tests. Browser checks re
 | --- | --- |
 | 03 · Tekengereedschap | Open Tekengereedschap from the Creatie ribbon. Draw a line and a polygon. Check selected tiles, empty save, clear, cancel, validation, and pending save. Confirm 16 px titles in a 280–320 px panel and at enlarged LIS scale. |
 | 06 · Bevragen | Open Bevragen from Tools. Confirm the title, unavailable message, and 16 px type in a 280–320 px panel. |
-| 07 · Installations | Open `/installations` as a signed-in user and as admin if upload is admin-only. Check loading, empty installer, fetch error, upload busy, and delete confirmation if present. |
+| 07 · Installations | Open `/installations` as a signed-in user and as admin if upload is admin-only. Check loading, empty installer, fetch error, upload busy, and delete confirmation. |
 | 08 · Device updates | Open `/devices-updates` unauthorized and as admin. Check loading, empty, error, pending, and busy row actions. |
 | 09 · Dashboard flight detail | Open a finished flight from `/dashboard` through the normal **Finished flight plans** entry. Check loading, error, unauthorized, and a populated flight. Confirm dashboard navigation remains available. |
 | 10 · Kaartlagenlijst and Ondergrond | Open Kaartlagenlijst. Expand groups, toggle visibility, switch Ondergrond and basemap. Use keyboard only for expand, checkbox, and radio. Confirm 16 px controls and Dutch names at enlarged LIS scale. |

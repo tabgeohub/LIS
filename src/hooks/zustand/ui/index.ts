@@ -16,6 +16,7 @@ export { useOpenTable } from "./showTable";
 export { useOpenAllTable } from "./showAllTable";
 export { useOpenResultTab } from "./showResultTab";
 export { useOpenSearchedTab } from "./showSearchedTab";
+export { useHiddenSearchResults } from "./hiddenSearchResults";
 export { useStarredAll } from "./starredAll";
 export { useSelectedBottomTabState } from "./selectedBottomTabState";
 export { usePanelHelpState } from "./panelHelpState";

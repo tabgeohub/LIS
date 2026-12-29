@@ -4,6 +4,7 @@ type AdminUploadFormProps = {
   setFile: (file: File | null) => void;
   uploading: boolean;
   deleting: boolean;
+  canDelete: boolean;
   onUpload: (e: React.FormEvent<HTMLFormElement>) => void;
   onDeleteLatest: () => void;
 };
@@ -14,6 +15,7 @@ export default function AdminUploadForm({
   setFile,
   uploading,
   deleting,
+  canDelete,
   onUpload,
   onDeleteLatest,
 }: AdminUploadFormProps) {
@@ -60,7 +62,7 @@ export default function AdminUploadForm({
 
           <button
             type="button"
-            disabled={deleting}
+            disabled={deleting || !canDelete}
             onClick={onDeleteLatest}
             className="danger-button"
           >

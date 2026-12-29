@@ -7,12 +7,14 @@ interface ClickedPointPopupProps {
   clickedPoint: EnrichedPointType | undefined;
   clickedPointPosition: { top: number; left: number } | null;
   popupRef: RefObject<HTMLDivElement>;
+  onRemoveFromResults?: (point: EnrichedPointType) => void;
 }
 
 export default function ClickedPointPopup({
   clickedPoint,
   clickedPointPosition,
   popupRef,
+  onRemoveFromResults,
 }: ClickedPointPopupProps) {
   if (!clickedPoint || !clickedPointPosition) return null;
 
@@ -25,7 +27,10 @@ export default function ClickedPointPopup({
         left: clickedPointPosition.left + 30,
       }}
     >
-      <ClickedPointFunctions clickedPoint={clickedPoint} />
+      <ClickedPointFunctions
+        clickedPoint={clickedPoint}
+        onRemoveFromResults={onRemoveFromResults}
+      />
     </div>
   );
 }

@@ -21,11 +21,13 @@ export default function Points({
   setFase,
   pointsData,
   setClickedPointDetails,
+  onRemovePoint,
 }: {
   clickedPoint: EnrichedPointType | undefined;
   setFase: (value: string) => void;
   pointsData: EnrichedPointType[];
   setClickedPointDetails: (value: EnrichedPointType | undefined) => void;
+  onRemovePoint: (id: number) => void;
 }) {
   const popupRef = useRef<HTMLDivElement | null>(null);
   const [starredPoints, setStarredPoints] = useState<EnrichedPointType[]>([]);
@@ -61,6 +63,16 @@ export default function Points({
     setSelectedBottomTab(tab as any);
     setOpenSideBar(true);
     setClickedPoint(point);
+  };
+
+  const removeFromResults = (point: EnrichedPointType) => {
+    onRemovePoint(point.id);
+    setStarredPoints((previous) =>
+      previous.filter((item) => item.id !== point.id)
+    );
+    setClickedPointPosition(undefined);
+    setClickedPointDetails(undefined);
+    clearHover();
   };
 
   return (
@@ -112,7 +124,11 @@ export default function Points({
                 left: Math.max(8, Math.min(clickedPointPosition.left + 8, window.innerWidth - 368)),
               }}
             >
-              <ClickedPointFunctions clickedPoint={clickedPoint} chrome="search" />
+              <ClickedPointFunctions
+                clickedPoint={clickedPoint}
+                chrome="search"
+                onRemoveFromResults={removeFromResults}
+              />
             </div>
           )}
         </div>

@@ -3,6 +3,7 @@ import { useAuth } from "hooks/zustand/ui";
 import type { InstallerMeta } from "Types/installer";
 import AdminPageHeader from "Components/Common/AdminPageHeader";
 import AdminUploadForm from "./AdminUploadForm";
+import DeleteInstallerModal from "./DeleteInstallerModal";
 import LatestInstallerCard from "./LatestInstallerCard";
 import {
   deleteLatestInstaller,
@@ -20,6 +21,7 @@ export default function InstallationsPage() {
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const isAdmin = useMemo(() => user.role === "admin", [user.role]);
 
@@ -72,6 +74,7 @@ export default function InstallationsPage() {
       setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
       setDeleting(false);
+      setConfirmDelete(false);
     }
   }
 
@@ -101,10 +104,19 @@ export default function InstallationsPage() {
             setFile={setFile}
             uploading={uploading}
             deleting={deleting}
+            canDelete={!loading && installer !== null}
             onUpload={handleUpload}
-            onDeleteLatest={handleDeleteLatest}
+            onDeleteLatest={() => setConfirmDelete(true)}
           />
         )}
+
+        <DeleteInstallerModal
+          isOpen={confirmDelete}
+          installer={installer}
+          deleting={deleting}
+          onClose={() => setConfirmDelete(false)}
+          onConfirm={handleDeleteLatest}
+        />
       </div>
     </div>
   );

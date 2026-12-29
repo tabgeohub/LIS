@@ -3,6 +3,11 @@ import HorizontalScrollControls from "./common/components/HorizontalScrollContro
 import ClickedPointPopup from "./common/components/ClickedPointPopup";
 import PointsViewTables from "./PointsViewTables";
 import { usePointsViewController } from "./usePointsViewController";
+import type { EnrichedPointType } from "Types";
+import {
+  hidePointFromTable,
+  useCanHideFromPointsTable,
+} from "Components/HomePage/hooks/results/hidePointFromTable";
 
 interface PointsViewProps {
   containerHeight: number;
@@ -14,6 +19,16 @@ export default function PointsView({
   containerWidth,
 }: PointsViewProps) {
   const controller = usePointsViewController(containerHeight);
+  const canHidePoints = useCanHideFromPointsTable();
+
+  const removeFromResults = (point: EnrichedPointType) => {
+    hidePointFromTable(point.id);
+    controller.setStarredPoints((previous: EnrichedPointType[]) =>
+      previous.filter((item) => item.id !== point.id)
+    );
+    controller.setClickedPoint(undefined);
+    controller.setClickedPointPosition(null);
+  };
 
   return (
     <div className="h-full w-full flex flex-col min-w-0 min-h-0">
@@ -78,6 +93,7 @@ export default function PointsView({
         clickedPoint={controller.clickedPoint}
         clickedPointPosition={controller.clickedPointPosition}
         popupRef={controller.popupRef}
+        onRemoveFromResults={canHidePoints ? removeFromResults : undefined}
       />
     </div>
   );

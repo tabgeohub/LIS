@@ -11,6 +11,7 @@ export type PointDetailsPanelProps = {
   clickedPoint: EnrichedPointType | undefined;
   onBack: () => void;
   onDetailsToggle?: () => void;
+  onRemoveFromResults?: (point: EnrichedPointType) => void;
 };
 
 /** Shared point-details chrome used by ResultTab and SearchedResultsTab. */
@@ -18,6 +19,7 @@ export default function PointDetailsPanel({
   clickedPoint,
   onBack,
   onDetailsToggle,
+  onRemoveFromResults,
 }: PointDetailsPanelProps) {
   const [showPopup, setShowPopup] = useState(false);
 
@@ -43,7 +45,11 @@ export default function PointDetailsPanel({
 
         {showPopup && (
           <div className={resultTabDetailsMenuClass}>
-            <ClickedPointFunctions clickedPoint={clickedPoint} chrome="search" />
+            <ClickedPointFunctions
+              clickedPoint={clickedPoint}
+              chrome="search"
+              onRemoveFromResults={onRemoveFromResults}
+            />
           </div>
         )}
       </div>

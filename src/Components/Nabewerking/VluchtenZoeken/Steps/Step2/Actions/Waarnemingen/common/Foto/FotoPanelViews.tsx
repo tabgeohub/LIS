@@ -63,6 +63,7 @@ export function FotoPanelFilledView(input: {
           setIsOpen={model.setIsOpen}
           activeIndex={model.activeIndex}
           setActiveIndex={model.setActiveIndex}
+          deleting={model.loading}
           onDelete={model.deleteImage}
           onShowLocation={model.handleNavigateToLocation}
         />

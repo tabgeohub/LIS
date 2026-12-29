@@ -1,30 +1,24 @@
 import React, { useCallback } from "react";
 import Point from "@arcgis/core/geometry/Point";
 import { useMapViewState } from "hooks/zustand/ui";
-import { useOpenTable } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
 import useLogAction from "hooks/useLogAction";
-import { usePointsStore } from "hooks/features";
 import { MdDelete, MdOutlineZoomIn, MdOutlineZoomInMap } from "react-icons/md";
 import { EnrichedPointType } from "Types";
-import { useDeleteData } from "api-hooks/mutations";
 import MenuItem from "./common/MenuItem";
 import SearchedResultsActionsMenu from "Components/HomePage/Body/Left/Common/SearchedResultsTab/shared/SearchedResultsActionsMenu";
 
 function ClickedPointFunctions({
   clickedPoint,
   chrome = "bottom",
+  onRemoveFromResults,
 }: {
   clickedPoint: EnrichedPointType | undefined;
   chrome?: "bottom" | "search";
+  /** Hides the point from the list that opened this menu. Omit to leave the action out. */
+  onRemoveFromResults?: (point: EnrichedPointType) => void;
 }) {
-  const { pointsTable, setPointsTable } = useOpenTable();
-
   const { mapView } = useMapViewState();
-
-  const { setPoints } = usePointsStore();
-
-  const { deleteData } = useDeleteData(`/points`);
 
   const logAction = useLogAction();
   const content = useContent();
@@ -60,22 +54,16 @@ function ClickedPointFunctions({
     }
   }, [mapView, clickedPoint, logAction]);
 
-  const removePoint = useCallback(() => {
-    if (!clickedPoint) return;
+  const removePoint = () => {
+    if (!clickedPoint || !onRemoveFromResults) return;
 
-    deleteData({ id: clickedPoint.id, onSuccess: () => {
-      const filteredPoints = pointsTable?.filter((p) => p.id !== clickedPoint?.id);
-      setPointsTable(filteredPoints);
-      setPoints(filteredPoints);
+    onRemoveFromResults(clickedPoint);
 
-      logAction({
-        message: `User clicked on 'Verwijderen uit resultaten'`,
-        step: "BottomTabs - ClickedPointFunctions",
-      });
-    },
-
+    logAction({
+      message: `User clicked on 'Verwijderen uit resultaten'`,
+      step: "BottomTabs - ClickedPointFunctions",
     });
-  }, [clickedPoint, pointsTable, deleteData, setPointsTable, setPoints, logAction]);
+  };
 
   const menu = content.bottomSection.clickedPointFunctions.menu;
 
@@ -98,13 +86,17 @@ function ClickedPointFunctions({
             description: menu.panToObject.description,
             onClick: goToPoint,
           },
-          {
-            key: "remove",
-            icon: <MdDelete />,
-            title: menu.removeFromResults.title,
-            description: menu.removeFromResults.description,
-            onClick: removePoint,
-          },
+          ...(onRemoveFromResults
+            ? [
+                {
+                  key: "remove",
+                  icon: <MdDelete />,
+                  title: menu.removeFromResults.title,
+                  description: menu.removeFromResults.description,
+                  onClick: removePoint,
+                },
+              ]
+            : []),
         ]}
       />
     );
@@ -126,12 +118,14 @@ function ClickedPointFunctions({
         onClick={goToPoint}
       />
 
-      <MenuItem
-        icon={<MdDelete />}
-        title={menu.removeFromResults.title}
-        description={menu.removeFromResults.description}
-        onClick={removePoint}
-      />
+      {onRemoveFromResults && (
+        <MenuItem
+          icon={<MdDelete />}
+          title={menu.removeFromResults.title}
+          description={menu.removeFromResults.description}
+          onClick={removePoint}
+        />
+      )}
     </div>
   );
 }

@@ -1,8 +1,12 @@
 # Installer deletion confirmation
 
-## Current gap
+## Status
 
-On `/installations`, **Delete current installer** calls the delete handler immediately. The [shared destructive-action rule](../UI-rules.md#3-shared-components) requires a confirmation that identifies the affected item.
+Implemented on 2026-12-29 in [DeleteInstallerModal](../../src/Components/InstallationsPage/DeleteInstallerModal.tsx). Checked with automated tests and a mocked page. The unchecked item below is still open.
+
+## Original gap
+
+On `/installations`, **Delete current installer** called the delete handler immediately. The [shared destructive-action rule](../UI-rules.md#3-shared-components) requires a confirmation that identifies the affected item.
 
 ## Planned change
 
@@ -19,7 +23,7 @@ On `/installations`, **Delete current installer** calls the delete handler immed
 
 ## Acceptance checks
 
-- [ ] With a mock installer, opening the dialog shows the file name and available version. Opening and cancelling make zero delete requests.
-- [ ] Confirming sends one delete request, shows pending feedback, and then shows the empty installer state on success.
-- [ ] A failed request leaves the installer visible and surfaces an error. The action can be retried.
-- [ ] Verify keyboard focus, dialog dismissal, the empty and loading states, and the existing non-admin view. Follow the [UI verification checklist](../UI-rules.md#6-before-delivering-a-ui-change).
+- [x] With a mock installer, opening the dialog shows the file name and available version. Opening and cancelling make zero delete requests.
+- [x] Confirming sends one delete request, shows pending feedback, and then shows the empty installer state on success.
+- [x] A failed request leaves the installer visible and surfaces an error. The action can be retried.
+- [ ] Verify keyboard focus, dialog dismissal, the loading state, and the existing non-admin view in the signed-in application. Follow the [UI verification checklist](../UI-rules.md#6-before-delivering-a-ui-change).

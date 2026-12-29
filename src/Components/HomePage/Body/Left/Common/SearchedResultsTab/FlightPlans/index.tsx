@@ -26,6 +26,12 @@ export default function FlightPlans({
     left: number;
   }>();
 
+  // A plan can also be removed from the results through its bottom table.
+  const showDetails =
+    flightPlanDetails &&
+    flightPlan !== null &&
+    flightPlansData.some((plan) => plan.id === flightPlan.id);
+
   const popupRef = useRef<HTMLDivElement | null>(null);
   const hasRunStar = useRef(false);
 
@@ -68,7 +74,7 @@ export default function FlightPlans({
 
   return (
     <div className="h-full min-h-0">
-      {!flightPlanDetails && (
+      {!showDetails && (
         <FlightPlansList
           flightPlansData={flightPlansData}
           setFase={setFase}
@@ -82,7 +88,7 @@ export default function FlightPlans({
         />
       )}
 
-      {flightPlanDetails && flightPlan && (
+      {showDetails && (
         <FlightPlanDetails
           flightPlan={flightPlan}
           setFlightPlanDetails={setFlightPlanDetails}

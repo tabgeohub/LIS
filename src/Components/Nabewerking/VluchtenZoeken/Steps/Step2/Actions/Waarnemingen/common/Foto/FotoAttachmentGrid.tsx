@@ -2,8 +2,9 @@ import ImageGallery from "Components/Common/ImageGallery";
 import { MdLocationOn } from "react-icons/md";
 import { attachmentDisplayUrl } from "@helpers/arcgis/attachmentDisplayUrl";
 import { AttachmentType } from "Types/finished_plans";
+import FotoDeleteModal from "./FotoDeleteModal";
 import FotoEmptyState from "./FotoEmptyState";
-import type { Dispatch, SetStateAction } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 
 export default function FotoAttachmentGrid(input: {
   validAttachments: AttachmentType[];
@@ -11,9 +12,12 @@ export default function FotoAttachmentGrid(input: {
   setIsOpen: (value: boolean) => void;
   activeIndex: number;
   setActiveIndex: Dispatch<SetStateAction<number>>;
-  onDelete: (attachmentId: number) => void;
+  deleting: boolean;
+  onDelete: (attachmentId: number) => Promise<void>;
   onShowLocation: (location: string | null | undefined) => void;
 }) {
+  const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
+
   if (input.validAttachments.length === 0) {
     return <FotoEmptyState />;
   }
@@ -58,8 +62,19 @@ export default function FotoAttachmentGrid(input: {
         attachments={input.validAttachments}
         activeIndex={input.activeIndex}
         setActiveIndex={input.setActiveIndex}
-        onDelete={input.onDelete}
+        onDelete={setPendingDeleteId}
         onShowLocation={input.onShowLocation}
+      />
+
+      <FotoDeleteModal
+        attachments={input.validAttachments}
+        attachmentId={pendingDeleteId}
+        deleting={input.deleting}
+        onClose={() => setPendingDeleteId(null)}
+        onConfirm={async (attachmentId) => {
+          await input.onDelete(attachmentId);
+          setPendingDeleteId(null);
+        }}
       />
     </div>
   );

@@ -1,5 +1,8 @@
-import { useMapViewState } from "hooks/zustand/ui";
-import { useOpenTable } from "hooks/zustand/ui";
+import {
+  useHiddenSearchResults,
+  useMapViewState,
+  useOpenTable,
+} from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
 import {
   MdListAlt,
@@ -7,7 +10,6 @@ import {
   MdOutlineZoomInMap,
   MdDelete,
 } from "react-icons/md";
-import { useDeleteData } from "api-hooks/mutations";
 import MenuItem from "../common/MenuItem";
 import {
   panMapToFlightPlan,
@@ -17,7 +19,12 @@ import { useBottomCompactListView } from "Components/HomePage/hooks/bottom/useBo
 
 export default function PlansList() {
   const { mapView } = useMapViewState();
-  const { flightPlanData: flightPlan } = useOpenTable();
+  const {
+    flightPlanData: flightPlan,
+    setFlightPlanData,
+    setOpenTable,
+  } = useOpenTable();
+  const { hidePlan } = useHiddenSearchResults();
   const listView = useBottomCompactListView();
 
   const zoomToPoint = () => {
@@ -32,10 +39,11 @@ export default function PlansList() {
     }
   };
 
-  const { deleteData } = useDeleteData("/flightPlans");
-
-  function handleDeletePlan() {
-    deleteData({ id: String(flightPlan?.id) });
+  function removeFromResults() {
+    if (!flightPlan) return;
+    hidePlan(flightPlan.id);
+    setFlightPlanData(null);
+    setOpenTable(false);
   }
 
   const content = useContent();
@@ -69,7 +77,7 @@ export default function PlansList() {
         description={
           content.bottomSection.plansList.removeFromResults.description
         }
-        onClick={handleDeletePlan}
+        onClick={removeFromResults}
       />
     </div>
   );

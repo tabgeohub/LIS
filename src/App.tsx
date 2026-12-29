@@ -34,6 +34,7 @@ function AppRoutes() {
         <Toaster
           position="top-center"
           reverseOrder={false}
+          containerStyle={{ zIndex: 100002 }}
           toastOptions={{
             duration: 4000,
             className: "text-sm text-text",
