@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
 import { TfiMoreAlt } from "react-icons/tfi";
 import ClickedPlan from "./ClickedPlan";
+import RowActionsMenu from "../../shared/RowActionsMenu";
 import { FlightPlanType } from "Types";
 import { useMapViewState } from "hooks/zustand/ui";
 import { FaStar } from "react-icons/fa6";
@@ -19,9 +21,6 @@ export default function List({
   flightPlansData,
   originalGraphicsMap,
   setFlightPlanDetails,
-  setClickedPointPosition,
-  popupRef,
-  clickedPointPosition,
   flightPlan,
   setFlightPlan,
   starredPlans,
@@ -30,12 +29,6 @@ export default function List({
   flightPlansData: FlightPlanType[];
   originalGraphicsMap: React.MutableRefObject<Map<string, __esri.Graphic>>;
   setFlightPlanDetails: (value: boolean) => void;
-  setClickedPointPosition: (value: { top: number; left: number }) => void;
-  popupRef: React.MutableRefObject<HTMLDivElement | null>;
-  clickedPointPosition: {
-    top: number;
-    left: number;
-  };
   flightPlan: FlightPlanType | null;
   setFlightPlan: (value: FlightPlanType | null) => void;
   starredPlans: FlightPlanType[];
@@ -44,6 +37,7 @@ export default function List({
   ) => void;
 }) {
   const logAction = useLogAction();
+  const [menuTrigger, setMenuTrigger] = useState<HTMLElement>();
 
   const { graphicsLayerHover, mapView, graphicsLayer, redGraphicsLayer } =
     useMapViewState();
@@ -138,12 +132,8 @@ export default function List({
                   onClick={(e) => {
                     setFlightPlan(plan);
 
-                    const rect = e.currentTarget.getBoundingClientRect();
-
-                    setClickedPointPosition({
-                      top: rect.bottom,
-                      left: rect.left,
-                    });
+                    const trigger = e.currentTarget;
+                    setMenuTrigger((open) => (open === trigger ? undefined : trigger));
 
                     logAction({
                       message:
@@ -162,17 +152,14 @@ export default function List({
         );
       })}
 
-      {clickedPointPosition && (
-        <div
-          ref={popupRef}
-          className="fixed z-50 max-h-[min(55vh,400px)] w-[min(360px,calc(100vw-16px))] overflow-y-auto rounded-card border border-shell-border bg-white p-1.5 shadow-jubilation thin-scrollbar"
-          style={{
-            top: Math.max(8, Math.min(clickedPointPosition.top, window.innerHeight - 180)),
-            left: Math.max(8, Math.min(clickedPointPosition.left - 320, window.innerWidth - 368)),
-          }}
+      {menuTrigger && flightPlan && (
+        <RowActionsMenu
+          key={flightPlan.id}
+          trigger={menuTrigger}
+          onClose={() => setMenuTrigger(undefined)}
         >
-          <ClickedPlan flightPlan={flightPlan!} />
-        </div>
+          <ClickedPlan flightPlan={flightPlan} />
+        </RowActionsMenu>
       )}
     </div>
   );

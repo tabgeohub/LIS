@@ -12,27 +12,26 @@ The original numbers are stable. Some checklist items have been implemented. Che
 | [02 · Resultaten](02-resultaten.md) | Neither list caller passes the filtered-empty state to the shared frame. Verify both empty messages. |
 | [04 · Uploaden](04-uploaden.md) | The file picker shows the file and validation errors. Loading, success and retry feedback still need verification in an upload flow. |
 | [05 · Toevoegen kaartlagen](05-toevoegen-kaartlagen.md) | The search handler is empty. The result, empty, pending and error states cannot yet be exercised. |
-| [12 · Zoekresultaten](12-zoekresultaten.md) | Check the panel width limit for point and flight-plan menus alongside the row-menu plan below. |
 | [21 · Vlucht bewerken and Vliegroute exporteren](21-vlucht-bewerken-export.md) | Verify feedback next to the action. Export failures currently use a toast. |
 | [24 · Aandachtspunten verwijderen](24-aandachtspunten-verwijderen.md) | Confirm deletion scope. The action passes the selection while the dialog names only the first point. |
 
 ## Additional open plans
 
-- [Installer deletion confirmation](../UI-Plan/01-installations-delete-confirmation.md): implemented, signed-in browser check open
-- [Observation photo viewer](../UI-Plan/02-observation-photo-viewer.md): implemented, signed-in browser check open
-- [Zoekresultaten row menu placement](../UI-Plan/03-zoekresultaten-row-menus.md)
 - [Geometry observation footer](../UI-Plan/04-geometry-observation-footer.md)
 - [Voorbereiding ribbon titles](../UI-Plan/05-voorbereiding-ribbon-titles.md)
 
 ## Browser checks for implemented changes
 
-The changes in `5257a79c` passed the targeted automated tests. Browser checks remain unverified. Use test fixtures for actions that change data.
+The implemented changes passed automated tests. Checks in the signed-in application remain unverified. Use test fixtures for actions that change data.
 
 | Screen | Check |
 | --- | --- |
 | 03 · Tekengereedschap | Open Tekengereedschap from the Creatie ribbon. Draw a line and a polygon. Check selected tiles, empty save, clear, cancel, validation, and pending save. Confirm 16 px titles in a 280–320 px panel and at enlarged LIS scale. |
 | 06 · Bevragen | Open Bevragen from Tools. Confirm the title, unavailable message, and 16 px type in a 280–320 px panel. |
-| 07 · Installations | Open `/installations` as a signed-in user and as admin if upload is admin-only. Check loading, empty installer, fetch error, upload busy, and delete confirmation. |
+| 07 · Installations | Open `/installations` as a signed-in user and as admin if upload is admin-only. Check loading, empty installer, fetch error, upload busy, and delete confirmation. Verify keyboard focus, dialog dismissal and the non-admin view. |
+| Observation photo viewer | Open photos from a point observation, a geometry observation, a map marker, **Waarnemingen bekijken** and the Timeslider panel. Check keyboard use and the enlarged LIS display setting. Press **Annuleren** unless the photo is test data. |
+| Zoekresultaten | Search from the header. Check the overview, lists, plan details, add-to-plan and buffer, and both row menus in a 280 px panel. The flight-plan row menu shows **Verwijderen uit resultaten** disabled because no action is connected to it. |
+| Verwijderen uit resultaten | Remove a point and a flight plan. Check the map, and that they return with a new search. |
 | 08 · Device updates | Open `/devices-updates` unauthorized and as admin. Check loading, empty, error, pending, and busy row actions. |
 | 09 · Dashboard flight detail | Open a finished flight from `/dashboard` through the normal **Finished flight plans** entry. Check loading, error, unauthorized, and a populated flight. Confirm dashboard navigation remains available. |
 | 10 · Kaartlagenlijst and Ondergrond | Open Kaartlagenlijst. Expand groups, toggle visibility, switch Ondergrond and basemap. Use keyboard only for expand, checkbox, and radio. Confirm 16 px controls and Dutch names at enlarged LIS scale. |

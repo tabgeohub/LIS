@@ -4,12 +4,13 @@ import { usePopUpState } from "hooks/zustand/ui";
 import { useSelectedBottomTabState } from "hooks/zustand/ui";
 import { useStarredAll } from "hooks/zustand/ui";
 import usePointListMapActions from "hooks/hover-click/usePointListMapActions";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { EnrichedPointType } from "Types";
 import Header from "./Header";
 import Navigation from "./Navigation";
 import ClickedPointFunctions from "Components/HomePage/Body/Bottom/ClickedPointFunctions";
 import { PointsListRow } from "./PointsListRow";
+import RowActionsMenu from "../shared/RowActionsMenu";
 import {
   usePointsOutlineEffect,
   usePointsStarAllEffect,
@@ -29,12 +30,8 @@ export default function Points({
   setClickedPointDetails: (value: EnrichedPointType | undefined) => void;
   onRemovePoint: (id: number) => void;
 }) {
-  const popupRef = useRef<HTMLDivElement | null>(null);
   const [starredPoints, setStarredPoints] = useState<EnrichedPointType[]>([]);
-  const [clickedPointPosition, setClickedPointPosition] = useState<{
-    top: number;
-    left: number;
-  }>();
+  const [menuTrigger, setMenuTrigger] = useState<HTMLElement>();
   const { starredAll } = useStarredAll();
   const { mapView, graphicsLayer, yellowGraphicsLayer } = useMapViewState();
   const { setSelectedBottomTab } = useSelectedBottomTabState();
@@ -70,7 +67,7 @@ export default function Points({
     setStarredPoints((previous) =>
       previous.filter((item) => item.id !== point.id)
     );
-    setClickedPointPosition(undefined);
+    setMenuTrigger(undefined);
     setClickedPointDetails(undefined);
     clearHover();
   };
@@ -103,11 +100,8 @@ export default function Points({
               }}
               onOpenMore={(e) => {
                 setClickedPointDetails(point);
-                const rect = e.currentTarget.getBoundingClientRect();
-                setClickedPointPosition({
-                  top: rect.bottom,
-                  left: rect.left,
-                });
+                const trigger = e.currentTarget;
+                setMenuTrigger((open) => (open === trigger ? undefined : trigger));
               }}
               onEdit={() => openBottom("editSelectedPoint", point)}
               onDelete={() => openBottom("deletePoint", point)}
@@ -115,21 +109,18 @@ export default function Points({
               onAddToPlan={() => openBottom("addToPlan", point)}
             />
           ))}
-          {clickedPoint && clickedPointPosition && (
-            <div
-              ref={popupRef}
-              className="fixed z-50 max-h-[min(55vh,400px)] w-[min(360px,calc(100vw-16px))] overflow-y-auto rounded-card border border-shell-border bg-white p-1.5 shadow-jubilation thin-scrollbar"
-              style={{
-                top: Math.max(8, Math.min(clickedPointPosition.top, window.innerHeight - 180)),
-                left: Math.max(8, Math.min(clickedPointPosition.left + 8, window.innerWidth - 368)),
-              }}
+          {clickedPoint && menuTrigger && (
+            <RowActionsMenu
+              key={clickedPoint.id}
+              trigger={menuTrigger}
+              onClose={() => setMenuTrigger(undefined)}
             >
               <ClickedPointFunctions
                 clickedPoint={clickedPoint}
                 chrome="search"
                 onRemoveFromResults={removeFromResults}
               />
-            </div>
+            </RowActionsMenu>
           )}
         </div>
         <Navigation pointsData={pointsData} />

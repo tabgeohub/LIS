@@ -69,10 +69,24 @@ describe("Zoekresultaten chrome", () => {
 
     expect(clicked).toContain("SearchedResultsActionsMenu");
     expect(clicked).not.toContain("ResultActionsList");
-    expect(list).toContain("max-h-[min(55vh,400px)]");
-    expect(list).toContain("w-[min(360px,calc(100vw-16px))]");
+    expect(list).toContain("RowActionsMenu");
     expect(list).not.toContain("rounded-lg shadow-lg");
     expect(list).not.toContain("max-h-[min(60vh,400px)]");
+  });
+
+  it("places both result-list row menus inside the panel", () => {
+    const points = readSrc(
+      "Components/HomePage/Body/Left/Common/SearchedResultsTab/Points/index.tsx"
+    );
+    const plans = readSrc(
+      "Components/HomePage/Body/Left/Common/SearchedResultsTab/FlightPlans/FlightPlansList/List.tsx"
+    );
+
+    for (const list of [points, plans]) {
+      expect(list).toContain("<RowActionsMenu");
+      expect(list).not.toContain("window.innerWidth");
+      expect(list).not.toContain("100vw");
+    }
   });
 
   it("uses primary and muted star colors on 36 px labelled buttons", () => {

@@ -8,23 +8,14 @@ export default function FlightPlansList({
   setFase,
   setFlightPlan,
   setFlightPlanDetails,
-  setClickedPointPosition,
-  popupRef,
   originalGraphicsMap,
-  clickedPointPosition,
   flightPlan,
 }: {
   flightPlansData: FlightPlanType[];
   setFase: (value: string) => void;
   setFlightPlan: (value: FlightPlanType | null) => void;
   setFlightPlanDetails: (value: boolean) => void;
-  setClickedPointPosition: (value: { top: number; left: number }) => void;
-  popupRef: React.MutableRefObject<HTMLDivElement | null>;
   originalGraphicsMap: React.MutableRefObject<Map<string, __esri.Graphic>>;
-  clickedPointPosition: {
-    top: number;
-    left: number;
-  };
   flightPlan: FlightPlanType | null;
 }) {
   const [starredPlans, setStarredPlans] = useState<FlightPlanType[]>([]);
@@ -42,9 +33,6 @@ export default function FlightPlansList({
         flightPlansData={flightPlansData}
         originalGraphicsMap={originalGraphicsMap}
         setFlightPlanDetails={setFlightPlanDetails}
-        setClickedPointPosition={setClickedPointPosition}
-        popupRef={popupRef}
-        clickedPointPosition={clickedPointPosition}
         flightPlan={flightPlan}
         setFlightPlan={setFlightPlan}
         starredPlans={starredPlans}

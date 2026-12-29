@@ -21,18 +21,12 @@ export default function FlightPlans({
 
   const { mapView, graphicsLayer } = useMapViewState();
 
-  const [clickedPointPosition, setClickedPointPosition] = useState<{
-    top: number;
-    left: number;
-  }>();
-
   // A plan can also be removed from the results through its bottom table.
   const showDetails =
     flightPlanDetails &&
     flightPlan !== null &&
     flightPlansData.some((plan) => plan.id === flightPlan.id);
 
-  const popupRef = useRef<HTMLDivElement | null>(null);
   const hasRunStar = useRef(false);
 
   useEffect(() => {
@@ -51,27 +45,6 @@ export default function FlightPlans({
     }
   }, [flightPlansData]);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        popupRef.current &&
-        !popupRef.current.contains(event.target as Node)
-      ) {
-        setClickedPointPosition(undefined);
-      }
-    };
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setClickedPointPosition(undefined);
-    };
-
-    window.addEventListener("mousedown", handleClickOutside);
-    window.addEventListener("keydown", handleEscape);
-    return () => {
-      window.removeEventListener("mousedown", handleClickOutside);
-      window.removeEventListener("keydown", handleEscape);
-    };
-  }, []);
-
   return (
     <div className="h-full min-h-0">
       {!showDetails && (
@@ -80,10 +53,7 @@ export default function FlightPlans({
           setFase={setFase}
           setFlightPlan={setFlightPlan}
           setFlightPlanDetails={setFlightPlanDetails}
-          setClickedPointPosition={setClickedPointPosition}
-          popupRef={popupRef}
           originalGraphicsMap={originalGraphicsMap}
-          clickedPointPosition={clickedPointPosition!}
           flightPlan={flightPlan}
         />
       )}
@@ -96,7 +66,6 @@ export default function FlightPlans({
             onRemoveFlightPlan(flightPlan.id);
             setFlightPlan(null);
             setFlightPlanDetails(false);
-            setClickedPointPosition(undefined);
           }}
         />
       )}
