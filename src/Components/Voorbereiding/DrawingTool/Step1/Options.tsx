@@ -9,6 +9,11 @@ import {
   attachSketchCreateHandler,
   geometryTypeForTool,
 } from "../helpers/drawingToolSketch";
+import {
+  drawingToolTileClass,
+  drawingToolTileIdleClass,
+  drawingToolTileSelectedClass,
+} from "../drawingToolChrome";
 
 interface OptionsProps {
   setStatus: (status: "loading" | "ready" | "failed") => void;
@@ -135,10 +140,8 @@ export default function Options({
             aria-pressed={selected}
             onClick={() => handleDrawingTool(id)}
             className={classNames(
-              "flex min-h-11 items-center justify-center gap-2 rounded-lg border px-2 text-[13px] font-medium transition-colors focus-visible:outline-primary-dark motion-reduce:transition-none",
-              selected
-                ? "border-primary bg-blue-50 text-primary-dark"
-                : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-slate-50"
+              drawingToolTileClass,
+              selected ? drawingToolTileSelectedClass : drawingToolTileIdleClass
             )}
           >
             <Icon aria-hidden className="size-5 shrink-0 text-primary" />

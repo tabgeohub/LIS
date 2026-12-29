@@ -4,6 +4,11 @@ import FlightPlanStandardFields, {
   pickFlightPlanFormFields,
 } from "Components/Common/FlightPlanForm/FlightPlanStandardFields";
 import { useFlightPlanStandardSelectProps } from "Components/Common/FlightPlanForm/useFlightPlanStandardSelectProps";
+import {
+  duplicateFlightPlanCardClass,
+  duplicateFlightPlanFieldGroups,
+  duplicateFlightPlanHeadingClass,
+} from "../DuplicateFlightPlan/duplicateFlightPlanChrome";
 
 export default function Form({
   vluchtnummer,
@@ -26,33 +31,43 @@ export default function Form({
       fields={fields}
       {...selectProps}
       section={section}
-      className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1 [&>div>p]:text-xs [&>div>p]:font-medium [&_.react-datepicker-wrapper]:w-full"
+      stacked
+      grouped={{
+        cardClass: duplicateFlightPlanCardClass,
+        headingClass: duplicateFlightPlanHeadingClass,
+        groups: duplicateFlightPlanFieldGroups,
+      }}
       geplandeVliegduurDisabled
       typeLuchtvaartuigDisabled
       header={
-        section === "flight" ? <>
-          <InputComp
-            label="Vluchtnummer"
-            value={vluchtnummer}
-            setValue={setVluchtnummer}
-            required
-            disabled
-          />
-          <InputComp
-            label="Aanmaker"
-            value={selectedPlan ? String(selectedPlan.user_id) : ""}
-            setValue={() => {}}
-            required
-            disabled
-          />
-          <InputComp
-            label="Aanmaaldatum"
-            value={selectedPlan?.created_at?.split("T")[0] ?? ""}
-            setValue={() => {}}
-            required
-            disabled
-          />
-        </> : undefined
+        section === "flight" ? (
+          <>
+            <InputComp
+              label="Vluchtnummer"
+              value={vluchtnummer}
+              setValue={setVluchtnummer}
+              required
+              disabled
+              stacked
+            />
+            <InputComp
+              label="Aanmaker"
+              value={selectedPlan ? String(selectedPlan.user_id) : ""}
+              setValue={() => {}}
+              required
+              disabled
+              stacked
+            />
+            <InputComp
+              label="Aanmaakdatum"
+              value={selectedPlan?.created_at?.split("T")[0] ?? ""}
+              setValue={() => {}}
+              required
+              disabled
+              stacked
+            />
+          </>
+        ) : undefined
       }
     />
   );

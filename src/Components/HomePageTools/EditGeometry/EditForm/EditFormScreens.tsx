@@ -101,7 +101,7 @@ export function EditFormPointEditScreen(props: {
           Terug naar punten
         </button>
         <button type="submit" className="primary-button" disabled={props.isUpdatingPoint}>
-          {props.isUpdatingPoint ? "Updaten..." : "Update punt"}
+          {props.isUpdatingPoint ? "Bijwerken..." : "Update punt"}
         </button>
       </FormFooterBar>
     </form>

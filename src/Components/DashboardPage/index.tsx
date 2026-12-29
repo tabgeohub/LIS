@@ -24,7 +24,7 @@ export default function Dashboard() {
   if (user.role !== "admin" && !localFlightListDemo) {
     return (
       <div className="bg-surface-sunken px-10 py-6 text-text">
-        <p>U bent niet geautoriseerd om deze pagina te bekijken.</p>
+        <p>You are not authorized to view this page.</p>
       </div>
     );
   }

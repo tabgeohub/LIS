@@ -13,7 +13,7 @@ export const templateFlightStep1CardClass =
 export const templateFlightStep1RowClass = "flex min-w-0 gap-3";
 
 export const templateFlightStep1IconTileClass =
-  "grid size-10 shrink-0 place-items-center rounded-md bg-blue-50 text-primary";
+  "grid size-10 shrink-0 place-items-center rounded-md bg-primary-muted text-primary";
 
 export const templateFlightStep1FieldBlockClass =
   "flex min-w-0 flex-1 flex-col items-stretch gap-1";

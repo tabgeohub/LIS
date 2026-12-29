@@ -21,7 +21,7 @@ export default function EditGeometryPointsList({
   if (points.length === 0) {
     return (
       <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-3">
-        <p className="rounded-lg border border-border bg-white p-4 text-sm text-shell-label">
+        <p className="rounded-card border border-shell-border bg-white p-4 text-sm text-shell-label">
           Deze geometrie heeft geen punten.
         </p>
       </div>
@@ -29,7 +29,7 @@ export default function EditGeometryPointsList({
   }
 
   return (
-    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
+    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3">
       <h3 className="mb-3 text-sm font-semibold text-shell-text">Punten</h3>
       <ul className="space-y-2">
         {points.map((p, index) => (

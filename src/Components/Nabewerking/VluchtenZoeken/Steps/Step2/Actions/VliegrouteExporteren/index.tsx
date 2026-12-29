@@ -98,9 +98,9 @@ export default function VliegrouteExporteren({
             <FlightPlanSummary plan={{ ...selectedPlan, omschrijving: "", hoofdthema: "", aanvullende: "" }} />
           </div>
         )}
-        <section className="rounded-lg border border-border bg-white p-3">
+        <section className="rounded-card border border-shell-border bg-white p-3">
           <div className="flex items-start gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-primary">
+            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary-muted text-primary">
               {downloadInfo ? <FiCheckCircle className="size-5" aria-hidden /> : <FiMap className="size-5" aria-hidden />}
             </span>
             <div className="min-w-0 flex-1">

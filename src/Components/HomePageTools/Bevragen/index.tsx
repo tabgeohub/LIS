@@ -9,12 +9,19 @@ export default function Bevragen() {
   const title = content.layout.tabHeaders.bevragen;
 
   return (
-    <div className="p-3 text-[12px] text-gray-600" role="status">
-      <p className="font-semibold text-gray-800">{title}</p>
-      <p className="mt-2">
-        Deze functie is nog niet beschikbaar. Gebruik de legels / kaartlagen
-        panelen om lagen te bekijken.
-      </p>
+    <div className="p-3 text-sm text-shell-text">
+      <div
+        className="space-y-2 rounded-card border border-shell-border bg-white p-3"
+        role="status"
+      >
+        <p className="text-sm font-semibold leading-[22px] text-shell-text">
+          {title}
+        </p>
+        <p className="text-sm leading-[22px] text-shell-caption">
+          Deze functie is nog niet beschikbaar. Gebruik de legels / kaartlagen
+          panelen om lagen te bekijken.
+        </p>
+      </div>
     </div>
   );
 }

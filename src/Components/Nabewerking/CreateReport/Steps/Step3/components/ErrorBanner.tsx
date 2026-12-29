@@ -9,12 +9,9 @@ export default function ErrorBanner({ errorMsg }: ErrorBannerProps) {
     <div
       role="alert"
       aria-live="assertive"
-      className="w-full rounded-md border border-red-300 bg-red-50 text-red-800 px-3 py-2 mb-3"
+      className="mb-3 w-full rounded-card border border-shell-danger-border bg-danger/10 px-3 py-2 text-sm text-shell-danger"
     >
       {errorMsg}
     </div>
   );
 }
-
-
-

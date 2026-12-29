@@ -54,7 +54,7 @@ describe("duplicate flight-plan field grouping", () => {
     expect(duplicateFlightPlanFieldGroups[0].labels).toEqual([
       "Vluchtnummer",
       "Aanmaker",
-      "Aanmaaldatum",
+      "Aanmaakdatum",
       "Omschrijving",
     ]);
     expect(duplicateFlightPlanFieldGroups[1].labels).toEqual([

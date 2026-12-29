@@ -1,10 +1,15 @@
 import { useMemo, useState } from "react";
-import { FiMapPin, FiSearch } from "react-icons/fi";
-import { TbLine, TbPolygon } from "react-icons/tb";
+import { FiSearch } from "react-icons/fi";
+import { TbLine, TbMapPin, TbPolygon } from "react-icons/tb";
 import { useOpenTable } from "hooks/zustand/ui";
 import useLogAction from "hooks/useLogAction";
 import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
 import { useContent } from "hooks/useContent";
+import {
+  viewPlanGeometryTileClass,
+  viewPlanSearchClass,
+  viewPlanSearchIconClass,
+} from "../../viewPlanChrome";
 
 export default function PointsList({
   clickedPoint, clickedGeometry, selectTargetPoint, selectTargetGeometry,
@@ -37,8 +42,8 @@ export default function PointsList({
           </button>
         ))}
       </div>
-      <label className="flex items-center gap-2 rounded-md border border-slate-300 px-2 py-2 text-slate-500">
-        <FiSearch aria-hidden />
+      <label className={viewPlanSearchClass}>
+        <FiSearch aria-hidden className={viewPlanSearchIconClass} />
         <input type="search" aria-label="Filter planonderdelen" placeholder="Filter onderdelen"
           value={filter} onChange={(e) => setFilter(e.target.value)}
           className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none" />
@@ -52,7 +57,9 @@ export default function PointsList({
               selectTargetPoint(index);
               logAction({ message: "User clicked a point", step: "View plan - Step 2", newData: { pointId: point.id } });
             }}>
-            <FiMapPin className="shrink-0 text-primary" aria-hidden />
+            <span className={`${viewPlanGeometryTileClass} bg-blue-50 text-blue-700`}>
+              <TbMapPin size={18} aria-hidden />
+            </span>
             <span className="min-w-0 break-words text-sm font-medium">{point.omschrijving || `Aandachtspunt ${point.id}`}</span>
           </button>
         )) : geometries.map((geometry) => (
@@ -63,7 +70,15 @@ export default function PointsList({
               selectTargetGeometry(geometry.id);
               logAction({ message: "User clicked a geometry", step: "View plan - Step 2", newData: { geometryId: geometry.id } });
             }}>
-            {geometry.type === "polygon" ? <TbPolygon className="shrink-0 text-amber-600" /> : <TbLine className="shrink-0 text-green-600" />}
+            {geometry.type === "polygon" ? (
+              <span className={`${viewPlanGeometryTileClass} bg-amber-50 text-amber-800`}>
+                <TbPolygon size={18} aria-hidden />
+              </span>
+            ) : (
+              <span className={`${viewPlanGeometryTileClass} bg-green-50 text-green-700`}>
+                <TbLine size={18} aria-hidden />
+              </span>
+            )}
             <span className="min-w-0 break-words text-sm font-medium">{geometry.omschrijving || `Geometrie ${geometry.id}`}</span>
           </button>
         ))}

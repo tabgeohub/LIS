@@ -13,7 +13,7 @@ export default function Buttons() {
 
   return (
     <WizardButtonBar
-      className="flex justify-end gap-x-1 text-[12px]"
+      className=""
       buttons={[
         {
           label: labels.vorige,

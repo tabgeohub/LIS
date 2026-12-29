@@ -10,6 +10,7 @@ import { useFilterAndSortPlans } from "../../hooks/useFilterAndSortPlans";
 import { useAuth } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
 import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
+import { vluchtenZoekenEmptyMessage } from "../../vluchtenZoekenEmptyMessage";
 
 export default function Step1() {
   const [filterTerm, setFilterTerm] = useState("");
@@ -20,12 +21,25 @@ export default function Step1() {
     user.role
   );
 
-  const { filteredPlans, setOpenFilter } = useFinishedPlansState();
+  const { filteredPlans, setOpenFilter, periode, dateFrom, dateTo } =
+    useFinishedPlansState();
   const content = useContent();
-  usePanelHelp(content.nabewerking.vluchtenZoeken.step1.text);
+  const labels = content.nabewerking.vluchtenZoeken.step1;
+  usePanelHelp(labels.text);
 
-  // Filter and sort plans
   useFilterAndSortPlans({ plans, filterTerm });
+
+  const hasActiveFilter =
+    Boolean(filterTerm.trim()) ||
+    periode !== "Alle" ||
+    Boolean(dateFrom) ||
+    Boolean(dateTo);
+  const emptyMessage = vluchtenZoekenEmptyMessage({
+    hasSourcePlans: (plans?.length ?? 0) > 0,
+    hasActiveFilter,
+    noPlans: labels.noPlans,
+    noFilteredPlans: labels.noFilteredPlans,
+  });
 
   return (
     <div className="flex h-full flex-col bg-white">
@@ -38,11 +52,9 @@ export default function Step1() {
         <div className="flight-plan-list">
           {loading && <Loading />}
 
-          {filteredPlans?.length === 0 && (
+          {!loading && filteredPlans?.length === 0 && (
             <div className="flex flex-col items-center justify-center px-lis-section py-lis-outer">
-              <p className="text-center text-[12px] text-text-muted">
-                Er zijn geen vluchtplannen om te bekijken.{" "}
-              </p>
+              <p className="text-center text-sm text-text-muted">{emptyMessage}</p>
             </div>
           )}
 

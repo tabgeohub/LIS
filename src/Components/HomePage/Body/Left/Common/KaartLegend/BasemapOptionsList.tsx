@@ -27,7 +27,7 @@ export function BasemapOptionRow(props: {
       {usedPlace === "Map" && (
         <img
           src={BASEMAP_THUMBNAILS[item.id]}
-          alt={`${item.label} preview`}
+          alt={`Ondergrond: ${item.label}`}
           className={classNames(
             "mr-2 h-6 w-6 shrink-0 rounded-control border object-cover",
             selected ? "border-primary" : "border-border"
@@ -43,7 +43,7 @@ export function BasemapOptionRow(props: {
         checked={selected}
         disabled={!ondergrond}
         onChange={onChange}
-        className="checkboxClass !h-3 !w-3"
+        className="checkboxClass"
       />
       <label
         htmlFor={item.id}

@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { FlightPlanType } from "Types";
+import { tableCellClass } from "../../bottomPanelClasses";
 import { formatFlightPlanCellValue } from "./flightPlanColumnHelpers";
 import { useSyncFlightPlanTimes } from "./useSyncFlightPlanTimes";
 
@@ -14,11 +15,14 @@ export default function Data({
 
   return (
     <>
-      {visibleColumnsPlans.map((col) => (
-        <td key={col} className="px-2 py-4 whitespace-nowrap">
-          {formatFlightPlanCellValue(plan, col)}
-        </td>
-      ))}
+      {visibleColumnsPlans.map((col) => {
+        const text = String(formatFlightPlanCellValue(plan, col) ?? "");
+        return (
+          <td key={col} className={tableCellClass} title={text}>
+            {text}
+          </td>
+        );
+      })}
     </>
   );
 }

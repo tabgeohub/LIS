@@ -1,6 +1,14 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import { getBackEndUrl } from "@helpers/http/getBackEndUrl";
-import { dashboardPanelClass } from "./dashboardStyles";
+import {
+  dashboardActionLinkClass,
+  dashboardPanelBodyClass,
+  dashboardPanelClass,
+  dashboardPanelHeaderClass,
+  dashboardPanelTitleClass,
+  dashboardTableCellClass,
+  dashboardTableHeadClass,
+} from "./dashboardStyles";
 
 type Flight = { id: string; vluchtnummer?: string; datum?: string; regio_id?: string; completion_count?: number; migrationStatus?: string };
 type Envelope = { payload: { source: { flightId: string; environment: string }; expiresAt: string }; digest: string; keyId: string; signature: string };
@@ -13,7 +21,16 @@ const localDemoFlights: Flight[] = [
   { id: "local-finished-002", vluchtnummer: "DEMO-002", datum: "2026-10-28", regio_id: "Demo region", completion_count: 2, migrationStatus: "Local preview" },
 ];
 function localBrowser() { return ["localhost", "127.0.0.1"].includes(window.location.hostname); }
-function flightDate(value: string | null | undefined) { return value ? new Date(value).toLocaleDateString() : "—"; }
+function flightDate(value: string | null | undefined) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-GB");
+}
+function flightDateTime(value: string | null | undefined) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString("en-GB");
+}
 async function api(path: string, options: RequestInit = {}) {
   const response = await fetch(`${getBackEndUrl()}/api/migrations${path}`, { credentials: "include", ...options, headers: { accept: "application/json", ...(options.headers || {}) } });
   const data = await response.json().catch(() => ({}));
@@ -22,7 +39,7 @@ async function api(path: string, options: RequestInit = {}) {
 }
 
 const noticeClass =
-  "rounded-control border border-warning/30 bg-warning/10 p-3 text-sm text-text";
+  "rounded-card border border-[#FDE68A] bg-[#FFFBEB] p-3 text-sm leading-[22px] text-[#78350F]";
 const infoClass =
   "rounded-control border border-primary/25 bg-primary-muted p-3 text-sm text-primary-dark";
 const successClass =
@@ -75,7 +92,7 @@ export default function FlightMigration() {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob); link.download = data.fileName || `lis-finished-flight-${id}.json`; link.click();
       URL.revokeObjectURL(link.href);
-      setNotice(`Signed package downloaded. It expires ${new Date(data.expiresAt).toLocaleString()}. Sign in to PROD and upload it there.`);
+      setNotice(`Signed package downloaded. It expires ${flightDateTime(data.expiresAt)}. Sign in to PROD and upload it there.`);
     } catch (error) { setNotice(error instanceof Error ? error.message : "Unable to create package"); }
     finally { setBusy(false); }
   }
@@ -142,7 +159,7 @@ export default function FlightMigration() {
           {envelope && (
             <p className="text-sm text-text-muted">
               Package flight: {envelope.payload.source.flightId}; expires:{" "}
-              {new Date(envelope.payload.expiresAt).toLocaleString()}
+              {flightDateTime(envelope.payload.expiresAt)}
             </p>
           )}
           <label className="labelClass block">
@@ -216,7 +233,6 @@ export default function FlightMigration() {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-xl font-semibold text-text">Finished flight plans</h1>
       {mode === "fixture" ? (
         <p className={infoClass}>
           Read-only local preview. It never exports or transfers data.
@@ -228,45 +244,65 @@ export default function FlightMigration() {
         </p>
       )}
       {notice && <p className={noticeClass}>{notice}</p>}
-      <div className={`${dashboardPanelClass} overflow-x-auto`}>
+      <div className={dashboardPanelClass}>
+        <div className={dashboardPanelHeaderClass}>
+          <h1 className={dashboardPanelTitleClass}>Finished flight plans</h1>
+        </div>
+        <div className={`${dashboardPanelBodyClass} overflow-x-auto`}>
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-border bg-surface">
-              <th className="p-3 font-medium text-text-muted">Flight</th>
-              <th className="p-3 font-medium text-text-muted">Date</th>
-              <th className="p-3 font-medium text-text-muted">Region</th>
-              <th className="p-3 font-medium text-text-muted">Completed items</th>
-              <th className="p-3 font-medium text-text-muted">Status</th>
-              <th className="p-3" />
+            <tr className="border-b border-border">
+              <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Flight</th>
+              <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Date</th>
+              <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Region</th>
+              <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Completed items</th>
+              <th className={`px-6 py-3 ${dashboardTableHeadClass}`}>Status</th>
+              <th className={`px-6 py-3 ${dashboardTableHeadClass}`} />
             </tr>
           </thead>
           <tbody>
+            {flights.length === 0 && (
+              <tr>
+                <td className={`${dashboardTableCellClass} text-text-muted`} colSpan={6}>
+                  No finished flight plans found.
+                </td>
+              </tr>
+            )}
             {flights.map((flight) => (
               <tr
                 key={flight.id}
                 className="border-b border-border transition-colors duration-theme hover:bg-primary-muted"
               >
-                <td className="p-3 text-text">{flight.vluchtnummer || flight.id}</td>
-                <td className="p-3 text-text-muted">{flightDate(flight.datum)}</td>
-                <td className="p-3 text-text-muted">{flight.regio_id || "—"}</td>
-                <td className="p-3 text-text-muted">{flight.completion_count ?? "—"}</td>
-                <td className="p-3 text-text-muted">{flight.migrationStatus || "—"}</td>
-                <td className="p-3">
-                  {mode === "source" && (
-                    <button
-                      type="button"
-                      className="primary-button px-3"
-                      disabled={busy || flight.migrationStatus === "Needs review"}
-                      onClick={() => downloadExport(flight.id)}
+                <td className={dashboardTableCellClass}>{flight.vluchtnummer || flight.id}</td>
+                <td className={`${dashboardTableCellClass} tabular-nums text-text-muted`}>{flightDate(flight.datum)}</td>
+                <td className={`${dashboardTableCellClass} text-text-muted`}>{flight.regio_id || "—"}</td>
+                <td className={`${dashboardTableCellClass} tabular-nums text-text-muted`}>{flight.completion_count ?? "—"}</td>
+                <td className={`${dashboardTableCellClass} text-text-muted`}>{flight.migrationStatus || "—"}</td>
+                <td className={dashboardTableCellClass}>
+                  <div className="flex flex-wrap items-center justify-end gap-3">
+                    <a
+                      href={`/dashboard/flight/${encodeURIComponent(flight.id)}`}
+                      className={dashboardActionLinkClass}
                     >
-                      Download transfer package
-                    </button>
-                  )}
+                      View
+                    </a>
+                    {mode === "source" && (
+                      <button
+                        type="button"
+                        className="primary-button px-3"
+                        disabled={busy || flight.migrationStatus === "Needs review"}
+                        onClick={() => downloadExport(flight.id)}
+                      >
+                        Download transfer package
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </section>
   );

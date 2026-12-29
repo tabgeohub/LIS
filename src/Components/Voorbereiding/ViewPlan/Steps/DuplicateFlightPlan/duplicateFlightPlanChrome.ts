@@ -27,7 +27,7 @@ export const duplicateFlightPlanWarningClass =
 export const duplicateFlightPlanFieldGroups = [
   {
     title: "Vluchtplan",
-    labels: ["Vluchtnummer", "Aanmaker", "Aanmaaldatum", "Omschrijving"],
+    labels: ["Vluchtnummer", "Aanmaker", "Aanmaakdatum", "Omschrijving"],
   },
   {
     title: "Vluchtgegevens",

@@ -23,7 +23,7 @@ export default function GeometryOmschrijvingField({
 
       {omschrijvingExists && omschrijving !== "" && (
         <div className="flex flex-col items-end mt-1">
-          <p className="text-red-500 text-xs">Deze omschrijving bestaat al</p>
+          <p className="text-sm text-shell-danger">Deze omschrijving bestaat al</p>
         </div>
       )}
     </div>

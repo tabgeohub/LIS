@@ -4,6 +4,11 @@ import Buttons from "./Buttons";
 import ViewPlanPanel from "../../ViewPlanPanel";
 import { useViewPlanState } from "../../useViewPlanState";
 import { useContent } from "hooks/useContent";
+import {
+  viewPlanFilterButtonClass,
+  viewPlanSearchClass,
+  viewPlanSearchIconClass,
+} from "../../viewPlanChrome";
 
 export default function Step1({ handleCancel, setVluchtnummer }: {
   handleCancel: () => void;
@@ -17,8 +22,8 @@ export default function Step1({ handleCancel, setVluchtnummer }: {
     <ViewPlanPanel
       filter={
         <div className="flex items-center gap-1.5">
-          <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
-            <FiSearch className="shrink-0 text-slate-500" aria-hidden />
+          <label className={viewPlanSearchClass}>
+            <FiSearch className={viewPlanSearchIconClass} aria-hidden />
             <input
               type="search"
               aria-label="Filter vluchtplannen"
@@ -32,7 +37,7 @@ export default function Step1({ handleCancel, setVluchtnummer }: {
             type="button"
             title={common.kaartfilter}
             aria-label={common.kaartfilter}
-            className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+            className={viewPlanFilterButtonClass}
             onClick={() => setOpenFilter(true)}
           >
             <FiFilter aria-hidden />

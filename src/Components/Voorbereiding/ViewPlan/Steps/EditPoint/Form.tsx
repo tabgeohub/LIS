@@ -49,7 +49,7 @@ export default function Form({
   const activities = useConstSelectOptions("activiteiten");
 
   return (
-    <div className="py-4 px-2 space-y-4 max-h-[87%] overflow-y-scroll thin-scrollbar">
+    <div className="thin-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
       <CheckBoxComp
         checked={herhalen}
         value={herhalen}
@@ -60,12 +60,14 @@ export default function Form({
         label="Omschrijving"
         value={omschrijving}
         setValue={setOmschrijving}
+        stacked
       />
       <InputComp
         label="Datum"
         value={pointsTable[clickedPoint].datum}
         setValue={() => {}}
         disabled={true}
+        stacked
       />
 
       <InputCompNum
@@ -73,18 +75,21 @@ export default function Form({
         value={user_id}
         setValue={setUser_id}
         disabled={true}
+        stacked
       />
       <InputComp
         label="Regio"
         value={regio_id}
         setValue={setRegioId}
         disabled={true}
+        stacked
       />
       <InputCompNum
         label="Vertrouwelijk"
         value={vertrouwelijk}
         setValue={setVertrouwelijk}
         disabled={true}
+        stacked
       />
       <SelectComp
         label="Activiteit"
@@ -92,6 +97,7 @@ export default function Form({
         setValue={setActiviteit}
         required={true}
         options={activities}
+        stacked
       />
       <SelectComp
         label="Organisatie"
@@ -99,17 +105,20 @@ export default function Form({
         setValue={setOrganisatie}
         required={true}
         options={organizations}
+        stacked
       />
       <InputComp
         label="Specifiek letten op"
         value={specifiekLettenOp}
         setValue={setSpecifiekLettenOp}
+        stacked
       />
       <InputComp
         label="RD (X, Y)"
         value={`(${pointsTable[clickedPoint].xcoordinaat_rd}, ${pointsTable[clickedPoint].ycoordinaat_rd})`}
         setValue={() => {}}
         disabled={true}
+        stacked
       />
     </div>
   );

@@ -14,6 +14,15 @@ import {
 import AdminPageHeader from "Components/Common/AdminPageHeader";
 import { useDeviceActionPolling } from "./useDeviceActionPolling";
 
+const rowActionFocusClass =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50";
+
+const resetActionClass = `rounded-control border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#78350F] hover:bg-[#FEF3C7] ${rowActionFocusClass}`;
+
+const checkStatusActionClass = `rounded-control border border-border bg-white px-3 py-1.5 text-xs font-medium text-text hover:bg-surface ${rowActionFocusClass}`;
+
+const updateActionClass = `rounded-control border border-primary bg-primary px-3 py-1.5 text-xs font-medium text-white hover:bg-primary-hover ${rowActionFocusClass}`;
+
 export default function DevicesUpdatesPage() {
   const { user } = useAuth();
   const [devices, setDevices] = useState<GetacDevice[]>([]);
@@ -82,14 +91,14 @@ export default function DevicesUpdatesPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-50 px-6 py-8">
-        <p className="text-gray-700">U bent niet geautoriseerd om deze pagina te bekijken.</p>
+      <div className="min-h-screen bg-surface px-6 py-8">
+        <p className="text-sm text-text">You are not authorized to view this page.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-surface text-text">
       <div className="mx-auto max-w-6xl px-6 py-8">
         <AdminPageHeader
           title="Device Updates"
@@ -97,33 +106,36 @@ export default function DevicesUpdatesPage() {
         />
 
         {error && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+          <div
+            className="mb-4 rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger"
+            role="alert"
+          >
             {error}
           </div>
         )}
 
-        <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+        <section className="overflow-hidden rounded-panel border border-border bg-white">
           {loading ? (
-            <p className="p-6 text-sm text-gray-600">Loading devices...</p>
+            <p className="p-6 text-sm text-text-muted">Loading devices...</p>
           ) : devices.length === 0 ? (
-            <p className="p-6 text-sm text-gray-600">
+            <p className="p-6 text-sm text-text-muted">
               No Getac devices registered yet. Install and start the Python agent on a device.
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 text-sm">
-                <thead className="bg-gray-50">
+              <table className="min-w-full divide-y divide-border text-sm">
+                <thead className="bg-surface">
                   <tr>
-                    <th className="px-4 py-3 text-left font-medium text-gray-700">Device</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-700">Windows</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-700">Status</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-700">Pending</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-700">Last checked</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-700">Last seen</th>
-                    <th className="px-4 py-3 text-left font-medium text-gray-700">Actions</th>
+                    <th className="px-4 py-3 text-left font-medium text-text">Device</th>
+                    <th className="px-4 py-3 text-left font-medium text-text">Windows</th>
+                    <th className="px-4 py-3 text-left font-medium text-text">Status</th>
+                    <th className="px-4 py-3 text-left font-medium text-text">Pending</th>
+                    <th className="px-4 py-3 text-left font-medium text-text">Last checked</th>
+                    <th className="px-4 py-3 text-left font-medium text-text">Last seen</th>
+                    <th className="px-4 py-3 text-left font-medium text-text">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-border">
                   {devices.map((device) => {
                     const busy =
                       actionDeviceId === device.id ||
@@ -132,30 +144,30 @@ export default function DevicesUpdatesPage() {
                     return (
                       <tr key={device.id}>
                         <td className="px-4 py-3">
-                          <div className="font-medium text-gray-900">{device.hostname}</div>
-                          <div className="text-xs text-gray-500">{device.machine_id}</div>
+                          <div className="font-medium text-text">{device.hostname}</div>
+                          <div className="text-xs text-text-muted">{device.machine_id}</div>
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
+                        <td className="px-4 py-3 text-text">
                           <div>{device.windows_version || "Unknown"}</div>
-                          <div className="text-xs text-gray-500">
+                          <div className="text-xs text-text-muted">
                             Build {device.os_build || "Unknown"}
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <span className="font-medium text-gray-900">
+                          <span className="font-medium text-text">
                             {deviceStatusLabel(device.status)}
                           </span>
                           {device.last_error && (
-                            <div className="mt-1 text-xs text-red-600">{device.last_error}</div>
+                            <div className="mt-1 text-xs text-danger">{device.last_error}</div>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
+                        <td className="px-4 py-3 tabular-nums text-text">
                           {device.pending_update_count}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
+                        <td className="px-4 py-3 tabular-nums text-text">
                           {formatDeviceDate(device.last_checked_at)}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">
+                        <td className="px-4 py-3 tabular-nums text-text">
                           {formatDeviceDate(device.last_seen_at)}
                         </td>
                         <td className="px-4 py-3">
@@ -164,7 +176,7 @@ export default function DevicesUpdatesPage() {
                               type="button"
                               disabled={busy && actionDeviceId !== device.id}
                               onClick={() => resetDevice(device.id)}
-                              className="rounded-md bg-amber-100 px-3 py-1.5 text-xs font-medium text-amber-900 ring-1 ring-amber-300 hover:bg-amber-200 disabled:opacity-50"
+                              className={resetActionClass}
                             >
                               Reset
                             </button>
@@ -172,7 +184,7 @@ export default function DevicesUpdatesPage() {
                               type="button"
                               disabled={busy}
                               onClick={() => queueAction(device.id, "check-status")}
-                              className="rounded-md bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-800 ring-1 ring-gray-300 hover:bg-gray-200 disabled:opacity-50"
+                              className={checkStatusActionClass}
                             >
                               {busy && device.pending_command === "CHECK_STATUS"
                                 ? "Checking..."
@@ -182,7 +194,7 @@ export default function DevicesUpdatesPage() {
                               type="button"
                               disabled={busy}
                               onClick={() => queueAction(device.id, "update")}
-                              className="rounded-md bg-blue-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-50"
+                              className={updateActionClass}
                             >
                               {busy && device.pending_command === "UPDATE"
                                 ? "Updating..."

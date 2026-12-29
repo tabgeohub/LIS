@@ -18,7 +18,7 @@ export default function SuccessPhase({
   const content = useContent();
 
   return (
-    <div className="rounded-lg border border-border bg-white p-3">
+    <div className="rounded-card border border-shell-border bg-white p-3">
       <p className="text-sm text-shell-label">
         {content.nabewerking.createReport.step3.done.instruction}
       </p>

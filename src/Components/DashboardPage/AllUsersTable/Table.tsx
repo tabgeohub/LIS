@@ -48,10 +48,10 @@ export default function Table({
               key={user.id}
               className="transition-colors duration-theme hover:bg-primary-muted"
             >
-              <td className={`${dashboardTableCellClass} font-medium`}>
+              <td className={`${dashboardTableCellClass} font-medium`} title={user.username || undefined}>
                 {user.username || "N/A"}
               </td>
-              <td className={`${dashboardTableCellClass} text-text-muted`}>
+              <td className={`${dashboardTableCellClass} text-text-muted`} title={user.email || undefined}>
                 {user.email || "N/A"}
               </td>
               <td className={`${dashboardTableCellClass} text-text-muted`}>
@@ -61,11 +61,11 @@ export default function Table({
               </td>
               <td className={dashboardTableCellClass}>
                 {user.enabled ? (
-                  <span className="inline-flex rounded-control bg-primary-muted px-2 text-xs font-semibold leading-5 text-primary">
+                  <span className="inline-flex rounded-control bg-primary-muted px-2 text-sm font-semibold leading-5 text-primary">
                     Yes
                   </span>
                 ) : (
-                  <span className="inline-flex rounded-control bg-danger/10 px-2 text-xs font-semibold leading-5 text-danger">
+                  <span className="inline-flex rounded-control bg-danger/10 px-2 text-sm font-semibold leading-5 text-danger">
                     No
                   </span>
                 )}

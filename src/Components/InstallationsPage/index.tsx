@@ -76,7 +76,7 @@ export default function InstallationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-surface text-text">
       <div className="mx-auto max-w-4xl px-6 py-8">
         <AdminPageHeader
           title="Installations"
@@ -84,7 +84,10 @@ export default function InstallationsPage() {
         />
 
         {error && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+          <div
+            className="mb-4 rounded-control border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger"
+            role="alert"
+          >
             {error}
           </div>
         )}

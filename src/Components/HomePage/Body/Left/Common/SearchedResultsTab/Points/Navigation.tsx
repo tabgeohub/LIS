@@ -12,9 +12,21 @@ export default function Navigation({
         )
       </span>
       <div className="flex items-center gap-1">
-        <button className="text-gray-400 hover:text-gray-600">&laquo;</button>
-        <span>Pagina 1 van 1</span>
-        <button className="text-gray-400 hover:text-gray-600">&raquo;</button>
+        <button
+          type="button"
+          aria-label="Vorige pagina"
+          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          &laquo;
+        </button>
+        <span className="tabular-nums">Pagina 1 van 1</span>
+        <button
+          type="button"
+          aria-label="Volgende pagina"
+          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          &raquo;
+        </button>
       </div>
     </div>
   );

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { BsTextParagraph } from "react-icons/bs";
 import { IoIosArrowBack } from "react-icons/io";
 import { EnrichedPointType } from "Types";
+import { panelSectionTitleClass } from "./leftPanelStyles";
+import { resultTabDetailsMenuClass, resultTabIconButtonClass } from "./ResultTab/resultTabChrome";
 
 export type PointDetailsPanelProps = {
   clickedPoint: EnrichedPointType | undefined;
@@ -21,16 +23,16 @@ export default function PointDetailsPanel({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="relative flex min-h-12 items-center justify-center border-b border-border bg-white px-12 py-2">
-        <button type="button" aria-label="Vorige" onClick={onBack} className="absolute left-2 grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted">
+      <div className="relative flex min-h-12 items-center justify-center border-b border-shell-border bg-white px-12 py-2">
+        <button type="button" aria-label="Vorige" onClick={onBack} className={`absolute left-2 ${resultTabIconButtonClass}`}>
           <IoIosArrowBack className="size-5" aria-hidden />
         </button>
 
-        <h4 className="break-words text-center text-sm font-semibold text-shell-text">{clickedPoint?.omschrijving}</h4>
+        <h4 className={panelSectionTitleClass}>{clickedPoint?.omschrijving}</h4>
 
         <button
           type="button" aria-label="Aandachtspunt acties" aria-expanded={showPopup}
-          className="absolute right-2 grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted"
+          className={`absolute right-2 ${resultTabIconButtonClass}`}
           onClick={() => {
             setShowPopup(!showPopup);
             onDetailsToggle?.();
@@ -40,14 +42,14 @@ export default function PointDetailsPanel({
         </button>
 
         {showPopup && (
-          <div className="absolute bg-white top-[100%] right-0 max-w-[250px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-50">
-            <ClickedPointFunctions clickedPoint={clickedPoint} />
+          <div className={resultTabDetailsMenuClass}>
+            <ClickedPointFunctions clickedPoint={clickedPoint} chrome="search" />
           </div>
         )}
       </div>
 
-      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
-        <div className="space-y-3 rounded-lg border border-border bg-white p-3">
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3">
+        <div className="space-y-3 rounded-card border border-shell-border bg-white p-3">
         <p className="text-sm font-semibold text-shell-text">Details</p>
         <PointDetailsFieldsList point={clickedPoint} />
         </div>

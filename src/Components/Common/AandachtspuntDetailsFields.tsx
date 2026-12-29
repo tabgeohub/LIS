@@ -24,6 +24,7 @@ interface AandachtspuntDetailsFieldsProps extends AandachtspuntDetailsValues {
   fieldsAfterOmschrijving?: ReactNode;
   trailingFields?: ReactNode;
   className?: string;
+  stacked?: boolean;
 }
 
 type DefaultLabels = Record<keyof AandachtspuntDetailsFieldState, string>;
@@ -70,6 +71,7 @@ export default function AandachtspuntDetailsFields({
   fieldsAfterOmschrijving,
   trailingFields,
   className = "space-y-5 text-[16px]",
+  stacked = false,
 }: AandachtspuntDetailsFieldsProps) {
   const content = useContent();
   const activities = useConstSelectOptions("activiteiten");
@@ -114,6 +116,7 @@ export default function AandachtspuntDetailsFields({
         value={activiteit}
         setValue={setActiviteit}
         options={activities}
+        stacked={stacked}
       />
 
       <SelectComp
@@ -126,9 +129,10 @@ export default function AandachtspuntDetailsFields({
         setValue={setOrganisatie}
         options={organizations}
         required
+        stacked={stacked}
       />
 
-      <div className="grid grid-cols-6 gap-x-2 items-start">
+      {stacked ? (
         <TextAreaComp
           value={specifiekLettenOp}
           setValue={setSpecifiekLettenOp}
@@ -137,8 +141,21 @@ export default function AandachtspuntDetailsFields({
             key: "specifiekLettenOp",
             defaults: defaultLabels,
           })}
+          stacked
         />
-      </div>
+      ) : (
+        <div className="grid grid-cols-6 gap-x-2 items-start">
+          <TextAreaComp
+            value={specifiekLettenOp}
+            setValue={setSpecifiekLettenOp}
+            label={resolveFieldLabel({
+              labels,
+              key: "specifiekLettenOp",
+              defaults: defaultLabels,
+            })}
+          />
+        </div>
+      )}
 
       {trailingFields}
     </div>

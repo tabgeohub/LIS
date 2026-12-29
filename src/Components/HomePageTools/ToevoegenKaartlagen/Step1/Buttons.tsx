@@ -1,5 +1,6 @@
 import { useTabState } from "hooks/zustand/ui";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
+import { WIZARD_BUTTON_BAR_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 
 export default function Buttons() {
@@ -8,10 +9,14 @@ export default function Buttons() {
 
   return (
     <WizardButtonBar
-      className="flex justify-end gap-x-1 p-2"
+      className={WIZARD_BUTTON_BAR_CLASS}
       buttons={[
-        { label: "Zoeken", onClick: () => {} },
-        { label: labels.annuleren, onClick: () => setSelectedTab("none") },
+        { label: "Zoeken", onClick: () => {}, variant: "primary" },
+        {
+          label: labels.annuleren,
+          onClick: () => setSelectedTab("none"),
+          variant: "quiet",
+        },
       ]}
     />
   );

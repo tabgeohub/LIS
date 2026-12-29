@@ -1,11 +1,11 @@
 import { useMapViewState } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
-import ResultActionsList from "../../../ResultActionsList";
 import useLogAction from "hooks/useLogAction";
 import { MdDelete, MdOutlineZoomIn, MdOutlineZoomInMap } from "react-icons/md";
 import { FlightPlanType } from "Types";
 import { computeFlightPlanCentroid } from "@helpers/ArcGISHelpers/computeFlightPlanCentroid";
 import { getFlightPlanPoints } from "@helpers/ArcGISHelpers/createPlanBoundingBoxGraphic";
+import SearchedResultsActionsMenu from "../../shared/SearchedResultsActionsMenu";
 
 export default function ClickedPlan({
   flightPlan,
@@ -61,10 +61,13 @@ export default function ClickedPlan({
 
   const labels = content.layout.searchResult.plansList;
   return (
-    <ResultActionsList actions={[
-      { key: "expanded", icon: <MdOutlineZoomIn />, title: labels.expandedView.title, description: labels.expandedView.description, onClick: zoomToPoint },
-      { key: "zoom", icon: <MdOutlineZoomInMap />, title: labels.zoomToObject.title, description: labels.zoomToObject.description, onClick: goToPoint },
-      { key: "remove", icon: <MdDelete />, title: labels.removeFromResults.title, description: labels.removeFromResults.description },
-    ]} />
+    <SearchedResultsActionsMenu
+      embedded
+      actions={[
+        { key: "expanded", icon: <MdOutlineZoomIn />, title: labels.expandedView.title, description: labels.expandedView.description, onClick: zoomToPoint },
+        { key: "zoom", icon: <MdOutlineZoomInMap />, title: labels.zoomToObject.title, description: labels.zoomToObject.description, onClick: goToPoint },
+        { key: "remove", icon: <MdDelete />, title: labels.removeFromResults.title, description: labels.removeFromResults.description },
+      ]}
+    />
   );
 }

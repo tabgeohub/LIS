@@ -4,7 +4,7 @@ export const filterFieldClass = "block w-full min-w-0 space-y-1 text-sm font-med
 export const filterControlClass = "inputClass !w-full !text-sm";
 
 export function FilterCard({ children }: { children: ReactNode }) {
-  return <div className="space-y-4 rounded-lg border border-shell-border bg-white p-4">{children}</div>;
+  return <div className="space-y-4 rounded-card border border-shell-border bg-white p-4">{children}</div>;
 }
 
 export function FilterActions({ children }: { children: ReactNode }) {

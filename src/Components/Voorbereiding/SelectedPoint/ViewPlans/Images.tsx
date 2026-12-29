@@ -42,6 +42,7 @@ export default function Images({
       <PlanAttachmentGrid
         attachments={state.attachments}
         onImageClick={handleImageClick}
+        pointName={clickedPoint.omschrijving}
       />
       <ImageGallery
         isOpen={isOpen}

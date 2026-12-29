@@ -29,10 +29,10 @@ export default function Header({ setFilterTerm, count }: {
           <FiFilter aria-hidden />
         </button>
       </div>
-      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 text-xs text-text-muted">
-        <span role="status">{count} {count === 1 ? "resultaat" : "resultaten"}</span>
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 text-sm text-text-muted">
+        <span role="status" className="tabular-nums">{count} {count === 1 ? "resultaat" : "resultaten"}</span>
         {selectedPoints.length > 0 && (
-          <button type="button" className="min-h-8 text-primary hover:underline" onClick={() => setSelectedPoints([])}>
+          <button type="button" className="min-h-9 text-sm text-primary hover:underline" onClick={() => setSelectedPoints([])}>
             {list.selecteerGeen}
           </button>
         )}

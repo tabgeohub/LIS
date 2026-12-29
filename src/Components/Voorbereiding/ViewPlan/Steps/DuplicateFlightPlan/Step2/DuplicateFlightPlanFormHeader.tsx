@@ -19,7 +19,7 @@ export function DuplicateFlightPlanFormHeader(props: {
       />
       <InputComp
         type="date"
-        label="Aanmaaldatum"
+        label="Aanmaakdatum"
         value={props.aanmaaldatum}
         setValue={props.setAanmaaldatum}
         required

@@ -100,7 +100,7 @@ export default function FlightPlanPicker({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-surface">
+    <div className="flex h-full min-h-0 flex-col bg-shell-ribbon">
       <div className="shrink-0 border-b border-border bg-white px-3 pb-1.5 pt-2">
         <div className="flex items-center gap-1.5">
           <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-control border border-border px-2 focus-within:border-primary">
@@ -164,7 +164,7 @@ export default function FlightPlanPicker({
       </div>
 
       {warning && (
-        <p className="flex shrink-0 items-start gap-2 border-t border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+        <p className="flex shrink-0 items-start gap-2 border-t border-[#FDE68A] bg-[#FFFBEB] px-3 py-2 text-sm leading-[22px] text-[#78350F]">
           <FiAlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
           {warning}
         </p>

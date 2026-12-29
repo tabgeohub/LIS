@@ -33,7 +33,7 @@ export function BasemapWidgetPanel(props: {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="border-b border-border bg-surface px-3 py-2">
-              <p className="text-xs font-semibold text-text">Basemap</p>
+              <p className="text-xs font-semibold text-text">Ondergrond</p>
             </div>
             <BasemapsList usedPlace="Map" />
           </motion.div>

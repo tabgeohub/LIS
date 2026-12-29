@@ -19,7 +19,7 @@ export default function DrawingTool() {
   });
 
   return (
-    <div className="h-full">
+    <div className="flex h-full min-h-0 flex-col">
       {renderWizardStep(step, {
         1: <Step1 />,
         2: <Step2 />,

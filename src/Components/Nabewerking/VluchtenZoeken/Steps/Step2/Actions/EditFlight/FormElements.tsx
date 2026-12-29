@@ -10,6 +10,9 @@ import { useFlightPlanFormSelectOptions } from "Components/Common/FlightPlanForm
 import { nabewerkingVluchtenZoekenFieldLabels } from "Components/HomePage/hooks/flightPlan/flightPlanFormLabels";
 import FlightPlanSummary from "Components/Common/FlightPlanSummary";
 
+const editFlightCardClass =
+  "space-y-3 rounded-card border border-shell-border bg-white p-3";
+
 export default function FormElements() {
   const { pilootOptions, typeLuchtvaartuigOptions } =
     useFlightPlanFormSelectOptions();
@@ -42,7 +45,7 @@ export default function FormElements() {
           />
         </div>
       )}
-      <section className="space-y-3 rounded-lg border border-border bg-white p-3">
+      <section className={editFlightCardClass}>
         <h3 className="text-sm font-semibold text-shell-text">Vluchtgegevens</h3>
         <FlightPlanStandardFields
           fields={fields}
@@ -50,54 +53,56 @@ export default function FormElements() {
           pilootOptions={pilootOptions}
           typeLuchtvaartuigOptions={typeLuchtvaartuigOptions}
           section="flight"
+          stacked
           waarnemerDisabled
           datumDisabled
           geplandeVliegduurDisabled
-          className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1 [&_.react-datepicker-wrapper]:w-full"
+          className="space-y-3"
         />
       </section>
-      <section className="space-y-3 rounded-lg border border-border bg-white p-3">
+      <section className={editFlightCardClass}>
         <h3 className="text-sm font-semibold text-shell-text">Aanvullende gegevens</h3>
-      <FlightPlanStandardFields
-        fields={fields}
-        labels={nabewerkingVluchtenZoekenFieldLabels(content)}
-        pilootOptions={pilootOptions}
-        typeLuchtvaartuigOptions={typeLuchtvaartuigOptions}
-        section="details"
-        omschrijvingAsTextArea
-        className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1 [&_textarea]:!w-full"
-      />
+        <FlightPlanStandardFields
+          fields={fields}
+          labels={nabewerkingVluchtenZoekenFieldLabels(content)}
+          pilootOptions={pilootOptions}
+          typeLuchtvaartuigOptions={typeLuchtvaartuigOptions}
+          section="details"
+          stacked
+          omschrijvingAsTextArea
+          className="space-y-3"
+        />
       </section>
-      <section className="space-y-3 rounded-lg border border-border bg-white p-3">
-      <h3 className="text-sm font-semibold text-shell-text">Uitvoering</h3>
-      <div className="space-y-3 [&>div]:flex [&>div]:flex-col [&>div]:items-stretch [&>div]:gap-1">
-      <InputComp
-        label={labels.begintijdEnDatum}
-        value={String(beginTime)}
-        setValue={() => {}}
-        disabled
-      />
-      <InputComp
-        label={labels.eindtijdEnDatum}
-        value={String(endTime)}
-        setValue={() => {}}
-        disabled
-      />
-
-      <InputComp
-        label={labels.werkelijkeVliegduur}
-        value={durationLabel}
-        setValue={() => {}}
-        disabled
-      />
-
-      <InputComp
-        label={labels.status}
-        value={store.selectedPlan?.status!}
-        setValue={() => {}}
-        disabled
-      />
-      </div>
+      <section className={editFlightCardClass}>
+        <h3 className="text-sm font-semibold text-shell-text">Uitvoering</h3>
+        <InputComp
+          stacked
+          label={labels.begintijdEnDatum}
+          value={String(beginTime)}
+          setValue={() => {}}
+          disabled
+        />
+        <InputComp
+          stacked
+          label={labels.eindtijdEnDatum}
+          value={String(endTime)}
+          setValue={() => {}}
+          disabled
+        />
+        <InputComp
+          stacked
+          label={labels.werkelijkeVliegduur}
+          value={durationLabel}
+          setValue={() => {}}
+          disabled
+        />
+        <InputComp
+          stacked
+          label={labels.status}
+          value={store.selectedPlan?.status!}
+          setValue={() => {}}
+          disabled
+        />
       </section>
     </>
   );

@@ -103,13 +103,13 @@ export default function Left({
                 )}
 
               {selectedBottomTab === "result" && (
-                <div className="min-h-0 flex-1 overflow-y-auto thin-scrollbar">
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
                   <ResultTab />
                 </div>
               )}
 
               {selectedBottomTab === "searched" && (
-                <div className="min-h-0 flex-1 overflow-y-auto thin-scrollbar">
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
                   <SearchedResultsTab />
                 </div>
               )}

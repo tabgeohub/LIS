@@ -4,6 +4,10 @@ import { useMapViewState } from "hooks/zustand/ui";
 import { useTabState } from "hooks/zustand/ui";
 import { useDrawingStore } from "Components/Voorbereiding/DrawingTool/useDrawingStore";
 import { useDrawingToolStep2Lifecycle } from "../helpers/useDrawingToolLifecycle";
+import {
+  drawingToolStep2BodyClass,
+  drawingToolStep2ShellClass,
+} from "../drawingToolChrome";
 
 export default function Step2() {
   const { mapView } = useMapViewState();
@@ -13,11 +17,11 @@ export default function Step2() {
   useDrawingToolStep2Lifecycle({ mapView, selectedTab, step, clear });
 
   return (
-    <div className="max-h-[97%] p-2 overflow-y-auto thin-scrollbar">
-      <Form />
-      <div className="mt-2">
-        <Buttons />
+    <div className={drawingToolStep2ShellClass}>
+      <div className={drawingToolStep2BodyClass}>
+        <Form />
       </div>
+      <Buttons />
     </div>
   );
 }

@@ -11,20 +11,22 @@ export default function PlanInformationFields({
 }) {
   return (
     <>
-      <InputComp disabled value={plan.vluchtnummer} label="Vluchtnummer" />
+      <InputComp stacked disabled value={plan.vluchtnummer} label="Vluchtnummer" />
       <InputComp
+        stacked
         disabled
         value={dayjs(plan.datum).format("DD MMM YYYY")}
-        label="Datum: "
+        label="Datum"
       />
-      <InputComp disabled value={plan.waarnemer} label="Waarnemer" />
-      <InputComp disabled value="" label="E-mailadres" />
+      <InputComp stacked disabled value={plan.waarnemer} label="Waarnemer" />
+      <InputComp stacked disabled value="" label="E-mailadres" />
       <InputComp
+        stacked
         disabled
         value={plan.aanvullende}
-        label="Aanvullende info:"
+        label="Aanvullende info"
       />
-      <InputComp disabled value={urgentValue} label="Spoedrapport" />
+      <InputComp stacked disabled value={urgentValue} label="Spoedrapport" />
     </>
   );
 }

@@ -2,6 +2,7 @@ import React from "react";
 import {
   actionRowButtonClass,
   actionRowDescriptionClass,
+  actionRowIconClass,
   actionRowTitleClass,
 } from "../bottomPanelClasses";
 
@@ -24,7 +25,9 @@ function MenuItem({
       className={actionRowButtonClass}
       onClick={onClick}
     >
-      <div>{icon}</div>
+      <span className={actionRowIconClass} aria-hidden>
+        {icon}
+      </span>
 
       <div>
         <p className={actionRowTitleClass}>{title}</p>

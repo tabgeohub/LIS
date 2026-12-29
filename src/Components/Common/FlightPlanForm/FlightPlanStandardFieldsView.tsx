@@ -180,21 +180,30 @@ export default function FlightPlanStandardFieldsView({
 
   if (grouped) {
     const [planGroup, flightGroup, extraGroup] = grouped.groups;
+    const showPlanGroup = section !== "flight" || header != null;
+    const showFlightGroup = section !== "details";
+    const showDescriptionDetails = section !== "flight";
+    const showDuration = section !== "details";
+
     return (
       <div className={className}>
-        <section className={grouped.cardClass}>
-          <h3 className={grouped.headingClass}>{planGroup.title}</h3>
-          {header}
-          {omschrijvingField}
-        </section>
-        <section className={grouped.cardClass}>
-          <h3 className={grouped.headingClass}>{flightGroup.title}</h3>
-          {flightFields}
-        </section>
+        {showPlanGroup && (
+          <section className={grouped.cardClass}>
+            <h3 className={grouped.headingClass}>{planGroup.title}</h3>
+            {header}
+            {section !== "flight" && omschrijvingField}
+          </section>
+        )}
+        {showFlightGroup && (
+          <section className={grouped.cardClass}>
+            <h3 className={grouped.headingClass}>{flightGroup.title}</h3>
+            {flightFields}
+          </section>
+        )}
         <section className={grouped.cardClass}>
           <h3 className={grouped.headingClass}>{extraGroup.title}</h3>
-          {descriptionDetails}
-          {durationField}
+          {showDescriptionDetails && descriptionDetails}
+          {showDuration && durationField}
         </section>
         {footer}
       </div>

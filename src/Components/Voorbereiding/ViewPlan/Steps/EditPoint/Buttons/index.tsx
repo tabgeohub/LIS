@@ -3,6 +3,7 @@ import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanS
 import RemovePoint from "./RemovePoint";
 import { useContent } from "hooks/useContent";
 import type { EditPointDetailFields } from "./editPointDetailFields";
+import { viewPlanEditFooterClass } from "../../../viewPlanChrome";
 
 export default function Buttons(fields: EditPointDetailFields) {
   const { setStep } = useViewPlanState();
@@ -10,7 +11,7 @@ export default function Buttons(fields: EditPointDetailFields) {
   const content = useContent();
 
   return (
-    <div className="mt-6 flex justify-end gap-x-1 px-2 text-[12px]">
+    <div className={viewPlanEditFooterClass}>
       <button
         type="button"
         onClick={() => setStep(2)}

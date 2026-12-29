@@ -10,7 +10,7 @@ export function MapViewBottomSection(model: Model) {
     <div
       ref={panel.bottomContainerRef}
       id="lis-bottom-panel"
-      className="flex w-full min-w-0 shrink-0 flex-col overflow-hidden border-t border-border bg-white"
+      className="relative flex w-full min-w-0 shrink-0 flex-col overflow-visible border-t border-border bg-white"
       style={{ height: panel.tableHeight }}
     >
       <Bottom

@@ -34,7 +34,7 @@ export default function Buttons({
 
   return (
     <div className="shrink-0 border-t border-shell-border bg-white p-3">
-    {error && <p role="alert" className="mb-2 text-sm text-red-700">{error}</p>}
+    {error && <p role="alert" className="mb-2 text-sm text-danger">{error}</p>}
     <WizardButtonBar
       className="flex flex-wrap justify-end gap-2"
       buttons={[

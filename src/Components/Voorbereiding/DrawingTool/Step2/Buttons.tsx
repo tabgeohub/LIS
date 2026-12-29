@@ -16,6 +16,7 @@ import { pickDrawingGeometryFormFields } from "../helpers/pickDrawingGeometryFor
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { WIZARD_BUTTON_BAR_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
+import LoadingBars from "Components/Common/LoadingBars";
 
 export default function Buttons() {
   const store = useDrawingStore();
@@ -70,7 +71,16 @@ export default function Buttons() {
   }
 
   return (
-    <div className="relative">
+    <div className="shrink-0">
+      {loading && (
+        <div
+          role="status"
+          className="flex flex-col items-center gap-2 border-t border-shell-border bg-white px-3 py-2 text-sm text-shell-label"
+        >
+          <LoadingBars />
+          <p>Bezig met opslaan...</p>
+        </div>
+      )}
       <WizardButtonBar
         className={WIZARD_BUTTON_BAR_CLASS}
         buttons={[
@@ -95,15 +105,6 @@ export default function Buttons() {
           },
         ]}
       />
-
-      {loading && (
-        <div className="absolute inset-0 bg-gray-100/50 backdrop-blur-sm z-10 flex justify-center items-center rounded">
-          <div className="flex flex-col items-center justify-center gap-2">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-            <p className="text-gray-600 text-sm">Bezig met opslaan...</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

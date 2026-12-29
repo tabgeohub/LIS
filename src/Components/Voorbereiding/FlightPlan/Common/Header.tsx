@@ -33,8 +33,8 @@ export default function Header(props: Props) {
   return (
     <>
       <div className="flex items-center gap-1.5">
-        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
-          <FiSearch aria-hidden className="shrink-0 text-slate-500" />
+        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-control border border-shell-border px-2 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25">
+          <FiSearch aria-hidden className="shrink-0 text-shell-caption" />
           <input
             type="search"
             aria-label="Filter resultaten"
@@ -47,7 +47,7 @@ export default function Header(props: Props) {
         {props.showFilter !== false && (
           <button
             type="button"
-            className="grid size-9 shrink-0 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+            className="grid size-9 shrink-0 place-items-center rounded-control text-shell-label hover:bg-shell-control-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             aria-label={content.common.filteren}
             title={content.common.filteren}
             onClick={props.openFilter}
@@ -63,7 +63,7 @@ export default function Header(props: Props) {
             type="button"
             aria-pressed={props.category === id}
             onClick={() => props.setCategory(id)}
-            className="flex min-h-8 grow items-center justify-center gap-1 rounded-md px-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 aria-pressed:bg-blue-50 aria-pressed:text-blue-700"
+            className="flex min-h-9 grow items-center justify-center gap-1 rounded-control px-1.5 text-sm font-medium text-shell-label hover:bg-shell-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-shell-selected aria-pressed:text-shell-selected-text"
           >
             {label} <span className="tabular-nums">{props.counts[id]}</span>
           </button>

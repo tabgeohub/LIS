@@ -16,6 +16,7 @@ export default function FormInputs() {
   return (
     <FlightPlanStandardFields
       className="py-4 px-2 space-y-3"
+      stacked
       fields={fields}
       {...selectProps}
       header={<Vluchtnummer />}

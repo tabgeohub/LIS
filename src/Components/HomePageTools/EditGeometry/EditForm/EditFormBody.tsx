@@ -36,15 +36,15 @@ export default function EditFormBody({
   );
 
   return (
-    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
+    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3">
       <EditFormHeader geometry={geometry} />
 
-      <div className="space-y-3 rounded-lg border border-border bg-white p-3">
+      <div className="space-y-3 rounded-card border border-shell-border bg-white p-3">
         <div>
           <label className="mb-1 block text-sm font-medium text-shell-label">
             Type
           </label>
-          <p className="rounded-control border border-border bg-slate-50 px-2.5 py-2 text-sm text-shell-text">
+          <p className="rounded-control border border-shell-border bg-shell-ribbon px-2.5 py-2 text-sm text-shell-text">
             {typeLabel} ({geometry.type})
           </p>
         </div>
@@ -75,7 +75,7 @@ export default function EditFormBody({
               setDraft((d) => ({ ...d, organisatie: e.target.value }))
             }
             className={`inputClass w-full ${
-              draft.organisatie ? "text-black font-semibold" : "text-gray-400"
+              draft.organisatie ? "text-shell-text font-semibold" : "text-shell-caption"
             }`}
           >
             {organisatieOptions.map((option) => (
@@ -97,7 +97,7 @@ export default function EditFormBody({
               setDraft((d) => ({ ...d, activiteit: e.target.value }))
             }
             className={`inputClass w-full ${
-              draft.activiteit ? "text-black font-semibold" : "text-gray-400"
+              draft.activiteit ? "text-shell-text font-semibold" : "text-shell-caption"
             }`}
           >
             {activiteitOptions.map((option) => (
@@ -159,7 +159,7 @@ export default function EditFormBody({
             <label className="mb-1 block text-sm font-medium text-shell-label">
               Regio
             </label>
-            <p className="rounded-control border border-border bg-slate-50 px-2.5 py-2 text-sm text-shell-text">
+            <p className="rounded-control border border-shell-border bg-shell-ribbon px-2.5 py-2 text-sm text-shell-text">
               {String(geometry.regio_id)}
             </p>
           </div>

@@ -56,9 +56,9 @@ export default function Buttons() {
 
   return (
     <>
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border px-3 py-2 text-[13px] font-medium">
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border px-3 py-2 text-sm font-medium">
         {selectedPoint && (
-          <span className="min-w-0 flex-1 truncate text-xs font-normal text-text-muted"
+          <span className="min-w-0 flex-1 truncate text-sm font-normal text-text-muted"
             title={selectedPoint.omschrijving}>{selectedPoint.omschrijving}</span>
         )}
         <button type="button" className="quiet-button"

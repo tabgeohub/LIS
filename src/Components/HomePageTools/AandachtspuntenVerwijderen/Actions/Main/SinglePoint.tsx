@@ -17,7 +17,7 @@ export default function SinglePoint({ point }: { point: EnrichedPointType }) {
       <label className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-2">
         <input type="radio" name="selectedPoint" checked={selected}
           onChange={() => setSelectedPoints([point])}
-          className="size-3.5 shrink-0 cursor-pointer accent-primary" />
+          className="size-4 shrink-0 cursor-pointer accent-primary" />
         <span className="break-words min-w-0">{point.omschrijving}</span>
       </label>
       <ActionButtons point={point} />

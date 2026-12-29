@@ -82,8 +82,8 @@ export default function Step2Sub2({
 
         {coordinateSystem === "WGS84" && (
           <>
-            <CoordinateInput label="Longitude" value={longitude} setValue={setLongitude} />
-            <CoordinateInput label="Latitude" value={latitude} setValue={setLatitude} />
+            <CoordinateInput label="Lengtegraad" value={longitude} setValue={setLongitude} />
+            <CoordinateInput label="Breedtegraad" value={latitude} setValue={setLatitude} />
           </>
         )}
       </div>

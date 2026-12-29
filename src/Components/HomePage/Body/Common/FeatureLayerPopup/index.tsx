@@ -81,10 +81,10 @@ export default function FeatureLayerPopup() {
                   key={index}
                   className="grid grid-cols-2 gap-3 border-b border-border/60 py-1.5 last:border-b-0"
                 >
-                  <span className="text-xs font-medium text-text-muted">
+                  <span className="text-sm font-medium text-text-muted">
                     {item.label}:
                   </span>
-                  <span className="break-words text-xs text-text">
+                  <span className="break-words text-sm text-text">
                     {item.value}
                   </span>
                 </div>

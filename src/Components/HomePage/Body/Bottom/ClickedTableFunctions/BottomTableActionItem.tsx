@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import {
   actionRowButtonClass,
   actionRowDescriptionClass,
+  actionRowIconClass,
   actionRowTitleClass,
 } from "../bottomPanelClasses";
 
@@ -24,7 +25,9 @@ export default function BottomTableActionItem({
       className={actionRowButtonClass}
       onClick={onClick}
     >
-      <div className="mt-1 text-2xl text-primary">{icon}</div>
+      <span className={actionRowIconClass} aria-hidden>
+        {icon}
+      </span>
       <div>
         <p className={actionRowTitleClass}>{title}</p>
         <p className={actionRowDescriptionClass}>{subtitle}</p>

@@ -16,8 +16,8 @@ export default function LoadingPhase({
 
   if (zippingStatus.startsWith("error:")) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-lg border border-border bg-white p-4 text-center">
-        <p className="text-sm font-medium text-red-600">
+      <div className="flex flex-col items-center gap-3 rounded-card border border-shell-border bg-white p-4 text-center">
+        <p className="text-sm font-medium text-shell-danger">
           Rapport genereren mislukt
         </p>
         <p className="text-sm text-shell-label">{zippingStatus.slice(6)}</p>
@@ -37,7 +37,7 @@ export default function LoadingPhase({
 
   if (zippingStatus !== "finish.") {
     return (
-      <div role="status" className="flex flex-col items-center rounded-lg border border-border bg-white p-4 text-center">
+      <div role="status" className="flex flex-col items-center rounded-card border border-shell-border bg-white p-4 text-center">
         <p className="mb-2 text-sm font-medium">{zippingStatus}</p>
         <LoadingBars />
         <p className="mt-2 text-sm text-shell-label">
@@ -49,7 +49,7 @@ export default function LoadingPhase({
 
   if (isPreparingLink) {
     return (
-      <div role="status" className="flex flex-col items-center rounded-lg border border-border bg-white p-4 text-center">
+      <div role="status" className="flex flex-col items-center rounded-card border border-shell-border bg-white p-4 text-center">
         <p className="mb-2 text-sm font-medium">
           {content.nabewerking.createReport.step3.preparingLink}
         </p>

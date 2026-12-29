@@ -4,6 +4,7 @@ import { BsTextParagraph } from "react-icons/bs";
 import { IoClose } from "react-icons/io5";
 import { useOpenAllTable } from "hooks/zustand/ui";
 import { useCloseBottomTable } from "./useCloseBottomTable";
+import { tableHeaderButtonClass } from "./bottomPanelClasses";
 
 export default function Head({
   vluchtnummer,
@@ -23,7 +24,7 @@ export default function Head({
   return (
     <div className="min-w-0 max-w-full overflow-hidden">
       <div className="flex min-w-0 items-center justify-between gap-2 border-b border-border px-3 py-1.5">
-        <h4 className="min-w-0 truncate text-lg font-medium text-text">
+        <h4 className="min-w-0 truncate text-lg font-semibold text-text">
           {isViewPlan ? `Onderdelen · ${vluchtnummer} (${pointsTable.length + (geometriesTable?.length ?? 0)})` : `Aandachtspunten vluchtplan '${vluchtnummer}' (${pointsTable.length})`}
         </h4>
         <div className="flex gap-x-2">
@@ -33,7 +34,7 @@ export default function Head({
             onClick={() => {
               setShowTableDiv(!showTableDiv);
             }}
-            className="quiet-button p-1 text-text-muted"
+            className={tableHeaderButtonClass}
           >
             <BsTextParagraph />
           </button>
@@ -43,7 +44,7 @@ export default function Head({
             onClick={() => {
               setOpenAllTable(!openAllTable);
             }}
-            className="quiet-button p-1 text-text-muted"
+            className={tableHeaderButtonClass}
           >
             {openAllTable ? (
               <IoMdArrowDropdown className="text-2xl" />
@@ -55,7 +56,7 @@ export default function Head({
             type="button"
             aria-label="Tabel sluiten"
             onClick={closeTable}
-            className="quiet-button p-1 text-text-muted"
+            className={tableHeaderButtonClass}
           >
             <IoClose />
           </button>

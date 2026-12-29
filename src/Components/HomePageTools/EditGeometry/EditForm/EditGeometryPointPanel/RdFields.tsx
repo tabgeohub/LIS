@@ -10,7 +10,7 @@ export default function RdFields({
   patch: (p: Partial<PointFormState>) => void;
 }) {
   return (
-    <div className="pt-1 border-t border-gray-100">
+    <div className="border-t border-shell-border pt-1">
       <p className="mb-2 text-sm font-medium text-shell-label">RD (X / Y)</p>
       <div className="grid grid-cols-1 gap-2">
         <div>

@@ -9,8 +9,10 @@ import { TfiMoreAlt } from "react-icons/tfi";
 import { TbPolygon, TbLine } from "react-icons/tb";
 import {
   GEOMETRY_MORE_TITLE,
+  geometryTypeLabel,
   rowIconButtonClass,
   starButtonLabel,
+  tableCellClass,
 } from "../../bottomPanelClasses";
 import DraggableTableHeader from "../common/components/DraggableTableHeader";
 
@@ -117,15 +119,15 @@ export default function GeometriesTable({
                 </td>
 
                 {visibleColumnsGeometries.map((col: string) => (
-                  <td key={col} className="px-2 py-4 whitespace-nowrap">
+                  <td key={col} className={tableCellClass}>
                     {col === "type" ? (
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1" title={geometryTypeLabel(geometry.type)}>
                         {geometry.type === "polygon" ? (
                           <TbPolygon className="text-yellow-500" />
                         ) : (
                           <TbLine className="text-green-500" />
                         )}
-                        <span>{geometry.type}</span>
+                        <span>{geometryTypeLabel(geometry.type)}</span>
                       </div>
                     ) : col === "activiteit" ? (
                       firstPoint && (firstPoint as any).activiteit_id

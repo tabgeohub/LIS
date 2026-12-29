@@ -55,7 +55,7 @@ export default function ConfirmButton({
       type="button"
       onClick={handleConfirm}
       disabled={!hasGraphics}
-      className="inline-flex h-[35px] items-center justify-center gap-1.5 rounded-control bg-primary px-3 text-xs font-semibold text-white transition-colors enabled:hover:bg-primary-hover focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+      className="primary-button gap-1.5"
       title={hasGraphics ? "Tekeningen opslaan" : "Geen tekeningen om op te slaan"}
     >
       <TbCheck aria-hidden className="size-4" />

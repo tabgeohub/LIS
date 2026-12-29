@@ -97,7 +97,7 @@ export default function ConfirmModal({
               </div>
             )}
             <p className="text-sm text-shell-text">{line1}</p>
-            <div className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+            <div className="flex items-start gap-3 rounded-card border border-[#FDE68A] bg-[#FFFBEB] p-3 text-sm leading-[22px] text-[#78350F]">
               <FiAlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden />
               <div className="space-y-2">
                 <p>{modal.body.line2}</p>

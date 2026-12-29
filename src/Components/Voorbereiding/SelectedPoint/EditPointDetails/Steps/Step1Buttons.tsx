@@ -2,8 +2,8 @@ import { useFormikContext } from "formik";
 import { useTabState } from "hooks/zustand/ui";
 import { useSelectedBottomTabState } from "hooks/zustand/ui";
 import { usePopUpState } from "hooks/zustand/ui";
-import { CgSpinner } from "react-icons/cg";
 import { EnrichedPointType } from "Types";
+import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay";
 import { useUpdateData } from "api-hooks/mutations";
 import { useFetchInitialFeatures } from "hooks/features/useFetchInitialFeatures";
 import { useResetFeatures } from "hooks/features/useResetFeatures";
@@ -108,14 +108,7 @@ export default function Buttons({
         </button>
       </div>
 
-      {loading && (
-        <div className="absolute h-full w-full top-0 left-0 bg-gray-100 opacity-50 z-10 flex justify-center items-center">
-          <div className="flex flex-col items-center justify-center">
-            <CgSpinner className="animate-spin text-blue-500 text-6xl" />
-            <p className="text-gray-500 text-sm">Bezig met opslaan...</p>
-          </div>
-        </div>
-      )}
+      <WizardLoadingOverlay show={loading} message="Bezig met opslaan..." />
     </>
   );
 }

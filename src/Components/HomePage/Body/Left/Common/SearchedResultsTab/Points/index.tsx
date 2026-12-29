@@ -106,13 +106,13 @@ export default function Points({
           {clickedPoint && clickedPointPosition && (
             <div
               ref={popupRef}
-              className="fixed z-50 max-w-[250px] rounded-lg border border-border bg-white shadow-jubilation"
+              className="fixed z-50 max-h-[min(55vh,400px)] w-[min(360px,calc(100vw-16px))] overflow-y-auto rounded-card border border-shell-border bg-white p-1.5 shadow-jubilation thin-scrollbar"
               style={{
-                top: clickedPointPosition.top - 30,
-                left: clickedPointPosition.left + 30,
+                top: Math.max(8, Math.min(clickedPointPosition.top, window.innerHeight - 180)),
+                left: Math.max(8, Math.min(clickedPointPosition.left + 8, window.innerWidth - 368)),
               }}
             >
-              <ClickedPointFunctions clickedPoint={clickedPoint} />
+              <ClickedPointFunctions clickedPoint={clickedPoint} chrome="search" />
             </div>
           )}
         </div>

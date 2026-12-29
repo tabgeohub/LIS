@@ -1,4 +1,5 @@
 import { useContent } from "hooks/useContent";
+import { viewPlanTabClass } from "../../viewPlanChrome";
 
 export default function Tabs({
   selectedTab,
@@ -9,12 +10,15 @@ export default function Tabs({
 }) {
   const content = useContent();
   return (
-    <div className="absolute top-8 bg-white w-full py-2 flex justify-center border-b-2 border-t-2">
-      <div className="inline-flex rounded-md overflow-hidden">
+    <div className="absolute top-8 z-10 flex w-full justify-center border-y border-shell-border bg-white py-2">
+      <div className="inline-flex gap-1 rounded-control bg-shell-control-hover p-1">
         <button
           type="button"
-          className={`px-3 py-2 text-sm font-medium transition-colors bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-l-md ${
-            selectedTab === "flightplan" ? "!bg-primary !text-white" : ""
+          aria-pressed={selectedTab === "flightplan"}
+          className={`${viewPlanTabClass} ${
+            selectedTab === "flightplan"
+              ? "bg-white text-primary"
+              : "text-shell-label hover:bg-shell-hover"
           }`}
           onClick={() => setSelectedTab("flightplan")}
         >
@@ -22,8 +26,11 @@ export default function Tabs({
         </button>
         <button
           type="button"
-          className={`px-3 py-2 text-sm font-medium transition-colors bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-r-md ${
-            selectedTab === "template" ? "!bg-primary !text-white" : ""
+          aria-pressed={selectedTab === "template"}
+          className={`${viewPlanTabClass} ${
+            selectedTab === "template"
+              ? "bg-white text-primary"
+              : "text-shell-label hover:bg-shell-hover"
           }`}
           onClick={() => setSelectedTab("template")}
         >

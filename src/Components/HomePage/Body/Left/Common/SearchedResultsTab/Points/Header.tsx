@@ -39,7 +39,7 @@ export default function Header({
           type="button"
           aria-label="Aandachtspunten acties" aria-expanded={openListPointDiv}
           onClick={() => setOpenListPointDiv(!openListPointDiv)}
-          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted"
+          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >
           <BsTextParagraph
             className="size-5" aria-hidden
@@ -50,7 +50,7 @@ export default function Header({
         <button
           type="button"
           aria-label="Vorige" onClick={back}
-          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted"
+          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >
           <IoIosArrowBack className="size-5" aria-hidden />
         </button>

@@ -20,7 +20,7 @@ export default function Bottom({
   const [showTableDiv, setShowTableDiv] = useState(false);
 
   return (
-    <div className="relative h-full w-full min-w-0 max-w-full flex flex-col overflow-hidden">
+    <div className="relative h-full w-full min-w-0 max-w-full flex flex-col overflow-visible">
       {showTableDiv && (
         <div className={tableActionMenuClass}>
           <ClickedTableFunctions />

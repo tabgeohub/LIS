@@ -10,14 +10,17 @@ import {
   nextValuesAfterCoordinatePatch,
 } from "./applyEditPointCoordinatePatch";
 import { usePanelHelp } from "Components/HomePage/Body/Left/Common/PanelHelp/usePanelHelp";
+import { useContent } from "hooks/useContent";
 
 export default function Step2Sub2({
   setSubStep,
   handleSubmit,
 }: EditPointStep2Sub2Props) {
   const logAction = useLogAction();
+  const content = useContent();
+  const coordinateLabels = content.voorbereiding.aandachtspuntAanmaken.step3;
   usePanelHelp(
-    "Klik op 'update' om een voorbeeldpunt te tekenen op de kaart."
+    `Klik op '${content.common.update}' om een voorbeeldpunt te tekenen op de kaart.`
   );
 
   const { values, setValues } = useFormikContext<{
@@ -70,7 +73,7 @@ export default function Step2Sub2({
 
   return (
     <div>
-      <div className="space-y-3 rounded-lg border border-shell-border bg-white p-3">
+      <div className="space-y-3 rounded-card border border-shell-border bg-white p-3">
         <SelectFormik
           label="Coördinatensysteem"
           name="coordinateSystem"
@@ -96,8 +99,8 @@ export default function Step2Sub2({
 
         {values.coordinateSystem === "WGS84" && (
           <>
-            <InputFormik label="Longitude" name="longitude" type="number" />
-            <InputFormik label="Latitude" name="latitude" type="number" />
+            <InputFormik label={coordinateLabels.long} name="longitude" type="number" />
+            <InputFormik label={coordinateLabels.lat} name="latitude" type="number" />
           </>
         )}
       </div>

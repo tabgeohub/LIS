@@ -15,10 +15,10 @@ export default function Header({
   const { common } = useContent();
 
   return (
-    <div className="shrink-0 border-b border-slate-200 px-3 pt-3">
+    <div className="shrink-0 border-b border-border px-3 pt-3">
       <div className="flex items-center gap-1.5">
-        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
-          <FiSearch className="shrink-0 text-slate-500" aria-hidden />
+        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-control border border-border px-2 focus-within:border-primary">
+          <FiSearch className="shrink-0 text-text-muted" aria-hidden />
           <input
             type="search"
             aria-label="Filter resultaten"
@@ -31,7 +31,7 @@ export default function Header({
           type="button"
           title={common.kaartfilter}
           aria-label={common.kaartfilter}
-          className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+          className="grid size-9 place-items-center rounded-control text-text-muted hover:bg-primary-muted hover:text-primary"
           onClick={onOpenFilter}
         >
           <FiFilter aria-hidden />

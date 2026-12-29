@@ -9,25 +9,37 @@ export default function ResultTabPointsFooter({
   summaryText,
   pageInfoText,
 }: ResultTabPointsFooterProps) {
+  const totalPages = 1;
+
   return (
-    <div className="px-4 py-2 text-sm text-gray-700 flex justify-between items-center border-t">
+    <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-shell-border px-3 py-2 text-sm text-shell-label">
       <span>
         {summaryText
-          .replace("{start}", String(1))
+          .replace("{start}", String(total === 0 ? 0 : 1))
           .replace("{end}", String(total))
           .replace("{total}", String(total))}
       </span>
-      <div className="flex items-center gap-1">
-        <button type="button" className="text-gray-400 hover:text-gray-600">
-          &laquo;
-        </button>
-        <span>
-          {pageInfoText.replace("{current}", String(1)).replace("{totalPages}", String(1))}
-        </span>
-        <button type="button" className="text-gray-400 hover:text-gray-600">
-          &raquo;
-        </button>
-      </div>
+      {totalPages > 1 && (
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Vorige pagina"
+            className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-shell-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            &laquo;
+          </button>
+          <span className="tabular-nums">
+            {pageInfoText.replace("{current}", String(1)).replace("{totalPages}", String(totalPages))}
+          </span>
+          <button
+            type="button"
+            aria-label="Volgende pagina"
+            className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-shell-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            &raquo;
+          </button>
+        </div>
+      )}
     </div>
   );
 }

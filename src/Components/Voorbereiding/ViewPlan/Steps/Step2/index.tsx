@@ -7,6 +7,7 @@ import Buttons from "./Buttons";
 import PointsAdding from "./PointsAdding";
 import { useViewPlanStepMap } from "./useViewPlanStepMap";
 import { useViewPlanSelectionGraphic } from "./useViewPlanSelectionGraphic";
+import { viewPlanCaptionClass } from "../../viewPlanChrome";
 
 export default function Step2({ vluchtnummer, setVluchtnummer, handleCancel, refetch }: {
   vluchtnummer: string;
@@ -26,7 +27,7 @@ export default function Step2({ vluchtnummer, setVluchtnummer, handleCancel, ref
       <Buttons vluchtnummer={vluchtnummer} handleCancel={handleCancel} refetch={refetch} />
     }>
       <div className="border-b border-border bg-slate-50 px-3 py-3">
-        <p className="text-xs font-medium text-slate-500">Vluchtplan informatie</p>
+        <p className={viewPlanCaptionClass}>Vluchtplan informatie</p>
         <h2 className="break-words text-lg font-semibold text-slate-900">{vluchtnummer}</h2>
       </div>
       <div className="flex flex-wrap gap-1 border-b border-border px-2" aria-label="Vluchtplan onderdelen">

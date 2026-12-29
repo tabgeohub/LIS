@@ -5,6 +5,10 @@ import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanS
 import { useContent } from "hooks/useContent";
 import FlightPlanClickableRow from "Components/Common/FlightPlanClickableRow";
 import FlightPlanSummary from "Components/Common/FlightPlanSummary";
+import {
+  viewPlanSearchClass,
+  viewPlanSearchIconClass,
+} from "../../../viewPlanChrome";
 
 type Point = { id: number; omschrijving: string };
 type ItemModel = { id: number; title: string; points: Point[] };
@@ -33,8 +37,8 @@ export default function PlansList({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 border-b border-border bg-white px-3 pb-1.5 pt-2">
-        <label className="flex h-9 min-w-0 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
-          <FiSearch aria-hidden className="shrink-0 text-slate-500" />
+        <label className={viewPlanSearchClass}>
+          <FiSearch aria-hidden className={viewPlanSearchIconClass} />
           <input
             type="search"
             aria-label={

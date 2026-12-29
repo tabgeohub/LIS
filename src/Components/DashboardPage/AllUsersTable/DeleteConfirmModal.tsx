@@ -20,7 +20,7 @@ export default function DeleteConfirmModal({
 }: DeleteConfirmModalProps) {
   return (
     <Modal
-      className={`${modalPanelChromeHostClass} max-w-lg`}
+      className={modalPanelChromeHostClass}
       isOpen={isOpen}
       setIsOpen={(open) => {
         if (!open) onClose();
@@ -28,6 +28,7 @@ export default function DeleteConfirmModal({
     >
       <ConfirmModalChrome
         title="Delete User"
+        closeLabel="Close"
         onClose={onClose}
         actions={
           <>

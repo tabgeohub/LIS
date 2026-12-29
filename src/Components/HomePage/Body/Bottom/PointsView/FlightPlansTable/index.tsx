@@ -130,7 +130,7 @@ export default function FlightPlansTable({
                 onMouseEnter={() => HoveredPlan(plan)}
                 onMouseLeave={() => graphicsLayerHover?.removeAll()}
               >
-                <td className="px-2 py-1 align-middle whitespace-nowrap">
+                <td className="px-2 py-1 align-middle">
                   <div className="flex items-center gap-1">
                     <button
                       type="button"

@@ -3,6 +3,7 @@ import { useFlightPlanState } from "Components/Voorbereiding/FlightPlan/useFligh
 import InputComp from "Components/Common/FormComponents/InputComp";
 import { vluchtnummerRegex } from "@constants/vluchtnummerRegex";
 import { useContent } from "hooks/useContent";
+import { flightPlanCreateErrorClass } from "../../flightPlanCreateChrome";
 
 export default function Vluchtnummer() {
   const { vluchtnummer, setVluchtnummer } = useFlightPlanState();
@@ -18,17 +19,18 @@ export default function Vluchtnummer() {
         value={vluchtnummer}
         setValue={setVluchtnummer}
         required={true}
+        stacked
       />
 
       <div className="flex flex-col items-end">
         {!vluchtnummerRegex.test(vluchtnummer) && (
-          <p className="text-red-500  text-xs">
+          <p className={flightPlanCreateErrorClass}>
             {content.voorbereiding.vluchtAanmaken.step1.vluchtWarning1}
           </p>
         )}
 
         {Number(nbrVluchtNummer) > 0 && vluchtnummer !== "" && (
-          <p className="text-red-500  text-xs">
+          <p className={flightPlanCreateErrorClass}>
             {content.voorbereiding.vluchtAanmaken.step1.vluchtWarning2}
           </p>
         )}

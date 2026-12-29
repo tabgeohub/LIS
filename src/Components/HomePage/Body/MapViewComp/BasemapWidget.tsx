@@ -41,7 +41,7 @@ export default function BasemapWidget() {
     return () => observer.disconnect();
   }, []);
 
-  const label = BASEMAP_LABELS[key] ?? "Basemap";
+  const label = BASEMAP_LABELS[key] ?? "Ondergrond";
   const thumbnail =
     BASEMAP_THUMBNAILS[key] ?? "/basemaps/topo-vector.png";
 

@@ -7,6 +7,11 @@ import FlightPlanStandardFields, {
 } from "Components/Common/FlightPlanForm/FlightPlanStandardFields";
 import { useFlightPlanFormSelectOptions } from "Components/Common/FlightPlanForm/useFlightPlanFormSelectOptions";
 import { voorbereidingVluchtAanmakenFieldLabels } from "Components/HomePage/hooks/flightPlan/flightPlanFormLabels";
+import {
+  flightPlanCreateBodyClass,
+  flightPlanCreateFooterClass,
+  flightPlanCreateShellClass,
+} from "../../flightPlanCreateChrome";
 
 export default function Step1() {
   const { pilootOptions, waarnemerOptions, typeLuchtvaartuigOptions } =
@@ -15,16 +20,22 @@ export default function Step1() {
   const content = useContent();
 
   return (
-    <div className="py-4 px-2 space-y-3 h-full overflow-y-auto thin-scrollbar">
-      <FlightPlanStandardFields
-        fields={fields}
-        labels={voorbereidingVluchtAanmakenFieldLabels(content)}
-        pilootOptions={pilootOptions}
-        waarnemerOptions={waarnemerOptions}
-        typeLuchtvaartuigOptions={typeLuchtvaartuigOptions}
-        header={<Vluchtnummer />}
-        footer={<Buttons />}
-      />
+    <div className={flightPlanCreateShellClass}>
+      <div className={flightPlanCreateBodyClass}>
+        <FlightPlanStandardFields
+          className="space-y-3"
+          stacked
+          fields={fields}
+          labels={voorbereidingVluchtAanmakenFieldLabels(content)}
+          pilootOptions={pilootOptions}
+          waarnemerOptions={waarnemerOptions}
+          typeLuchtvaartuigOptions={typeLuchtvaartuigOptions}
+          header={<Vluchtnummer />}
+        />
+      </div>
+      <div className={flightPlanCreateFooterClass}>
+        <Buttons />
+      </div>
     </div>
   );
 }

@@ -7,6 +7,17 @@ import { useEnrichedPointState } from "../../state/useEnrichedPointState";
 import { hasLocation } from "../../helpers/pointLocation";
 import CoordinatesInput from "../Step2/CoordinatesInput";
 import MapLocation from "./MapLocation";
+import {
+  enrichedAddPointBodyClass,
+  enrichedAddPointFooterClass,
+  enrichedAddPointSelectedClass,
+  enrichedAddPointSelectedSummaryClass,
+  enrichedAddPointShellClass,
+  enrichedAddPointTileClass,
+  enrichedAddPointTileIdleClass,
+  enrichedAddPointTileSelectedClass,
+  enrichedAddPointWarningClass,
+} from "../../enrichedAddPointChrome";
 
 const methods = [
   { step: 1, label: "Op de kaart", Icon: FiMapPin },
@@ -37,15 +48,23 @@ export default function Step1({ handleCancel, nearPoint }: {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white">
-      <div className="thin-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto p-3">
+    <div className={enrichedAddPointShellClass}>
+      <div className={enrichedAddPointBodyClass}>
         <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-semibold text-slate-900">Locatie bepalen</legend>
+          <legend className="mb-2 text-sm font-semibold text-shell-text">Locatie bepalen</legend>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,124px),1fr))] gap-2">
             {methods.map(({ step, label, Icon }) => (
-              <button key={step} type="button" aria-pressed={point.step === step}
+              <button
+                key={step}
+                type="button"
+                aria-pressed={point.step === step}
                 onClick={() => point.setStep(step)}
-                className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 px-2 text-[13px] font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-primary-dark aria-pressed:border-primary aria-pressed:bg-blue-50 aria-pressed:text-primary-dark">
+                className={`${enrichedAddPointTileClass} ${
+                  point.step === step
+                    ? enrichedAddPointTileSelectedClass
+                    : enrichedAddPointTileIdleClass
+                }`}
+              >
                 <Icon aria-hidden className="size-[18px] shrink-0 text-primary" />
                 {label}
               </button>
@@ -56,15 +75,17 @@ export default function Step1({ handleCancel, nearPoint }: {
         {mapMode ? <MapLocation /> : <CoordinatesInput nearPoint={nearPoint} />}
 
         <div role="status" aria-live="polite">
-          {nearPoint && <p className="rounded-lg bg-amber-50 p-3 text-[13px] leading-5 text-amber-900">
-            Er ligt al een aandachtspunt binnen 50 meter. Kies een andere locatie.
-          </p>}
+          {nearPoint && (
+            <p className={enrichedAddPointWarningClass}>
+              Er ligt al een aandachtspunt binnen 50 meter. Kies een andere locatie.
+            </p>
+          )}
           {valid && (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-blue-50 px-3 py-2.5">
+            <div className={`flex flex-wrap items-center gap-2 ${enrichedAddPointSelectedClass}`}>
               <FiCheckCircle aria-hidden className="size-4 shrink-0 text-primary-dark" />
               <div className="min-w-0 flex-1 basis-40">
-                <p className="text-[13px] font-semibold text-slate-900">Locatie gekozen</p>
-                <p className="mt-0.5 text-xs leading-5 tabular-nums text-slate-600 [overflow-wrap:anywhere]">
+                <p className="text-sm font-semibold leading-[22px] text-shell-text">Locatie gekozen</p>
+                <p className={enrichedAddPointSelectedSummaryClass}>
                   {mapMode || point.coordinateSystem === "WGS84"
                     ? `RD · X ${point.xCoord.toFixed(2)} · Y ${point.yCoord.toFixed(2)}`
                     : `WGS84 · ${point.latitude.toFixed(6)}°, ${point.longitude.toFixed(6)}°`}
@@ -78,7 +99,7 @@ export default function Step1({ handleCancel, nearPoint }: {
           )}
         </div>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border p-2">
+      <div className={enrichedAddPointFooterClass}>
         <button type="button" className="quiet-button" onClick={() => {
           logAction({ message: "User cancelled point creation" });
           handleCancel();

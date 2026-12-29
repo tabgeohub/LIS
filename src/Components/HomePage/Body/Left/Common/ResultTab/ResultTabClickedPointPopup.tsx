@@ -1,6 +1,7 @@
 import { RefObject } from "react";
 import { EnrichedPointType } from "Types";
 import ClickedPointFunctions from "Components/HomePage/Body/Bottom/ClickedPointFunctions";
+import { resultTabPopupClass } from "./resultTabChrome";
 
 export default function ResultTabClickedPointPopup({
   clickedPoint,
@@ -14,13 +15,19 @@ export default function ResultTabClickedPointPopup({
   return (
     <div
       ref={popupRef}
-      className="fixed bg-white max-w-[250px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] z-50"
+      className={resultTabPopupClass}
       style={{
-        top: position.top - 30,
-        left: position.left + 30,
+        top: Math.min(position.top + 4, window.innerHeight - 16),
+        left: Math.max(
+          8,
+          Math.min(
+            position.left,
+            window.innerWidth - Math.min(360, window.innerWidth - 16) - 8
+          )
+        ),
       }}
     >
-      <ClickedPointFunctions clickedPoint={clickedPoint} />
+      <ClickedPointFunctions clickedPoint={clickedPoint} chrome="search" />
     </div>
   );
 }

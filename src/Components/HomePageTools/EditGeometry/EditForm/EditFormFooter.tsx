@@ -16,27 +16,29 @@ export default function EditFormFooter({
 }) {
   return (
     <FormFooterBar>
-      <button
-        type="button"
-        onClick={onCancel}
-        className="quiet-button"
-        disabled={isSaving}
-      >
-        {annulerenLabel}
-      </button>
+      <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="quiet-button"
+          disabled={isSaving}
+        >
+          {annulerenLabel}
+        </button>
 
-      <button
-        type="button"
-        onClick={openPointsEditor}
-        className="secondary-button"
-        disabled={isSaving}
-      >
-        Punten bewerken
-      </button>
+        <button
+          type="button"
+          onClick={openPointsEditor}
+          className="secondary-button"
+          disabled={isSaving}
+        >
+          Punten bewerken
+        </button>
 
-      <button type="submit" className="primary-button" disabled={isSaving}>
-        {isSaving ? "Opslaan..." : opslaanLabel}
-      </button>
+        <button type="submit" className="primary-button" disabled={isSaving}>
+          {isSaving ? "Opslaan..." : opslaanLabel}
+        </button>
+      </div>
     </FormFooterBar>
   );
 }

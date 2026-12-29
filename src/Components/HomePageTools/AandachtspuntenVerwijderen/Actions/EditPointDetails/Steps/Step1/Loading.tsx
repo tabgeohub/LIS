@@ -5,10 +5,10 @@ export default function Loading() {
   const content = useContent();
 
   return (
-    <div className="absolute h-full w-full top-0 left-0 bg-gray-100 opacity-50 z-10 flex justify-center items-center">
+    <div className="absolute left-0 top-0 z-10 flex h-full w-full items-center justify-center bg-shell-surface/80">
       <div className="flex flex-col items-center justify-center">
-        <CgSpinner className="animate-spin text-blue-500 text-6xl" />
-        <p className="text-gray-500 text-sm">
+        <CgSpinner className="animate-spin text-6xl text-primary motion-reduce:animate-none" />
+        <p className="text-sm text-shell-label">
           {content.tools.aandachtspuntenVerwijderen.editPoint.step2.loading}
         </p>
       </div>

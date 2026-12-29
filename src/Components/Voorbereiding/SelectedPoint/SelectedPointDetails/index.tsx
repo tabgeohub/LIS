@@ -98,12 +98,12 @@ export default function SelectedPointDetails() {
       </div>
 
       <div className={`min-h-0 flex-1 overflow-y-auto thin-scrollbar ${panelBodyClass}`}>
-        <div className="flex min-w-0 items-center gap-3 rounded-lg border border-shell-border bg-white p-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-md bg-blue-50 text-primary"><FiMapPin className="size-5" aria-hidden /></span>
+        <div className="flex min-w-0 items-center gap-3 rounded-card border border-shell-border bg-white p-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-md bg-primary-muted text-primary"><FiMapPin className="size-5" aria-hidden /></span>
           <span className="min-w-0 break-words text-sm font-semibold text-shell-text">{clickedPoint.omschrijving || "Aandachtspunt"}</span>
         </div>
         <SelectedPointActions actions={actions} />
-        <div className="rounded-lg border border-shell-border bg-white p-3">
+        <div className="rounded-card border border-shell-border bg-white p-3">
         <p className="text-sm font-semibold text-shell-text">{labels.details}</p>
         <SelectedPointDetailsList
           details={buildSelectedPointDetails({

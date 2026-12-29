@@ -13,6 +13,7 @@ import { buildFlightPlanPointExportRows } from "Components/HomePage/helpers/poin
 import { buildXlsxBuffer } from "Components/HomePage/helpers/tableExports/xlsxExport";
 import { viewPlanStatusLabel } from "../../viewPlanAvailability";
 import { flightPlanStatusTagClass } from "Components/Common/flightPlanSummaryChrome";
+import { viewPlanExportButtonClass } from "../../viewPlanChrome";
 
 export default function SinglePlan({
   plan,
@@ -68,7 +69,7 @@ export default function SinglePlan({
           type="button"
           title="Exporteren naar Excel"
           aria-label={`Exporteer ${plan.vluchtnummer} naar Excel`}
-          className="mr-2 mt-2 grid size-8 shrink-0 place-items-center rounded-md text-primary hover:bg-blue-100"
+          className={viewPlanExportButtonClass}
           onClick={() => exportExcel(plan)}
         >
           <PiMicrosoftExcelLogoFill size={19} aria-hidden />

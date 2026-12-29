@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  DRAG_COLUMN_LABEL,
   GEOMETRY_MORE_TITLE,
   MORE_ACTIONS_LABEL,
   PLAN_VIEW_TABS,
   actionRowButtonClass,
   actionRowDescriptionClass,
+  actionRowIconClass,
   actionRowTitleClass,
   detailLabelClass,
+  geometryTypeLabel,
   horizontalScrollButtonClass,
   plansActionCardClass,
   plansTabClass,
@@ -17,12 +20,14 @@ import {
   rowIconButtonClass,
   starButtonLabel,
   tableActionMenuClass,
+  tableCellClass,
+  tableColumnLabel,
   tableHeaderButtonClass,
   tableHeaderClass,
 } from "./bottomPanelClasses";
 
 describe("table action menu shell", () => {
-  it("stays anchored above the table as a restrained card", () => {
+  it("stays anchored above the table as a 10 px jubilation card", () => {
     expect(tableActionMenuClass).toContain("absolute");
     expect(tableActionMenuClass).toContain("bottom-full");
     expect(tableActionMenuClass).toContain("right-4");
@@ -30,8 +35,12 @@ describe("table action menu shell", () => {
     expect(tableActionMenuClass).toContain("max-w-80");
     expect(tableActionMenuClass).toContain("bg-white");
     expect(tableActionMenuClass).toContain("border-border");
-    expect(tableActionMenuClass).toContain("rounded-control");
-    expect(tableActionMenuClass).not.toContain("shadow-[");
+    expect(tableActionMenuClass).toContain("rounded-card");
+    expect(tableActionMenuClass).toContain("shadow-jubilation");
+    expect(tableActionMenuClass).toContain("overflow-y-auto");
+    expect(tableActionMenuClass).toMatch(/max-h-/);
+    expect(tableActionMenuClass).not.toContain("rounded-control");
+    expect(tableActionMenuClass).not.toContain("shadow-sm");
   });
 });
 
@@ -85,18 +94,37 @@ describe("table row icon buttons", () => {
     expect(starButtonLabel(false)).toBe("Selecteren");
     expect(starButtonLabel(true)).toBe("Selectie opheffen");
     expect(MORE_ACTIONS_LABEL).toBe("Meer acties");
-    expect(GEOMETRY_MORE_TITLE).toBe("Geometry actions coming soon");
+    expect(GEOMETRY_MORE_TITLE).toBe("Geometrie-acties nog niet beschikbaar");
+    expect(DRAG_COLUMN_LABEL).toBe("Kolom verslepen");
+  });
+});
+
+describe("Dutch table labels", () => {
+  it("maps raw point and geometry column keys to Dutch headers", () => {
+    expect(tableColumnLabel("latitude")).toBe("Breedtegraad");
+    expect(tableColumnLabel("longitude")).toBe("Lengtegraad");
+    expect(tableColumnLabel("activiteit_id")).toBe("Activiteit");
+    expect(tableColumnLabel("organisatie_id")).toBe("Organisatie");
+    expect(tableColumnLabel("omschrijving")).toBe("Omschrijving");
+    expect(tableColumnLabel("type")).toBe("Type");
+    expect(tableColumnLabel("points_count")).toBe("Aantal punten");
+    expect(tableColumnLabel("Vluchtnummer")).toBe("Vluchtnummer");
+  });
+
+  it("maps polygon and line to Veelhoek and Lijn", () => {
+    expect(geometryTypeLabel("polygon")).toBe("Veelhoek");
+    expect(geometryTypeLabel("line")).toBe("Lijn");
   });
 });
 
 describe("plans view tabs", () => {
-  it("keeps the existing tab labels", () => {
+  it("uses Dutch suffixes on the related plan tabs", () => {
     expect(PLAN_VIEW_TABS.map((tab) => tab.label)).toEqual([
       "Details",
-      "Gps_tracks (related)",
-      "Gps_locaties (related)",
-      "Waypoints (related)",
-      "Tracks (related)",
+      "Gps_tracks (gerelateerd)",
+      "Gps_locaties (gerelateerd)",
+      "Waypoints (gerelateerd)",
+      "Tracks (gerelateerd)",
     ]);
     expect(PLAN_VIEW_TABS.map((tab) => tab.value)).toEqual([
       "Details",
@@ -137,18 +165,24 @@ describe("table action rows", () => {
     expect(actionRowDescriptionClass).not.toContain("text-xs");
   });
 
-  it("uses a button row with a visible focus ring", () => {
+  it("uses a button row with a visible focus ring and 36 px icon tile", () => {
     expect(actionRowButtonClass).toContain("w-full");
     expect(actionRowButtonClass).toContain("text-left");
     expect(actionRowButtonClass).toContain("hover:bg-primary-muted");
     expect(actionRowButtonClass).toContain("focus-visible:outline-primary");
+    expect(actionRowButtonClass).toContain("min-h-11");
+    expect(actionRowIconClass).toContain("size-9");
+    expect(actionRowIconClass).toContain("rounded-control");
   });
 
-  it("keeps both menus on a white card inside the panel", () => {
+  it("keeps both menus on a 10 px jubilation card inside the panel", () => {
     for (const card of [plansActionCardClass, pointActionCardClass]) {
       expect(card).toContain("bg-white");
       expect(card).toContain("border-border");
-      expect(card).toContain("rounded-control");
+      expect(card).toContain("rounded-card");
+      expect(card).toContain("shadow-jubilation");
+      expect(card).not.toContain("rounded-control");
+      expect(card).not.toContain("shadow-sm");
       expect(card).not.toContain("border-gray-300");
     }
     expect(plansActionCardClass).toContain("absolute");
@@ -158,5 +192,13 @@ describe("table action rows", () => {
     expect(pointActionCardClass).toContain("fixed");
     expect(pointActionCardClass).toContain("z-50");
     expect(pointActionCardClass).toContain("w-64");
+  });
+});
+
+describe("table cells", () => {
+  it("lets long values wrap instead of forcing nowrap", () => {
+    expect(tableCellClass).toContain("whitespace-normal");
+    expect(tableCellClass).toContain("break-words");
+    expect(tableCellClass).not.toContain("whitespace-nowrap");
   });
 });

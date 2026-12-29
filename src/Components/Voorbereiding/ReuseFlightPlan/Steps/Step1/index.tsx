@@ -9,6 +9,10 @@ import { useAuth } from "hooks/zustand/ui";
 import { EMPTY_FLIGHT_PLANS } from "@constants/emptyFlightPlans";
 import { useFlightPlansList } from "api-hooks/flightPlans";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
+import {
+  reuseFlightPlanSearchClass,
+  reuseFlightPlanShellClass,
+} from "../../reuseFlightPlanChrome";
 
 export default function Step1() {
   const { openFilter, filterTerm, setFilterTerm, setOpenFilter } =
@@ -36,11 +40,11 @@ export default function Step1() {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-slate-50">
-      <div className="shrink-0 border-b border-border bg-white px-3 pb-1.5 pt-2">
+    <div className={reuseFlightPlanShellClass}>
+      <div className="shrink-0 border-b border-shell-border bg-white px-3 pb-1.5 pt-2">
         <div className="flex items-center gap-1.5">
-          <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
-            <FiSearch aria-hidden className="shrink-0 text-slate-500" />
+          <label className={reuseFlightPlanSearchClass}>
+            <FiSearch aria-hidden className="shrink-0 text-shell-caption" />
             <input
               type="search"
               aria-label="Filter resultaten"
@@ -54,7 +58,7 @@ export default function Step1() {
             type="button"
             title={content.common.kaartfilter}
             aria-label={content.common.kaartfilter}
-            className="grid size-9 place-items-center rounded-md text-slate-600 hover:bg-slate-100"
+            className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-shell-control-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             onClick={withLog("User clicked 'Filter' button", () =>
               setOpenFilter(true)
             )}

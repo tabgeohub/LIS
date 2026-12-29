@@ -1,4 +1,8 @@
 import { TbClick } from "react-icons/tb";
+import {
+  drawingToolErrorClass,
+  drawingToolInstructionClass,
+} from "../drawingToolChrome";
 
 export default function Text({
   selectedTool,
@@ -12,9 +16,11 @@ export default function Text({
   const minimum = selectedTool === "line" ? "twee" : "drie";
 
   return (
-    <div role="status" className="mt-3 text-[13px] leading-5 text-slate-600">
+    <div role="status" className={drawingToolInstructionClass}>
       {status === "failed" ? (
-        <p className="text-red-700">Tekenen is niet gelukt. Kies de vorm opnieuw.</p>
+        <p className={drawingToolErrorClass}>
+          Tekenen is niet gelukt. Kies de vorm opnieuw.
+        </p>
       ) : selectedTool && status === "loading" ? (
         <p>Tekengereedschap laden…</p>
       ) : selectedTool ? (

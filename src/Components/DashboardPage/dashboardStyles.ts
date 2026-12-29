@@ -4,7 +4,7 @@ export const dashboardPageClass =
   "flex min-h-screen w-full flex-col bg-surface-sunken";
 
 export const dashboardPanelClass =
-  "rounded-panel border border-border bg-white shadow-sm";
+  "rounded-panel border border-border bg-white";
 
 export const dashboardPanelHeaderClass =
   "border-b border-border bg-surface px-6 py-4";
@@ -27,7 +27,7 @@ export const dashboardTableHeadClass =
   "bg-surface text-left text-xs font-medium uppercase tracking-wider text-text-muted";
 
 export const dashboardTableCellClass =
-  "whitespace-nowrap px-6 py-4 text-sm text-text";
+  "break-words px-6 py-4 text-sm text-text";
 
 export const dashboardActionLinkClass =
   "text-primary transition-colors duration-theme hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";

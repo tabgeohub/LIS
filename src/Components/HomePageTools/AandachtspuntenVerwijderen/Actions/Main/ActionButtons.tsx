@@ -6,7 +6,7 @@ import { useDeletePointState } from "../../state/useDeletePointState";
 import type { EnrichedPointType } from "Types";
 
 const iconButton =
-  "grid size-8 shrink-0 place-items-center rounded-control text-text-muted hover:bg-primary-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
+  "grid size-9 shrink-0 place-items-center rounded-control text-text-muted hover:bg-primary-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
 
 export default function ActionButtons({ point }: { point: EnrichedPointType }) {
   const { setMainStep, setSelectedPoint, setSelectedPoints } = useDeletePointState();
@@ -38,7 +38,7 @@ export default function ActionButtons({ point }: { point: EnrichedPointType }) {
           <FiMoreHorizontal size={18} aria-hidden />
         </MenuButton>
         <MenuItems anchor="bottom end" modal={false}
-          className="z-[100] w-60 max-w-[calc(100vw-16px)] rounded-control border border-border bg-white p-1 text-[13px] text-text shadow-sm outline-none [--anchor-gap:4px]">
+          className="z-[100] w-60 max-w-[calc(100vw-16px)] rounded-card border border-shell-border bg-white p-1.5 text-sm text-text shadow-jubilation outline-none [--anchor-gap:4px]">
           <MenuItem>
             <button type="button" onClick={() => open("viewPlans")} className="point-menu-item">
               <FiEye aria-hidden />{btns.waarnemingenBekijken}

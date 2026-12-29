@@ -8,6 +8,7 @@ import {
   enrichedPointsToFeatureCollection,
   enrichedPointToExportFeature,
 } from "./pointGeoJson";
+import { toast } from "react-hot-toast";
 
 export function downloadEnrichedPointsShapefile(points: EnrichedPointType[]) {
   shpwrite.download(enrichedPointsToFeatureCollection(points), {
@@ -45,7 +46,7 @@ export async function exportFlightPlansShapefile(plans: FlightPlanType[]) {
 
 export async function exportPointsShapefile(points: EnrichedPointType[]) {
   if (!points.length) {
-    alert("No points to export.");
+    toast.error("Geen aandachtspunten om te exporteren.");
     return;
   }
 

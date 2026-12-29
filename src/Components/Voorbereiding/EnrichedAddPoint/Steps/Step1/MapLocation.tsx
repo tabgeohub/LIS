@@ -5,6 +5,14 @@ import { useMapViewState } from "hooks/zustand/ui";
 import useLogAction from "hooks/useLogAction";
 import { resolveLocation } from "../../helpers/pointLocation";
 import { setPointLocation } from "../../state/useEnrichedPointState";
+import { FiMapPin } from "react-icons/fi";
+import {
+  enrichedAddPointInstructionClass,
+  enrichedAddPointLocationCardClass,
+  enrichedAddPointLocationPinClass,
+  enrichedAddPointSearchShellClass,
+  enrichedAddPointStatusClass,
+} from "../../enrichedAddPointChrome";
 
 export default function MapLocation() {
   const mapView = useMapViewState((state) => state.mapView);
@@ -75,10 +83,17 @@ export default function MapLocation() {
   }, [mapView]);
 
   return (
-    <div className="space-y-2 text-[13px] leading-5 text-slate-600">
-      <p>Klik op de kaart of zoek een locatie.</p>
-      <div ref={container} className="min-w-0 [--calcite-autocomplete-input-corner-radius:var(--lis-radius-control)] [--calcite-autocomplete-input-border-color:var(--lis-border)] [&_.esri-search]:w-full [&_.esri-search__container]:min-w-0" />
-      <div role="status" className="text-xs empty:hidden">
+    <div className="space-y-2">
+      <div className={enrichedAddPointLocationCardClass}>
+        <span className={enrichedAddPointLocationPinClass}>
+          <FiMapPin className="size-5" aria-hidden />
+        </span>
+        <p className={enrichedAddPointInstructionClass}>
+          Klik op de kaart of zoek een locatie.
+        </p>
+      </div>
+      <div ref={container} className={enrichedAddPointSearchShellClass} />
+      <div role="status" className={enrichedAddPointStatusClass}>
         {!mapView ? "Kaart wordt geladen…" : status === "loading" ? "Zoekveld laden…"
           : status === "disabled" ? "Zoeken is momenteel niet beschikbaar."
           : status === "searching" ? "Locatie zoeken…" : message}

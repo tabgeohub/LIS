@@ -1,6 +1,6 @@
 import { useAuth } from "hooks/zustand/ui";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
-import { WIZARD_BUTTON_BAR_CLASS } from "Components/Common/Wizard/wizardButtonBarClass";
+import { enrichedAddPointFooterClass } from "../../enrichedAddPointChrome";
 import { buildCreatePointPayload } from "Components/Voorbereiding/EnrichedAddPoint/helpers/buildCreatePointPayload";
 import { useFetchInitialFeatures } from "hooks/features/useFetchInitialFeatures";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
@@ -36,7 +36,7 @@ export default function Buttons({ handleCancel }: { handleCancel: () => void }) 
 
   return (
     <WizardButtonBar
-      className={WIZARD_BUTTON_BAR_CLASS}
+      className={enrichedAddPointFooterClass}
       buttons={[
         { label: labels.vorige, onClick: handleBack, disabled: loading },
         { label: "Coördinaten", onClick: () => pointState.setStep(2), disabled: loading },

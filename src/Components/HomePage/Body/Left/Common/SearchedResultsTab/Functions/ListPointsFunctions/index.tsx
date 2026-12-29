@@ -20,6 +20,7 @@ import {
   exportPointsPlansXlsx,
 } from "Components/HomePage/helpers/tableExports/pointsPlansTableExport";
 import SearchedResultsActionsMenu from "../../shared/SearchedResultsActionsMenu";
+import { toast } from "react-hot-toast";
 
 export default function ListPointFunctions({
   setFase,
@@ -65,7 +66,7 @@ export default function ListPointFunctions({
 
   const exportShp = async () => {
     if (!pointsData?.length) {
-      alert("No points to export.");
+      toast.error("Geen aandachtspunten om te exporteren.");
       return;
     }
     await exportPointsPlansGeoJsonZip({

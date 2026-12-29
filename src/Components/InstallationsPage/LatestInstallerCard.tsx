@@ -12,15 +12,15 @@ export default function LatestInstallerCard({
   installer,
 }: LatestInstallerCardProps) {
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-medium text-gray-900">Latest installer</h2>
+    <section className="rounded-panel border border-border bg-white p-6">
+      <h2 className="text-lg font-medium text-text">Latest installer</h2>
 
       {loading ? (
-        <p className="mt-3 text-sm text-gray-600">Loading installer info...</p>
+        <p className="mt-3 text-sm text-text-muted">Loading installer info...</p>
       ) : !installer ? (
-        <p className="mt-3 text-sm text-gray-600">No installer uploaded yet.</p>
+        <p className="mt-3 text-sm text-text-muted">No installer uploaded yet.</p>
       ) : (
-        <div className="mt-4 space-y-2 text-sm text-gray-700">
+        <div className="mt-4 space-y-2 text-sm text-text">
           <p>
             <span className="font-medium">File:</span> {installer.originalName}
           </p>
@@ -34,12 +34,14 @@ export default function LatestInstallerCard({
           </p>
           <p>
             <span className="font-medium">Uploaded:</span>{" "}
-            {new Date(installer.uploadedAt).toLocaleString()}
+            <span className="tabular-nums">
+              {new Date(installer.uploadedAt).toLocaleString()}
+            </span>
           </p>
 
           <a
             href={`${getBackEndUrl()}/api/installers/download`}
-            className="mt-4 inline-block rounded-md bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800"
+            className="primary-button mt-4"
           >
             Download installer
           </a>

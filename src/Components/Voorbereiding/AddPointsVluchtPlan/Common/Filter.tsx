@@ -1,4 +1,5 @@
 import PointGeometryFilterPanel from "Components/HomePage/Body/Left/Common/PointGeometryFilterPanel";
+import { useContent } from "hooks/useContent";
 import type { Geometry } from "hooks/features";
 import type { EnrichedPointType } from "Types";
 
@@ -13,6 +14,8 @@ export default function Filter({
   setFilteredGeometries?: (value: Geometry[]) => void;
   herhalen: boolean;
 }) {
+  const { common } = useContent();
+
   return (
     <PointGeometryFilterPanel
       setOpenFilter={setOpenFilter}
@@ -24,7 +27,7 @@ export default function Filter({
         activity: "Activiteit",
         all: "Alle",
         lastFourWeeks: "Laatste 4 weken",
-        customPeriod: "Periodoe van-tot",
+        customPeriod: common.filterSection.PeriodeVanTot,
         dateFrom: "Periode van",
         dateTo: "Periode tot",
         apply: "Filter",

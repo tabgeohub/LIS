@@ -65,7 +65,7 @@ export default function Step2() {
 
       {loadingPath && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/80">
-          <div className="relative z-10 mx-auto mt-4 flex w-fit flex-col items-center rounded-panel border border-border bg-surface px-lis-outer py-lis-outer shadow-sm">
+          <div className="relative z-10 mx-auto mt-4 flex w-fit flex-col items-center rounded-panel border border-border bg-surface px-lis-outer py-lis-outer shadow-jubilation">
             <p className="animate-pulse text-lg font-semibold text-primary">
               {content.nabewerking.vluchtenZoeken.step2.loadingPath}
             </p>

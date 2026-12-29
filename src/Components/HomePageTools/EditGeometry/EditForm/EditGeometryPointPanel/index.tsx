@@ -35,8 +35,8 @@ export default function EditGeometryPointPanel({
   );
 
   return (
-    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-slate-50 p-3">
-      <div className="space-y-3 rounded-lg border border-border bg-white p-3">
+    <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3">
+      <div className="space-y-3 rounded-card border border-shell-border bg-white p-3">
         <h3 className="text-sm font-semibold text-shell-text">Punt bewerken</h3>
         <CoordinateSystemSelect
           coordinateSystem={coordinateSystem}

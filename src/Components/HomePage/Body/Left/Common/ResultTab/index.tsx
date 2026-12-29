@@ -4,6 +4,7 @@ import PointDetails from "./PointDetails";
 import { EnrichedPointType } from "Types";
 import PointListBuffer from "./PointListBuffer";
 import PointsListEdit from "./PointsListEdit";
+import { resultTabShellClass } from "./resultTabChrome";
 
 export default function ResultTab() {
   const [fase, setFase] = useState<string>("list");
@@ -12,7 +13,7 @@ export default function ResultTab() {
   >();
 
   return (
-    <div className="h-full min-h-0">
+    <div className={resultTabShellClass}>
       {fase === "list" && (
         <PointsList
           clickedPoint={clickedPoint}

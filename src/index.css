@@ -170,7 +170,7 @@ code {
 
 /* Light panel/popup actions: outline and icon, no solid fill */
 .panel-action {
-  @apply inline-flex min-h-[34px] items-center justify-start gap-2 rounded-control border border-border bg-white px-2.5 py-1.5 text-left text-sm font-medium text-text
+  @apply inline-flex min-h-[36px] items-center justify-start gap-2 rounded-control border border-border bg-white px-2.5 py-1.5 text-left text-sm font-medium text-text
     transition-colors duration-theme ease-theme
     hover:border-primary/30 hover:bg-primary-muted hover:text-primary
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40
@@ -765,11 +765,11 @@ code {
 }
 
 .point-menu-item {
-  @apply flex min-h-9 w-full items-center gap-2 rounded-md px-2 py-2 text-left;
+  @apply flex min-h-11 w-full items-center gap-2 rounded-control px-3 py-2 text-left text-sm font-semibold;
 }
 
 .point-menu-item[data-focus] {
-  @apply bg-slate-100;
+  @apply bg-shell-hover;
 }
 
 .flight-plan-list {
@@ -777,7 +777,7 @@ code {
 }
 
 .flight-plan-card {
-  @apply flex min-w-0 shrink-0 items-start rounded-lg border border-slate-200 bg-white transition-colors motion-reduce:transition-none;
+  @apply flex min-w-0 shrink-0 items-start rounded-card border border-shell-border bg-white transition-colors motion-reduce:transition-none;
 }
 
 .observation-layout > .thin-scrollbar {
@@ -797,11 +797,11 @@ code {
 }
 
 .flight-plan-card:hover {
-  @apply border-blue-300 bg-blue-50/40;
+  @apply bg-shell-hover;
 }
 
 .flight-plan-card[data-selected="true"] {
-  @apply border-primary bg-blue-50;
+  @apply border-primary bg-shell-selected;
 }
 
 .flight-plan-card:has(> input:focus-visible) {

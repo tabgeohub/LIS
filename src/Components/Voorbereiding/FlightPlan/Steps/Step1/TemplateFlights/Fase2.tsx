@@ -5,6 +5,7 @@ import ScrollButtonsLayout from "Components/Common/ScrollButtonsLayout";
 import { FiSearch } from "react-icons/fi";
 import FlightPlanClickableRow from "Components/Common/FlightPlanClickableRow";
 import FlightPlanSummary from "Components/Common/FlightPlanSummary";
+import { flightPlanCreateSearchClass } from "../../../flightPlanCreateChrome";
 
 export default function Fase2({
   setFase,
@@ -38,8 +39,8 @@ export default function Fase2({
       className="h-[100%]"
     >
       <div className="shrink-0 border-b border-border bg-white px-3 pb-1.5 pt-2">
-        <label className="flex h-9 min-w-0 items-center gap-2 rounded-md border border-slate-300 px-2 focus-within:border-primary">
-          <FiSearch aria-hidden className="shrink-0 text-slate-500" />
+        <label className={flightPlanCreateSearchClass}>
+          <FiSearch aria-hidden className="shrink-0 text-shell-caption" />
           <input
             type="search"
             aria-label="Zoek naar een template"

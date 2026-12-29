@@ -98,6 +98,7 @@ export const LayerItem = ({
           checked={layer.checked}
           disabled={isDisabled}
           onChange={handleToggle}
+          className="checkboxClass"
         />
 
         {layer.icon && <div className="min-w-[14px]">{layer.icon}</div>}

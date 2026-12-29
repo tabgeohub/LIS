@@ -32,14 +32,14 @@ export default function Header({
           ref={menu.triggerRef}
           onClick={() => setOpenDropDown(!openDropDown)}
           type="button" aria-label="Vluchtplan acties" aria-expanded={openDropDown}
-          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted"
+          className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >
           <BsTextParagraph className="size-5" aria-hidden />
         </button>
       </div>
 
       <div className="gap-x-2 absolute left-2 top-1">
-        <button type="button" aria-label="Vorige" className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted"
+        <button type="button" aria-label="Vorige" className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             onClick={() => {
               setFase("all");
               graphicsLayer?.removeAll();

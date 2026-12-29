@@ -1,5 +1,10 @@
 import PasswordConfirmFields from "../shared/PasswordConfirmFields";
-import { dashboardPanelClass, dashboardPanelTitleClass } from "../dashboardStyles";
+import {
+  dashboardPanelBodyClass,
+  dashboardPanelClass,
+  dashboardPanelHeaderClass,
+  dashboardPanelTitleClass,
+} from "../dashboardStyles";
 
 export function ResetPasswordForm(props: {
   username?: string;
@@ -10,11 +15,13 @@ export function ResetPasswordForm(props: {
   onSubmit: (e: React.FormEvent) => void;
 }) {
   return (
-    <div className={`${dashboardPanelClass} p-6`}>
-      <h2 className={`${dashboardPanelTitleClass} mb-6`}>
-        Reset Password for {props.username}
-      </h2>
-      <form onSubmit={props.onSubmit} className="space-y-6">
+    <div className={dashboardPanelClass}>
+      <div className={dashboardPanelHeaderClass}>
+        <h2 className={dashboardPanelTitleClass}>
+          Reset Password for {props.username}
+        </h2>
+      </div>
+      <form onSubmit={props.onSubmit} className={`${dashboardPanelBodyClass} space-y-6`}>
         <PasswordConfirmFields
           password={props.formData.password}
           confirmPassword={props.formData.confirmPassword}

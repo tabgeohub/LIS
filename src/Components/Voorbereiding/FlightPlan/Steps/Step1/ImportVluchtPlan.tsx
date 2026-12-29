@@ -17,6 +17,7 @@ import {
   parseExcelRows,
   splitImportedPointIds,
 } from "../../helpers/parsePointImportFile";
+import { flightPlanCreateImportStatusClass } from "../../flightPlanCreateChrome";
 
 type BulkImportResponse = {
   ok: boolean;
@@ -134,7 +135,7 @@ export default function ImportVluchtPlan() {
         accept=".xlsx,.xls,.csv"
         onChange={handleFileUpload}
       />
-      <div role="status" className="break-words text-xs text-slate-600">
+      <div role="status" className={flightPlanCreateImportStatusClass}>
         {importing ? (
           <p className="mt-2">{step.importing}</p>
         ) : importedFile && (

@@ -10,7 +10,7 @@ export default function Wgs84Fields({
   patch: (p: Partial<PointFormState>) => void;
 }) {
   return (
-    <div className="pt-1 border-t border-gray-100">
+    <div className="border-t border-shell-border pt-1">
       <p className="mb-2 text-sm font-medium text-shell-label">
         WGS84 (breedte / lengte)
       </p>

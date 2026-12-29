@@ -3,6 +3,7 @@ import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanS
 import Buttons from "./Buttons";
 import Form from "./Form";
 import { useOpenTable } from "hooks/zustand/ui";
+import { viewPlanEditHelperClass } from "../../viewPlanChrome";
 
 export default function EditPoint() {
   const { clickedPoint } = useViewPlanState();
@@ -30,10 +31,10 @@ export default function EditPoint() {
   }, [pointsTable]);
 
   return (
-    <div className="h-full">
-      <div className="border-b border-border px-3 py-2">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="shrink-0 border-b border-border px-3 py-2">
         <h2 className="text-sm font-semibold text-slate-900">Aandachtspunt bewerken</h2>
-        <p className="text-xs text-slate-500">Wijzigingen aan dit aandachtspunt worden direct opgeslagen.</p>
+        <p className={viewPlanEditHelperClass}>Wijzigingen aan dit aandachtspunt worden direct opgeslagen.</p>
       </div>
       <Form
         omschrijving={omschrijving}

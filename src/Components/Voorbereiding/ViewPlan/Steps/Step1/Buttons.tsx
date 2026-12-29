@@ -4,6 +4,7 @@ import { usePlanDuplicateState } from "../../helpers/usePlanDuplicateState";
 import WizardButtonBar from "Components/Common/Wizard/WizardButtonBar";
 import { useWizardButtons } from "hooks/wizard/useWizardButtons";
 import { viewPlanAvailability } from "../../viewPlanAvailability";
+import { viewPlanHintClass, viewPlanStatusClass } from "../../viewPlanChrome";
 
 export default function Buttons({
   handleCancel,
@@ -12,7 +13,7 @@ export default function Buttons({
   handleCancel: () => void;
   setVluchtnummer: (vluchtnummer: string) => void;
 }) {
-  const { logStep, withLog, labels } = useWizardButtons("View plan");
+  const { logStep, withLog, labels, content } = useWizardButtons("View plan");
   const {
     selectedPlan,
     setStep,
@@ -70,16 +71,16 @@ export default function Buttons({
   return (
     <>
     {selectedPlan && availability.reason && (
-      <p role="status" className="w-full text-xs text-amber-800">{availability.reason}</p>
+      <p role="status" className={viewPlanStatusClass}>{availability.reason}</p>
     )}
     {selectedPlan && !availability.canDuplicate && (
-      <p className="w-full text-xs text-slate-500">Dupliceren kan alleen tijdens de voorbereiding.</p>
+      <p className={viewPlanHintClass}>Dupliceren kan alleen tijdens de voorbereiding.</p>
     )}
     <WizardButtonBar
       className=""
       buttons={[
         {
-          label: "Duplicate",
+          label: content.common.dupliceren,
           onClick: duplicateFlightPlan,
           disabled: !availability.canDuplicate,
         },

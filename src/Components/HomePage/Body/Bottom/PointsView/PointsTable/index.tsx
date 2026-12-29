@@ -14,6 +14,7 @@ import {
   MORE_ACTIONS_LABEL,
   rowIconButtonClass,
   starButtonLabel,
+  tableCellClass,
 } from "../../bottomPanelClasses";
 import DraggableTableHeader from "../common/components/DraggableTableHeader";
 
@@ -118,9 +119,9 @@ export default function PointsTable({
                   </div>
                 </td>
 
-                {visibleColumnsPoints.map((col: string) => (
-                  <td key={col} className="px-2 py-4 whitespace-nowrap">
-                    {col === "activiteit_id"
+                {visibleColumnsPoints.map((col: string) => {
+                  const value =
+                    col === "activiteit_id"
                       ? activities.find(
                           (a) =>
                             a.value === point[col as keyof EnrichedPointType]
@@ -130,9 +131,14 @@ export default function PointsTable({
                           (o) =>
                             o.value === point[col as keyof EnrichedPointType]
                         )?.label
-                      : (point[col as keyof EnrichedPointType] as any)}
-                  </td>
-                ))}
+                      : (point[col as keyof EnrichedPointType] as any);
+                  const text = value == null ? "" : String(value);
+                  return (
+                    <td key={col} className={tableCellClass} title={text}>
+                      {text}
+                    </td>
+                  );
+                })}
               </tr>
             );
           })}

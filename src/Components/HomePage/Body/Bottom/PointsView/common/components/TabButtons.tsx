@@ -46,7 +46,7 @@ export default function TabButtons({
               "relative flex items-center gap-2 rounded-t-control border px-4 py-2 text-sm transition-colors duration-theme",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-1",
               isActive
-                ? "z-10 -mb-px border-border border-b-white bg-white font-semibold text-primary shadow-sm"
+                ? "z-10 -mb-px border-border border-b-white bg-white font-semibold text-primary"
                 : "border-transparent bg-transparent font-medium text-text-muted hover:bg-primary-muted hover:text-primary"
             )}
           >

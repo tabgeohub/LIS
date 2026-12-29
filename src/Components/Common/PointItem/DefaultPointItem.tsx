@@ -14,40 +14,47 @@ export default function DefaultPointItem(
     ["Aanmaakdatum:", point.datum],
     ["Herhalen:", herhalenValue],
   ];
+  const title = point.omschrijving?.trim() || "Zonder naam";
 
   return (
     <div
       onMouseEnter={props.onMouseEnter}
       onMouseLeave={props.onMouseLeave}
-      className={`flex items-start cursor-pointer gap-x-2 py-2 my-1 px-2 transition-all duration-300 ${
+      data-selected={props.isSelected}
+      className={`my-1 flex min-h-10 items-start gap-x-2 rounded-card border px-2 py-2 transition-colors duration-theme motion-reduce:transition-none ${
         props.isSelected
-          ? "bg-gray-200 shadow-sm rounded"
-          : "rounded shadow-sm hover:bg-primary-muted"
+          ? "border-primary bg-shell-selected"
+          : "border-shell-border bg-white hover:bg-shell-hover"
       }`}
-      onClick={props.onItemClick}
     >
-      <div className="flex items-center gap-x-2">
+      <div className="flex items-center gap-x-2 pt-0.5">
         {props.showCheckbox && (
           <input
             checked={props.isSelected}
             onClick={props.onCheckboxClick}
             type="checkbox"
-            className="size-3 cursor-pointer"
+            className="checkboxClass"
+            aria-label={title}
             readOnly
           />
         )}
-        <FaMapMarkedAlt className="size-6 text-primary" />
+        <FaMapMarkedAlt aria-hidden className="size-6 text-primary" />
       </div>
-      <div className="ml-6 flex min-w-0 flex-col break-words text-xs">
-        <div className="text-sm font-medium">
-          <p className="text-gray-800">{point.omschrijving}</p>
-        </div>
-        {details.map(([label, value]) => (
-          <p className="text-slate-600" key={label}>
-            {label} {value}
-          </p>
-        ))}
-      </div>
+      <button
+        type="button"
+        onClick={props.onItemClick}
+        aria-pressed={props.isSelected}
+        className="min-w-0 flex-1 rounded-control text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <span className="block text-sm font-medium text-shell-text">{title}</span>
+        <span className="mt-1 flex min-w-0 flex-col break-words text-sm text-shell-label">
+          {details.map(([label, value]) => (
+            <span key={label}>
+              {label} {value}
+            </span>
+          ))}
+        </span>
+      </button>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import InputComp from "Components/Common/FormComponents/InputComp";
 import { vluchtnummerRegex } from "@constants/vluchtnummerRegex";
 import { useReuseFlightPlan } from "Components/Voorbereiding/ReuseFlightPlan/useReuseFlightPlan";
 import { useVluchtnummerExists } from "api-hooks/flightPlans";
+import { reuseFlightPlanErrorClass } from "../../reuseFlightPlanChrome";
 
 export default function Vluchtnummer() {
   const { vluchtnummer, setVluchtnummer } = useReuseFlightPlan();
@@ -15,17 +16,18 @@ export default function Vluchtnummer() {
         value={vluchtnummer}
         setValue={setVluchtnummer}
         required={true}
+        stacked
       />
 
       <div className="flex flex-col items-end">
         {!vluchtnummerRegex.test(vluchtnummer) && (
-          <p className="text-red-500  text-xs">
+          <p className={reuseFlightPlanErrorClass}>
             Vluchtnummer moet bestaan uit letters en cijfers
           </p>
         )}
 
         {Number(nbrVluchtNummer) > 0 && vluchtnummer !== "" && (
-          <p className="text-red-500  text-xs">Vluchtnummer al in gebruik</p>
+          <p className={reuseFlightPlanErrorClass}>Vluchtnummer al in gebruik</p>
         )}
       </div>
     </>

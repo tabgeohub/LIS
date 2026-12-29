@@ -1,6 +1,7 @@
 import { useDuplicateOmschrijvingCount } from "api-hooks/points";
 import InputComp from "Components/Common/FormComponents/InputComp";
 import { useContent } from "hooks/useContent";
+import { enrichedAddPointErrorClass } from "../../enrichedAddPointChrome";
 
 export default function Omschrijving({
   omschrijving,
@@ -20,17 +21,16 @@ export default function Omschrijving({
         value={omschrijving}
         setValue={setOmschrijving}
         required={true}
+        stacked
       />
 
       {Number(nbrOmschrijving) > 0 && omschrijving !== "" && (
-        <div className="flex flex-col items-end">
-          <p className="text-red-500  text-xs">
-            {
-              content.voorbereiding.aandachtspuntAanmaken.step3
-                .omschrijvingWarning
-            }
-          </p>
-        </div>
+        <p role="alert" className={enrichedAddPointErrorClass}>
+          {
+            content.voorbereiding.aandachtspuntAanmaken.step3
+              .omschrijvingWarning
+          }
+        </p>
       )}
     </>
   );

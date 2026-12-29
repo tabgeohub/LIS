@@ -46,7 +46,7 @@ describe("template name panel chrome", () => {
     expect(templateFlightStep1CardClass).toContain("bg-white");
     expect(templateFlightStep1CardClass).toContain("p-3");
     expect(templateFlightStep1IconTileClass).toContain("size-10");
-    expect(templateFlightStep1IconTileClass).toContain("bg-blue-50");
+    expect(templateFlightStep1IconTileClass).toContain("bg-primary-muted");
     expect(templateFlightStep1IconTileClass).toContain("text-primary");
     expect(templateFlightStep1LabelClass).toContain("text-sm");
     expect(templateFlightStep1LabelClass).toContain("font-medium");

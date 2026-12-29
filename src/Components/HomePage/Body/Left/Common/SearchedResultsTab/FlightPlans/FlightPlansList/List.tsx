@@ -108,8 +108,8 @@ export default function List({
                   toggleStarPlan(plan);
                 }}>
                 <FaStar aria-hidden
-                  className={`cursor-pointer ${
-                    isStarred ? "text-blue-500" : "text-gray-400"
+                  className={`size-5 ${
+                    isStarred ? "text-primary" : "text-shell-caption"
                   }`}
                 />
               </button>
@@ -165,10 +165,10 @@ export default function List({
       {clickedPointPosition && (
         <div
           ref={popupRef}
-          className="fixed z-50 max-h-[min(60vh,400px)] w-[min(320px,calc(100vw-16px))] overflow-y-auto rounded-lg border border-shell-border bg-white shadow-lg thin-scrollbar"
+          className="fixed z-50 max-h-[min(55vh,400px)] w-[min(360px,calc(100vw-16px))] overflow-y-auto rounded-card border border-shell-border bg-white p-1.5 shadow-jubilation thin-scrollbar"
           style={{
             top: Math.max(8, Math.min(clickedPointPosition.top, window.innerHeight - 180)),
-            left: Math.max(8, Math.min(clickedPointPosition.left - 280, window.innerWidth - 328)),
+            left: Math.max(8, Math.min(clickedPointPosition.left - 320, window.innerWidth - 368)),
           }}
         >
           <ClickedPlan flightPlan={flightPlan!} />

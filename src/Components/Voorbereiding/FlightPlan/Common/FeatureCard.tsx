@@ -40,7 +40,7 @@ export default function FeatureCard(props: Props) {
   if (nameOnly) {
     return (
       <Wrapper
-        className={`flight-plan-card items-center gap-2 px-3 py-2 ${selectable ? "cursor-pointer" : ""}`}
+        className={`flight-plan-card min-h-10 items-center gap-2 px-3 py-2 ${selectable ? "cursor-pointer" : ""}`}
         data-selected={selectable ? props.selected : undefined}
         onMouseEnter={props.onMouseEnter}
         onMouseLeave={props.onMouseLeave}
@@ -50,7 +50,7 @@ export default function FeatureCard(props: Props) {
             type="checkbox"
             checked={Boolean(props.selected)}
             onChange={props.onToggle}
-            className="size-4 shrink-0 cursor-pointer accent-primary"
+            className="checkboxClass"
           />
         )}
         <span className="min-w-0 flex-1 text-sm font-semibold leading-5 text-slate-900 [overflow-wrap:anywhere]">
@@ -62,7 +62,7 @@ export default function FeatureCard(props: Props) {
 
   return (
     <Wrapper
-      className={`flight-plan-card gap-2 p-3 ${selectable ? "cursor-pointer" : ""}`}
+      className={`flight-plan-card min-h-10 gap-2 p-3 ${selectable ? "cursor-pointer" : ""}`}
       data-selected={selectable ? props.selected : undefined}
       onMouseEnter={props.onMouseEnter}
       onMouseLeave={props.onMouseLeave}
@@ -72,13 +72,13 @@ export default function FeatureCard(props: Props) {
           type="checkbox"
           checked={Boolean(props.selected)}
           onChange={props.onToggle}
-          className="mt-1.5 size-4 shrink-0 cursor-pointer accent-primary"
+          className="checkboxClass mt-1.5"
         />
       )}
       <span className={`grid size-7 shrink-0 place-items-center rounded-md ${tone}`}>
         <Icon size={18} aria-hidden />
       </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-slate-600 [overflow-wrap:anywhere]">
+      <span className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-shell-label [overflow-wrap:anywhere]">
         <span className="flex min-h-7 flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <span className="min-w-0 flex-[1_1_5rem] text-sm font-semibold leading-5 text-slate-900">
             {title}

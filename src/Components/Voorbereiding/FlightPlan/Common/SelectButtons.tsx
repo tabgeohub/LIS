@@ -28,11 +28,11 @@ export default function SelectButtons({ points, geometries }: {
   }
 
   return (
-    <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 text-xs">
-      <label className="flex min-h-8 cursor-pointer items-center gap-2 text-slate-700">
+    <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-2 text-sm">
+      <label className="flex min-h-9 cursor-pointer items-center gap-2 text-shell-label">
         <input
           type="checkbox"
-          className="size-4 accent-primary"
+          className="checkboxClass"
           ref={(node) => {
             if (node) node.indeterminate = checked > 0 && checked < visible;
           }}
@@ -42,7 +42,7 @@ export default function SelectButtons({ points, geometries }: {
         />
         Alles selecteren
       </label>
-      <span role="status" className="text-slate-600">{total} geselecteerd</span>
+      <span role="status" className="tabular-nums text-shell-label">{total} geselecteerd</span>
     </div>
   );
 }

@@ -26,8 +26,9 @@ export function PlanInformationPanel({
 
   const backButton = (
     <button
+      type="button"
       onClick={() => goBackFromPlanInformation(setStep, setSelectedPlan)}
-      className="secondary-button"
+      className="secondary-button mr-auto"
     >
       Vorige
     </button>
@@ -47,7 +48,7 @@ export function PlanInformationPanel({
   return (
     <div className="space-y-lis-section p-lis-section">
       {fields}
-      <div className="!mt-lis-section flex flex-wrap justify-end gap-x-lis-row gap-y-lis-row text-[12px]">
+      <div className="!mt-lis-section flex flex-wrap items-center gap-x-lis-row gap-y-lis-row">
         {backButton}
         <button type="button" className="secondary-button">
           Annuleren

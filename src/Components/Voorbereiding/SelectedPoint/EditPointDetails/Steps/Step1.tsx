@@ -15,9 +15,9 @@ export default function Step1({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3">
-      <div className="space-y-3 rounded-lg border border-shell-border bg-white p-3">
+      <div className="space-y-3 rounded-card border border-shell-border bg-white p-3">
       <div className="flex items-center gap-2 text-sm text-shell-text">
-        <Field id="herhalen" name="herhalen" type="checkbox" placeholder="herhalen" className="size-4 accent-primary" />
+        <Field id="herhalen" name="herhalen" type="checkbox" placeholder="herhalen" className="checkboxClass" />
 
         <label htmlFor="herhalen">Herhalen</label>
       </div>

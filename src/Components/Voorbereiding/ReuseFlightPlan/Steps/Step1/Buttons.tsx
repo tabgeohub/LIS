@@ -17,7 +17,7 @@ export default function Buttons() {
   }
 
   return (
-    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border bg-white p-2">
+    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-shell-border bg-white p-3">
       <button
         type="button"
         className="primary-button"

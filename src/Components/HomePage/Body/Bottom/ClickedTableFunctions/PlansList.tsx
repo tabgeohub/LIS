@@ -8,7 +8,6 @@ import {
   MdDelete,
 } from "react-icons/md";
 import { useDeleteData } from "api-hooks/mutations";
-import { plansActionCardClass } from "../bottomPanelClasses";
 import MenuItem from "../common/MenuItem";
 import {
   panMapToFlightPlan,
@@ -42,30 +41,30 @@ export default function PlansList() {
   const content = useContent();
 
   return (
-    <div className={plansActionCardClass}>
+    <div>
       <MenuItem
-        icon={<MdListAlt className="text-2xl text-primary mt-1" />}
+        icon={<MdListAlt />}
         title={content.bottomSection.plansList.compactView.title}
         description={content.bottomSection.plansList.compactView.description}
         onClick={listView}
       />
 
       <MenuItem
-        icon={<MdOutlineZoomIn className="text-2xl text-primary mt-1" />}
+        icon={<MdOutlineZoomIn />}
         title={content.bottomSection.plansList.zoomToObject.title}
         description={content.bottomSection.plansList.zoomToObject.description}
         onClick={zoomToPoint}
       />
 
       <MenuItem
-        icon={<MdOutlineZoomInMap className="text-2xl text-primary mt-1" />}
+        icon={<MdOutlineZoomInMap />}
         title={content.bottomSection.plansList.panToObject.title}
         description={content.bottomSection.plansList.panToObject.description}
         onClick={goToPoint}
       />
 
       <MenuItem
-        icon={<MdDelete className="text-2xl text-primary mt-1" />}
+        icon={<MdDelete />}
         title={content.bottomSection.plansList.removeFromResults.title}
         description={
           content.bottomSection.plansList.removeFromResults.description

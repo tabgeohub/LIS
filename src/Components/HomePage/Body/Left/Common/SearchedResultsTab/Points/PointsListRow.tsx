@@ -31,7 +31,7 @@ export function PointsListRow(props: {
             className="grid size-9 shrink-0 place-items-center rounded-control hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
           <FaStar aria-hidden
             className={`size-5 ${
-              props.isStarred ? "text-blue-500" : "text-gray-400"
+              props.isStarred ? "text-primary" : "text-shell-caption"
             }`}
           />
           </button>

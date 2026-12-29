@@ -8,7 +8,12 @@ import {
   submitCreateUser,
   type AddUserFormData,
 } from "./submitCreateUser";
-import { dashboardPanelClass, dashboardPanelTitleClass } from "../dashboardStyles";
+import {
+  dashboardPanelBodyClass,
+  dashboardPanelClass,
+  dashboardPanelHeaderClass,
+  dashboardPanelTitleClass,
+} from "../dashboardStyles";
 
 export default function AddUser() {
   const handleCreateSuccess = useUsersManagementState(
@@ -35,9 +40,11 @@ export default function AddUser() {
   };
 
   return (
-    <div className={`${dashboardPanelClass} p-6`}>
-      <h2 className={`${dashboardPanelTitleClass} mb-6`}>Add User</h2>
-      <form onSubmit={handleSubmit} className="space-y-6">
+    <div className={dashboardPanelClass}>
+      <div className={dashboardPanelHeaderClass}>
+        <h2 className={dashboardPanelTitleClass}>Add User</h2>
+      </div>
+      <form onSubmit={handleSubmit} className={`${dashboardPanelBodyClass} space-y-6`}>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label htmlFor="username" className="labelClass mb-1">

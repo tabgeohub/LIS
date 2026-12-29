@@ -142,7 +142,8 @@
     "sluiten": "Sluiten",
     "bevestigen": "Bevestigen",
     "annuleren": "Annuleren",
-    "update": "Update",
+    "update": "Bijwerken",
+    "dupliceren": "Dupliceren",
     "confirm": "Confirm",
     "cancel": "Cancel",
     "close": "Close",
@@ -251,7 +252,7 @@
         "specifiekLettenOp": "Specifiek letten op"
       },
       "step3": {
-        "text": "Klik op 'update' om een voorbeeldpunt te tekenen op de kaart.",
+        "text": "Klik op 'bijwerken' om een voorbeeldpunt te tekenen op de kaart.",
         "Coördinatensysteem": "Coördinatensysteem",
         "coordinates": [
           "RD",
@@ -259,8 +260,8 @@
         ],
         "x": "X",
         "y": "Y",
-        "long": "Longitude",
-        "lat": "Latitude",
+        "long": "Lengtegraad",
+        "lat": "Breedtegraad",
         "warning": "Punt ligt dicht bij een ander punt",
         "omschrijvingWarning": "Omschrijving al in gebruik"
       }
@@ -406,7 +407,7 @@
           "text2": "Klik in de kaart om de locatie van het aandachtspunt in te tekenen"
         },
         "step2": {
-          "text": "Klik op 'update' om een voorbeeldpunt te tekenen op de kaart.",
+          "text": "Klik op 'bijwerken' om een voorbeeldpunt te tekenen op de kaart.",
           "Coördinatensysteem": "Coördinatensysteem",
           "coordinates": [
             "RD",
@@ -414,8 +415,8 @@
           ],
           "x": "X",
           "y": "Y",
-          "long": "Longitude",
-          "lat": "Latitude",
+          "long": "Lengtegraad",
+          "lat": "Breedtegraad",
           "warning": "Punt ligt dicht bij een ander punt",
           "omschrijvingWarning": "Omschrijving al in gebruik"
         }
@@ -433,7 +434,8 @@
       "headerText": "Vluchten zoeken",
       "step1": {
         "text": "Selecteer een vlucht om te bekijken. Gebruik de 'Filter resultaten' balk om een vluchtplan te zoeken. Gebruik de 'Filteren' knop om te filteren op periode.",
-        "noPlans": "Er zijn geen vluchtplannen om te bekijken."
+        "noPlans": "Er zijn geen vluchtplannen om te bekijken.",
+        "noFilteredPlans": "Er zijn geen vluchtplannen die aan de filters voldoen."
       },
       "step2": {
         "loadingPath": "Vluchtplanpad wordt geladen...",
@@ -634,7 +636,7 @@
           "text1": "Klik in de kaart om de locatie van het aandachtspunt in te tekenen of kies voor de optie 'invoeren' om de coördinaten van het aandachtspunt op te geven.",
           "coördinatenInvoeren": "Coördinaten invoeren",
           "loading": "Bezig met opslaan...",
-          "text2": "Klik op 'update' om een voorbeeldpunt te tekenen op de kaart."
+          "text2": "Klik op 'bijwerken' om een voorbeeldpunt te tekenen op de kaart."
         }
       }
     }
@@ -731,7 +733,8 @@
       "pageInfo": "Pagina {current} van {totalPages}",
       "previous": "Vorige",
       "next": "Volgende",
-      "noResults": "Geen resultaten gevonden"
+      "noResults": "Geen resultaten gevonden",
+      "noFilteredResults": "Geen resultaten voor de huidige filters"
     }
   },
   "pointPopUp": {

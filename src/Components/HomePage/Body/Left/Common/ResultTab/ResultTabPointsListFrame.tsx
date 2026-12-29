@@ -1,6 +1,10 @@
 import { ReactNode, useState } from "react";
 import { EnrichedPointType } from "Types";
+import { useOpeSideBarState } from "hooks/zustand/ui";
 import { useOpenTable } from "hooks/zustand/ui";
+import { usePopUpState } from "hooks/zustand/ui";
+import { useSelectedBottomTabState } from "hooks/zustand/ui";
+import { useContent } from "hooks/useContent";
 import { useResultTabStarredPointActions } from "Components/HomePage/hooks/resultTab/useResultTabStarredPointActions";
 import { useResultTabTableView } from "Components/HomePage/hooks/resultTab/useResultTabTableView";
 import { useResultTabMoreMenu } from "Components/HomePage/hooks/resultTab/useResultTabMoreMenu";
@@ -8,6 +12,12 @@ import ResultTabClickedPointPopup from "./ResultTabClickedPointPopup";
 import ResultTabPointRow from "./ResultTabPointRow";
 import ResultTabPointsFooter from "./ResultTabPointsFooter";
 import ResultTabPointsHeader from "./ResultTabPointsHeader";
+import {
+  resultTabEmptyClass,
+  resultTabListClass,
+  resultTabListFrameClass,
+  resultTabShellClass,
+} from "./resultTabChrome";
 
 type ResultTabPointsListFrameProps = {
   clickedPoint: EnrichedPointType | undefined;
@@ -17,6 +27,7 @@ type ResultTabPointsListFrameProps = {
   pageInfoText: string;
   layout?: "stacked";
   renderRowFooter?: (point: EnrichedPointType) => ReactNode;
+  filteredEmpty?: boolean;
 };
 
 export default function ResultTabPointsListFrame({
@@ -25,8 +36,7 @@ export default function ResultTabPointsListFrame({
   setFase,
   summaryText,
   pageInfoText,
-  layout,
-  renderRowFooter,
+  filteredEmpty = false,
 }: ResultTabPointsListFrameProps) {
   const [openListPointDiv, setOpenListPointDiv] = useState(false);
   const { pointsTable } = useOpenTable();
@@ -36,9 +46,23 @@ export default function ResultTabPointsListFrame({
     activePoint: clickedPoint,
     setActivePoint: setClickedPoint,
   });
+  const { setSelectedBottomTab } = useSelectedBottomTabState();
+  const { setOpenSideBar } = useOpeSideBarState();
+  const { setClickedPoint: setBottomClickedPoint } = usePopUpState();
+  const content = useContent();
+
+  const openBottomTab = (tab: string, point: EnrichedPointType) => {
+    setSelectedBottomTab(tab);
+    setOpenSideBar(true);
+    setBottomClickedPoint(point);
+  };
+
+  const emptyCopy = filteredEmpty
+    ? content.bottomSection.pagination.noFilteredResults
+    : content.bottomSection.pagination.noResults;
 
   return (
-    <div>
+    <div className={resultTabShellClass}>
       <ResultTabPointsHeader
         count={pointsTable.length}
         onBack={tableView}
@@ -49,36 +73,46 @@ export default function ResultTabPointsListFrame({
         setStarredPoints={actions.setStarredPoints}
       />
 
-      <div className="relative w-full border rounded shadow">
-        {pointsTable.map((point) => (
-          <ResultTabPointRow
-            key={point.id}
-            point={point}
-            isStarred={actions.starredPoints.some((item) => item.id === point.id)}
-            layout={layout}
-            onMouseEnter={() => actions.hoverPoint(point)}
-            onMouseLeave={actions.clearHover}
-            onRowClick={() => actions.goToPoint(point)}
-            onToggleStar={(event) => {
-              event.stopPropagation();
-              actions.toggleStarPoint(point);
-            }}
-            onOpenDetails={() => {
-              setFase("details");
-              setClickedPoint(point);
-            }}
-            onOpenMoreMenu={(event) => openMoreMenu(point, event)}
-            footer={renderRowFooter?.(point)}
-          />
-        ))}
+      <div className={resultTabListFrameClass}>
+        <div className={resultTabListClass}>
+          {pointsTable.length === 0 ? (
+            <p className={resultTabEmptyClass} role="status">
+              {emptyCopy}
+            </p>
+          ) : (
+            pointsTable.map((point) => (
+              <ResultTabPointRow
+                key={point.id}
+                point={point}
+                isStarred={actions.starredPoints.some((item) => item.id === point.id)}
+                onMouseEnter={() => actions.hoverPoint(point)}
+                onMouseLeave={actions.clearHover}
+                onRowClick={() => actions.goToPoint(point)}
+                onToggleStar={(event) => {
+                  event.stopPropagation();
+                  actions.toggleStarPoint(point);
+                }}
+                onOpenDetails={() => {
+                  setFase("details");
+                  setClickedPoint(point);
+                }}
+                onOpenMoreMenu={(event) => openMoreMenu(point, event)}
+                onEdit={() => openBottomTab("editSelectedPoint", point)}
+                onDelete={() => openBottomTab("deletePoint", point)}
+                onViewPlans={() => openBottomTab("viewPlans", point)}
+                onAddToPlan={() => openBottomTab("addToPlan", point)}
+              />
+            ))
+          )}
 
-        {activePoint && position && (
-          <ResultTabClickedPointPopup
-            clickedPoint={activePoint}
-            position={position}
-            popupRef={popupRef}
-          />
-        )}
+          {activePoint && position && (
+            <ResultTabClickedPointPopup
+              clickedPoint={activePoint}
+              position={position}
+              popupRef={popupRef}
+            />
+          )}
+        </div>
 
         <ResultTabPointsFooter
           total={pointsTable.length}

@@ -5,6 +5,13 @@ import { useMapViewState } from "hooks/zustand/ui";
 import { useContent } from "hooks/useContent";
 import { hasLocation, parseCoordinate, resolveLocation } from "../../helpers/pointLocation";
 import { setPointLocation, useEnrichedPointState } from "../../state/useEnrichedPointState";
+import {
+  enrichedAddPointCoordinateCardClass,
+  enrichedAddPointCoordinateFieldClass,
+  enrichedAddPointCoordinateLabelClass,
+  enrichedAddPointCoordinatePairClass,
+  enrichedAddPointErrorClass,
+} from "../../enrichedAddPointChrome";
 
 function coordinateText(system: SpatialReference) {
   const location = useEnrichedPointState.getState();
@@ -44,37 +51,55 @@ export default function CoordinatesInput({ nearPoint }: { nearPoint: boolean }) 
   }
 
   return (
-    <div className="space-y-3 text-[13px] text-slate-700">
-      <label className="block space-y-1">
-        <span className="font-medium">{labels.Coördinatensysteem}</span>
-        <select className="inputClass" value={coordinateSystem} onChange={(event) => {
-          const system = event.target.value as SpatialReference;
-          setValues(coordinateText(system));
-          setCoordinateSystem(system);
-          setNavigationError(false);
-        }}>
+    <div className={enrichedAddPointCoordinateCardClass}>
+      <label className="flex min-w-0 w-full flex-col items-stretch gap-1">
+        <span className={`labelClass ${enrichedAddPointCoordinateLabelClass}`}>
+          {labels.Coördinatensysteem}
+        </span>
+        <select
+          className={enrichedAddPointCoordinateFieldClass}
+          value={coordinateSystem}
+          onChange={(event) => {
+            const system = event.target.value as SpatialReference;
+            setValues(coordinateText(system));
+            setCoordinateSystem(system);
+            setNavigationError(false);
+          }}
+        >
           <option value="RD">RD</option>
           <option value="WGS84">WGS84</option>
         </select>
       </label>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,116px),1fr))] gap-2">
+      <div className={enrichedAddPointCoordinatePairClass}>
         {(rd ? ["X (m)", "Y (m)"] : ["Lengtegraad (°)", "Breedtegraad (°)"]).map((label, index) => (
-          <label className="min-w-0 space-y-1" key={label}>
-            <span className="font-medium">{label}</span>
-            <input type="text" inputMode="decimal" autoComplete="off" aria-invalid={invalid}
-              className="inputClass min-w-0 tabular-nums" value={values[index]}
-              onChange={(event) => edit(index, event.target.value)} />
+          <label className="flex min-w-0 flex-col items-stretch gap-1" key={label}>
+            <span className={`labelClass ${enrichedAddPointCoordinateLabelClass}`}>{label}</span>
+            <input
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              aria-invalid={invalid}
+              className={enrichedAddPointCoordinateFieldClass}
+              value={values[index]}
+              onChange={(event) => edit(index, event.target.value)}
+            />
           </label>
         ))}
       </div>
-      {invalid && <p role="alert" className="text-red-700">
-        {rd ? "Vul geldige X- en Y-coördinaten in." : "Gebruik een lengtegraad van −180 tot 180 en een breedtegraad van −90 tot 90."}
-      </p>}
+      {invalid && (
+        <p role="alert" className={enrichedAddPointErrorClass}>
+          {rd ? "Vul geldige X- en Y-coördinaten in." : "Gebruik een lengtegraad van −180 tot 180 en een breedtegraad van −90 tot 90."}
+        </p>
+      )}
       <button type="button" className="quiet-button gap-2 !px-1 enabled:text-primary-dark"
         disabled={!valid || nearPoint || !mapView} onClick={showOnMap}>
         <FiCrosshair aria-hidden className="size-4" /> Toon op kaart
       </button>
-      {navigationError && <p role="alert">De kaart kon niet naar deze locatie gaan. Probeer het opnieuw.</p>}
+      {navigationError && (
+        <p role="alert" className={enrichedAddPointErrorClass}>
+          De kaart kon niet naar deze locatie gaan. Probeer het opnieuw.
+        </p>
+      )}
     </div>
   );
 }

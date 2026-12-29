@@ -11,6 +11,7 @@ import PointDetails from "./Points/PointDetails";
 import Points from "./Points";
 import AddPoint from "./Functions/AddPoint";
 import { usePointsStore } from "hooks/features";
+import LoadingBars from "Components/Common/LoadingBars";
 
 export default function SearchedResultsTab() {
   const [fase, setFase] = useState<string>("all");
@@ -38,9 +39,11 @@ export default function SearchedResultsTab() {
     setRemovedPlans({ keyword: searchKeyword, ids: [] });
   }, [searchKeyword]);
 
-  const { data: flightPlansData } = useSearchedFlightPlans(searchKeyword);
+  const { data: flightPlansData, isLoading: flightPlansLoading } =
+    useSearchedFlightPlans(searchKeyword);
 
-  const { data: pointsData } = useSearchedPoints(searchKeyword);
+  const { data: pointsData, isLoading: pointsLoading } =
+    useSearchedPoints(searchKeyword);
 
   const { setPoints } = usePointsStore();
 
@@ -56,7 +59,23 @@ export default function SearchedResultsTab() {
     setPoints(pointsData);
   }, [pointsData, flightPlansData]);
 
-  if (!uniqueFlightPlansDats || !uniquePointsData) return null;
+  if (
+    flightPlansLoading ||
+    pointsLoading ||
+    !uniqueFlightPlansDats ||
+    !uniquePointsData
+  ) {
+    return (
+      <div className="flex h-full min-h-0 flex-col bg-shell-ribbon">
+        <div className="flex min-h-12 items-center justify-center border-b border-border bg-white px-4 py-2 text-sm font-semibold text-shell-text">
+          ZoekResultaten: {searchKeyword}
+        </div>
+        <div className="p-4">
+          <LoadingBars />
+        </div>
+      </div>
+    );
+  }
 
   const visibleFlightPlans = removedPlans.keyword === searchKeyword
     ? uniqueFlightPlansDats.filter((plan) => !removedPlans.ids.includes(plan.id))

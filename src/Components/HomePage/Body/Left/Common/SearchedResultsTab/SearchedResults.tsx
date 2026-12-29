@@ -5,7 +5,7 @@ import { IoIosArrowForward } from "react-icons/io";
 import { TfiMoreAlt } from "react-icons/tfi";
 import { BsTextParagraph } from "react-icons/bs";
 import { CgClose } from "react-icons/cg";
-import { FaMapMarkedAlt } from "react-icons/fa";
+import { TbMapPin, TbRoute } from "react-icons/tb";
 import GroupFunctions from "./Functions/GroupFunctions";
 import ListPointFunctions from "./Functions/ListPointsFunctions";
 import { EnrichedPointType, FlightPlanType } from "Types";
@@ -60,7 +60,7 @@ export default function SearchedResults({
   };
 
   return (
-    <div className="h-full min-h-0 overflow-y-auto bg-slate-50">
+    <div className="h-full min-h-0 overflow-y-auto bg-shell-ribbon">
       <div className="relative flex min-h-12 items-center justify-center border-b border-border bg-white px-20 py-2 text-sm font-semibold text-shell-text">
         <div className="break-words text-center">
           ZoekResultaten: {searchKeyword} {`( ${totalResults} )`}
@@ -101,8 +101,8 @@ export default function SearchedResults({
       {flightPlansData?.length > 0 && (
         <div className="flight-plan-card relative mx-3 mt-3 items-center gap-3 p-3">
           <div className="flex min-w-0 flex-1 items-center gap-3 text-sm font-semibold text-shell-text">
-            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-blue-50 text-primary"><FaMapMarkedAlt className="size-5" aria-hidden /></span>
-            <div>({flightPlansData.length}) Vluchtplan</div>
+            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary-muted text-primary"><TbRoute className="size-5" aria-hidden /></span>
+            <div className="text-sm">({flightPlansData.length}) Vluchtplan</div>
           </div>
 
           <div className="flex items-center gap-1">
@@ -154,8 +154,8 @@ export default function SearchedResults({
       {pointsData?.length > 0 && (
         <div className="flight-plan-card relative mx-3 mt-3 items-center gap-3 p-3">
           <div className="flex min-w-0 flex-1 items-center gap-3 text-sm font-semibold text-shell-text">
-            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-blue-50 text-primary"><FaMapMarkedAlt className="size-5" aria-hidden /></span>
-            <div>({pointsData.length}) Aandachtspunten</div>
+            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary-muted text-primary"><TbMapPin className="size-5" aria-hidden /></span>
+            <div className="text-sm">({pointsData.length}) Aandachtspunten</div>
           </div>
           <div className="flex items-center gap-1">
             <button type="button" aria-label="Aandachtspunten openen" className="grid size-9 place-items-center rounded-control text-shell-label hover:bg-primary-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"

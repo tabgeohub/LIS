@@ -8,6 +8,8 @@ export default function Form() {
   return (
     <AandachtspuntDetailsFields
       {...pointState}
+      stacked
+      className="space-y-3"
       omschrijvingField={
         <Omschrijving
           omschrijving={pointState.omschrijving}

@@ -7,6 +7,7 @@ type ConfirmModalChromeProps = {
   children: ReactNode;
   actions?: ReactNode;
   className?: string;
+  closeLabel?: string;
 };
 
 /** Shared title / divider / action-row chrome for confirm dialogs (iOS dialog family). */
@@ -16,6 +17,7 @@ export default function ConfirmModalChrome({
   children,
   actions,
   className = "",
+  closeLabel = "Sluiten",
 }: ConfirmModalChromeProps) {
   return (
     <div className={className}>
@@ -25,7 +27,7 @@ export default function ConfirmModalChrome({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Sluiten"
+          aria-label={closeLabel}
           className="justify-self-end flex h-7 w-7 items-center justify-center rounded-control text-text-muted transition-colors duration-theme hover:bg-primary-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <IoMdClose className="text-lg" aria-hidden />

@@ -20,6 +20,7 @@ export function ParentItemCheckbox({
       <input
         type="checkbox"
         id={title}
+        className="checkboxClass"
         disabled={isDisabled}
         checked={checked}
         onChange={(e) => {

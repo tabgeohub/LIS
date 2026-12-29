@@ -72,8 +72,8 @@ export default function DeletePoint() {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto bg-shell-ribbon p-3">
-        <div className="flex items-start gap-3 rounded-lg border border-red-200 bg-white p-4">
-          <span className="grid size-10 shrink-0 place-items-center rounded-md bg-red-50 text-red-700"><FiAlertTriangle className="size-5" aria-hidden /></span>
+        <div className="flex items-start gap-3 rounded-card border border-shell-danger-border bg-white p-4">
+          <span className="grid size-10 shrink-0 place-items-center rounded-md bg-danger/10 text-shell-danger"><FiAlertTriangle className="size-5" aria-hidden /></span>
           <div className="min-w-0 space-y-1">
             {clickedPoint.omschrijving && <p className="break-words text-sm font-semibold text-shell-text">{clickedPoint.omschrijving}</p>}
             <p className="text-sm leading-6 text-shell-label">{labels.confirm}</p>

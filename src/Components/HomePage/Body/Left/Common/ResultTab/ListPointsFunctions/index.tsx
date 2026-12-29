@@ -18,7 +18,7 @@ import { TbBorderOuter, TbLayersLinked } from "react-icons/tb";
 import { MdDeleteOutline } from "react-icons/md";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
-import ResultActionsList from "../../ResultActionsList";
+import SearchedResultsActionsMenu from "../../SearchedResultsTab/shared/SearchedResultsActionsMenu";
 import { useViewPlanState } from "Components/Voorbereiding/ViewPlan/useViewPlanState";
 import {
   downloadCsvFromRows,
@@ -135,19 +135,21 @@ export default function ListPointFunctions({
   const labels = content.layout.searchResult.listPointFunctions;
 
   return (
-    <ResultActionsList actions={[
-      { key: "add", icon: <IoMdAdd />, title: labels.addPoints.title, description: labels.addPoints.subtitle, onClick: addPoint },
-      { key: "table", icon: <ImTable2 />, title: labels.tableView.title, description: labels.tableView.subtitle, onClick: tableView },
-      { key: "zoom", icon: <FaListAlt />, title: labels.zoomAll.title, description: labels.zoomAll.subtitle },
-      { key: "select", icon: <PiSelectionForegroundThin />, title: labels.selectAll.title, description: labels.selectAll.subtitle, onClick: selectAll },
-      { key: "buffer", icon: <TbBorderOuter />, title: labels.bufferOptions.title, description: labels.bufferOptions.subtitle, onClick: () => setFase("buffer") },
-      { key: "csv", icon: <BsFiletypeCsv />, title: labels.exportCsv.title, description: labels.exportCsv.subtitle, onClick: exportCsv },
-      { key: "xlsx", icon: <BsFiletypeXlsx />, title: labels.exportXlsx.title, description: labels.exportXlsx.subtitle, onClick: exportXlsx },
-      { key: "shp", icon: <BsFiletypeJson />, title: labels.exportShp.title, description: labels.exportShp.subtitle, onClick: exportShp },
-      { key: "open", icon: <FaFolderOpen />, title: labels.openSaved.title, description: labels.openSaved.subtitle },
-      { key: "save", icon: <FaSave />, title: labels.saveResults.title, description: labels.saveResults.subtitle },
-      { key: "combine", icon: <TbLayersLinked />, title: labels.combineResults.title, description: labels.combineResults.subtitle },
-      { key: "remove", icon: <MdDeleteOutline />, title: labels.removeFromResults.title, description: labels.removeFromResults.subtitle },
-    ]} />
+    <SearchedResultsActionsMenu
+      actions={[
+        { key: "add", icon: <IoMdAdd />, title: labels.addPoints.title, description: labels.addPoints.subtitle, onClick: addPoint },
+        { key: "table", icon: <ImTable2 />, title: labels.tableView.title, description: labels.tableView.subtitle, onClick: tableView },
+        { key: "zoom", icon: <FaListAlt />, title: labels.zoomAll.title, description: labels.zoomAll.subtitle },
+        { key: "select", icon: <PiSelectionForegroundThin />, title: labels.selectAll.title, description: labels.selectAll.subtitle, onClick: selectAll },
+        { key: "buffer", icon: <TbBorderOuter />, title: labels.bufferOptions.title, description: labels.bufferOptions.subtitle, onClick: () => setFase("buffer") },
+        { key: "csv", icon: <BsFiletypeCsv />, title: labels.exportCsv.title, description: labels.exportCsv.subtitle, onClick: exportCsv },
+        { key: "xlsx", icon: <BsFiletypeXlsx />, title: labels.exportXlsx.title, description: labels.exportXlsx.subtitle, onClick: exportXlsx },
+        { key: "shp", icon: <BsFiletypeJson />, title: labels.exportShp.title, description: labels.exportShp.subtitle, onClick: exportShp },
+        { key: "open", icon: <FaFolderOpen />, title: labels.openSaved.title, description: labels.openSaved.subtitle },
+        { key: "save", icon: <FaSave />, title: labels.saveResults.title, description: labels.saveResults.subtitle },
+        { key: "combine", icon: <TbLayersLinked />, title: labels.combineResults.title, description: labels.combineResults.subtitle },
+        { key: "remove", icon: <MdDeleteOutline />, title: labels.removeFromResults.title, description: labels.removeFromResults.subtitle },
+      ]}
+    />
   );
 }
