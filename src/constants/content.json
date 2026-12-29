@@ -520,8 +520,8 @@
         "title": "Vluchtplanstatus aanpassen",
         "body": {
           "line1": "De status van vluchtplan '{plan}' wordt gewijzigd naar '{status}'.",
-          "line2": "Gebruik deze functionaliteit alleen als tijdens de synchronisatie vanaf de tablet de volgende foutmelding is verschenen: Het vluchtplan is geüpload maar nog niet opgeslagen als 'uitgevoerd'.",
-          "line3": "Deze actie kan niet ongedaan worden gemaakt en de vluchtduur wordt op deze manier niet opgeslagen."
+          "line2": "Gebruik dit alleen voor een vlucht die niet wordt geïnspecteerd. Uploadt een iPad later toch resultaten, dan wordt de vlucht alsnog 'uitgevoerd'.",
+          "line3": "De vlucht telt niet als uitgevoerd. Dit kan niet via de website ongedaan worden gemaakt."
         },
         "buttons": {
           "confirm": "Wijzigen",

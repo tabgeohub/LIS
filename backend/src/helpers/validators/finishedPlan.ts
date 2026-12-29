@@ -71,8 +71,9 @@ function validatePlanShell(plan: IncomingPlan): ValidateResult | null {
   if (typeof plan.id !== "number" || !Number.isInteger(plan.id)) {
     return fail("`plan.id` must be an integer.");
   }
-  if (!Array.isArray(plan.points)) {
-    return fail("`plan.points` must be an array (can be empty if needed).");
+  // Without points there are no result rows, only a finished header.
+  if (!Array.isArray(plan.points) || plan.points.length === 0) {
+    return fail("`plan.points` must be a non-empty array.");
   }
   return null;
 }

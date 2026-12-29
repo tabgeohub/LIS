@@ -15,7 +15,7 @@ export function finishedPlanPayloadHash(input: Pick<FinishedPlanSubmitInput, "pa
 export function validateFinishedPlanSubmitInput(value: unknown): FinishedPlanSubmitInput | null {
   const r = value as FinishedPlanSubmitInput;
   if (!r || !validOperationKey(r.operation_key) || !/^[a-f0-9]{64}$/.test(r.package_hash) ||
-    !r.plan || !Number.isSafeInteger(r.plan.id) || r.plan.id <= 0 || !Array.isArray(r.plan.points) || !Object.prototype.hasOwnProperty.call(r, "package_payload") ||
+    !r.plan || !Number.isSafeInteger(r.plan.id) || r.plan.id <= 0 || !Array.isArray(r.plan.points) || r.plan.points.length === 0 || !Object.prototype.hasOwnProperty.call(r, "package_payload") ||
     r.plan.points.some(p => !Number.isSafeInteger(p.id) || p.id === 0 || typeof p.omschrijving !== "string" || !Number.isInteger(p.order) ||
       (p.attachments || []).some(a => !Number.isSafeInteger(a.taken_at) || typeof a.url !== "string")) || new Set(r.plan.points.map(p => p.id)).size !== r.plan.points.length) return null;
   for (const point of r.plan.points.filter(point => point.id < 0)) {

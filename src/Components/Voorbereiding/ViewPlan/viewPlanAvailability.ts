@@ -5,6 +5,7 @@ export function viewPlanAvailability(plan: Pick<FlightPlanType, "status"> | null
   const reasons: Record<string, string> = {
     "in-progress": "Dit vluchtplan is in uitvoering en kan niet worden geopend.",
     finished: "Dit vluchtplan is afgerond en kan niet worden geopend.",
+    closed: "Dit vluchtplan is afgesloten zonder inspectie en kan niet worden geopend.",
     canceled: "Dit vluchtplan is geannuleerd en kan niet worden geopend.",
   };
   return {
@@ -20,6 +21,7 @@ export function viewPlanStatusLabel(status: FlightPlanType["status"]) {
     prepared: "Voorbereid",
     "in-progress": "In uitvoering",
     finished: "Afgerond",
+    closed: "Afgesloten zonder inspectie",
     deleted: "Verwijderd",
     canceled: "Geannuleerd",
   })[status] ?? status;

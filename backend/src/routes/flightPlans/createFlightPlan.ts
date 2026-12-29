@@ -6,6 +6,7 @@ import {
   respondCreateFlightPlanError,
 } from "./createFlightPlanHelpers";
 import { authorizeCreateRegion } from "./planAccess";
+import { refuseStatusInPlanWrite } from "../../helpers/flight-plans/statusRules";
 
 export async function createFlightPlan(
   req: Request,
@@ -16,6 +17,9 @@ export async function createFlightPlan(
     missingFields(res);
     return;
   }
+
+  const refusal = refuseStatusInPlanWrite(undefined, req.body.status);
+  if (refusal) { res.status(409).json(refusal); return; }
 
   try {
     await insertAndRespondFlightPlan(req.body, res);

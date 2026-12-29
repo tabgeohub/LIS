@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import "dayjs/locale/nl";
 import { FiCalendar, FiCheck } from "react-icons/fi";
 import { LuWaypoints } from "react-icons/lu";
-import { TbCancel, TbRoute } from "react-icons/tb";
+import { TbCancel, TbCircleOff, TbRoute } from "react-icons/tb";
 import { FaLock } from "react-icons/fa6";
 import { GoCheckCircleFill } from "react-icons/go";
 import {
@@ -106,6 +106,9 @@ export default function FlightPlanSummary({
             )}
             {status === "finished" && (
               <GoCheckCircleFill title="Afgerond" className="ml-auto text-green-700" />
+            )}
+            {status === "closed" && (
+              <TbCircleOff title="Afgesloten zonder inspectie" className="ml-auto text-shell-label" />
             )}
             {status === "canceled" && (
               <TbCancel title="Geannuleerd" className="ml-auto text-red-700" />

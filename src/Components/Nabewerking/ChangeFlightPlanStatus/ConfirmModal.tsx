@@ -4,6 +4,8 @@ import WizardLoadingOverlay from "Components/Common/Wizard/WizardLoadingOverlay"
 import { modalPanelChromeHostWideClass } from "Components/Common/modalStyles";
 import { useChangePlanStatusState } from "Components/Nabewerking/ChangeFlightPlanStatus/useChangePlanStatusState";
 import { useUpdateData } from "api-hooks/mutations";
+import { useQueryClient } from "@tanstack/react-query";
+import { invalidateFlightPlanQueries } from "lib/invalidateFlightPlanQueries";
 import useLogAction from "hooks/useLogAction";
 import { useContent } from "hooks/useContent";
 import { formatConfirmMessage } from "helpers/format/formatConfirmMessage";
@@ -18,6 +20,7 @@ export default function ConfirmModal({
   setOpen: (value: boolean) => void;
 }) {
   const logAction = useLogAction();
+  const queryClient = useQueryClient();
   const { update, loading } = useUpdateData(
     "/flightPlans/updateFlightPlanStatus"
   );
@@ -29,9 +32,15 @@ export default function ConfirmModal({
     update({
       data: {
         id: selectedPlan?.id,
-        status: "finished",
+        status: "closed",
       },
       onSuccess: () => {
+        setSelectedPlan(null);
+        setOpen(false);
+      },
+      // The flight may have been uploaded meanwhile: reload the list.
+      onError: () => {
+        invalidateFlightPlanQueries(queryClient, "/flightPlans/updateFlightPlanStatus");
         setSelectedPlan(null);
         setOpen(false);
       },
@@ -44,7 +53,7 @@ export default function ConfirmModal({
 
   const line1 = formatConfirmMessage(modal.body.line1, {
     plan: selectedPlan?.omschrijving?.trim() || selectedPlan?.vluchtnummer || "",
-    status: "uitgevoerd",
+    status: "afgesloten zonder inspectie",
   });
 
   return (

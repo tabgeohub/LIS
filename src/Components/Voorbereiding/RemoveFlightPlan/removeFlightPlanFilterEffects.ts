@@ -41,6 +41,6 @@ export function visibleRemovePlans(input: {
 }) {
   if (input.showAllPlans) return input.plans;
   return input.plans?.filter(
-    (plan) => plan.status !== "finished" && plan.status !== "in-progress"
+    (plan) => !["finished", "closed", "in-progress"].includes(plan.status)
   );
 }

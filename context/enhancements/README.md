@@ -46,7 +46,7 @@ The implemented changes passed automated tests. Checks in the signed-in applicat
 | 19 · Map point selection and follow-up | Select a map point. Open details, edit, delete confirmation, view plans, and add to plan for Ja and Nee. Check success destination text. |
 | 20 · Vluchten zoeken | Open Nabewerking → Vluchten zoeken. Check loading, empty, filtered empty, selected flight, and back. |
 | 22 · Waarnemingsrapport aanmaken | Create a report through flight selection, inputs, loading, error, and success. Retry after a failure and confirm entered values remain. |
-| 23 · Vluchtplanstatus aanpassen | Open Vluchtplanstatus aanpassen. Select a flight, change status, cancel, and confirm. Check empty list and disabled confirm. |
+| 23 · Vluchtplanstatus aanpassen | Open Vluchtplanstatus aanpassen. Select a flight, change status, cancel, and confirm. Check empty list and disabled confirm. With a test flight, confirm it closes as **Afgesloten zonder inspectie**, leaves the prepared and default delete lists, and shows that label in search. |
 | 25 · Geometrie bewerken | Open Geometrie bewerken. Filter, select a line and a polygon, edit, cancel, and save. Check loading and validation. |
 | 26 · Dashboard | Open `/dashboard`. Visit All Users, Add User, All Roles, and Finished flight plans. Check empty, error, and form states. Confirm gray headers, 16 px body text, and 14 px uppercase table headers on the flight table. |
 

@@ -159,5 +159,6 @@ type FlightPlanStatus =
   | "prepared"
   | "in-progress"
   | "finished"
+  | "closed"
   | "deleted"
   | "canceled";

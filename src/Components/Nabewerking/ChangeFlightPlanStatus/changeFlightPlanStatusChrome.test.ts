@@ -25,7 +25,7 @@ describe("Vluchtplanstatus chrome", () => {
     expect(modal).toContain("border-[#FDE68A]");
     expect(modal).toContain("text-[#78350F]");
     expect(modal).toContain("text-sm");
-    expect(modal).toContain("uitgevoerd");
+    expect(modal).toContain("afgesloten zonder inspectie");
     expect(modal).toContain("selectedPlan");
     expect(modal).not.toContain("rounded-lg");
     expect(modal).not.toContain("border-amber-300");
