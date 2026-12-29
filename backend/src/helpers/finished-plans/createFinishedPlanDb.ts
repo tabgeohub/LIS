@@ -7,6 +7,7 @@ import {
   updatePointOmschrijvingStatus,
 } from "../repositories/pointsRepo";
 import {
+  selectFlightPlanRegion,
   setFlightPlanStatusFinished,
   updateFlightPlanPoints,
 } from "../repositories/flightPlansRepo";
@@ -25,7 +26,6 @@ type FinishedPlanAttachment = NonNullable<
 
 /** Point columns defaulted to null when the imported point omits them. */
 const NEW_POINT_NULLABLE_FIELDS: PointCoreColumn[] = [
-  "regio_id",
   "xcoordinaat_rd",
   "ycoordinaat_rd",
   "latitude",
@@ -58,10 +58,12 @@ function normalizeFinishedAt(value: unknown): Date | null {
 
 function buildNewPointOverrides(
   point: FinishedPlanPoint,
-  userId: number | string
+  userId: number | string,
+  regionId: string | null
 ): Partial<Record<PointCoreColumn, unknown>> {
   const overrides: Partial<Record<PointCoreColumn, unknown>> = {
     user_id: userId,
+    regio_id: regionId,
     vertrouwelijk: coalesceZero(point.vertrouwelijk),
     herhalen: coalesceZero(point.herhalen),
   };
@@ -109,6 +111,7 @@ class FinishedPlanWriter {
   private readonly allowMissingFinishedAt: boolean;
   private includeFinishedAt = true;
   private nextOrder = 0;
+  private regionId: string | null = null;
 
   constructor(
     client: PoolClient,
@@ -131,12 +134,22 @@ class FinishedPlanWriter {
       throw new FinishedAtStorageUnavailableError();
     }
     this.includeFinishedAt = hasFinishedAt;
+    await this.readRegionForNewPoints();
     await this.upsertPoints();
     await this.markFlightPlanFinished();
     await this.insertPath();
     await this.insertAttachments();
     await this.insertFinishedRows();
     return { ...this.realIdByPointId };
+  }
+
+  /** New field points belong to the flight's region, whatever the client sent. */
+  private async readRegionForNewPoints(): Promise<void> {
+    if (!this.plan.points.some((point) => point.id < 0)) return;
+    const result = await selectFlightPlanRegion(this.client, this.plan.id);
+    const region = result.rows[0]?.regio_id;
+    if (!region?.trim()) throw new PlanRegionMissingError();
+    this.regionId = region;
   }
 
   private realIdOf(point: FinishedPlanPoint): number {
@@ -158,7 +171,7 @@ class FinishedPlanWriter {
       source: point as unknown as Record<string, unknown>,
       extraColumns: ["created_at", "status", "soort"],
       extraValues: [new Date(), "bezocht", "adhoc"],
-      overrides: buildNewPointOverrides(point, this.plan.user_id),
+      overrides: buildNewPointOverrides(point, this.plan.user_id, this.regionId),
     });
     const newId = inserted.rows?.[0]?.id;
     if (!newId) {
@@ -322,6 +335,15 @@ export async function saveFinishedPlanInTransaction(
   options: { allowMissingFinishedAt?: boolean } = {}
 ): Promise<Record<number, number>> {
   return new FinishedPlanWriter(client, plan, options).save();
+}
+
+/** Raised before writes when new points would get no region. */
+export class PlanRegionMissingError extends Error {
+  readonly code = "PLAN_REGION_MISSING";
+  constructor() {
+    super("Deze vlucht heeft geen regio, dus nieuwe punten kunnen niet worden opgeslagen.");
+    this.name = "PlanRegionMissingError";
+  }
 }
 
 /** Raised before writes when a requested completion timestamp cannot persist. */

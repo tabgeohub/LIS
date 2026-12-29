@@ -7,10 +7,11 @@ import { RecoverySigner } from "../iosRecovery";
 import { ATTACHMENT_LAYER } from "../arcgis/iosArcgisPhotoProvider";
 const principal = { subject:"synthetic",regio_id:"TEST",is_admin:false }, signer=new RecoverySigner("synthetic-key");
 function input() { return validateFinishedPlanSubmitInput({operation_key:crypto.randomUUID(),package_hash:"a".repeat(64),package_payload:{duration:13},plan:{id:7,points:[{id:11,omschrijving:"original",comment:"note",order:1,spoed:1,attachments:[]}],pathData:[]}})!; }
-function fixture(input: boolean | { fail?: boolean; hasFinishedAt?: boolean; status?: string } = false) {
+function fixture(input: boolean | { fail?: boolean; hasFinishedAt?: boolean; status?: string; planRegion?: string | null } = false) {
  const options=typeof input === "boolean" ? {fail:input} : input;
  const fail=options.fail === true, hasFinishedAt=options.hasFinishedAt === true;
  const initialStatus=options.status ?? "prepared";
+ const planRegion=options.planRegion === undefined ? "TEST" : options.planRegion;
  let status=initialStatus, rows:any[]=[],paths:any[]=[],attachments:any[]=[],writes=0;
  const commands:string[]=[];
  const pointInserts:Record<string,unknown>[]=[];
@@ -20,6 +21,7 @@ function fixture(input: boolean | { fail?: boolean; hasFinishedAt?: boolean; sta
  const query=async(sql:string,p:any[]=[])=>{
   commands.push(sql); assert(!/ios_finished|flightplan_claim/.test(sql));
   if(sql.includes("SELECT id, regio_id"))return{rows:[{id:7,regio_id:"TEST",user_id:"desktop-owner",status,points:[...planPointIDs]}],rowCount:1};
+  if(sql.includes("SELECT regio_id FROM lis.flightPlans"))return{rows:[{regio_id:planRegion}],rowCount:1};
   if(sql.includes("INSERT INTO lis.points")){
    const columns=sql.match(/\(([^)]+)\)/)![1].split(",").map(column=>column.trim());
    const values=Object.fromEntries(columns.map((column,index)=>[column,p[index]]));
@@ -223,4 +225,27 @@ test("concurrent submissions serialize on the existing plan row lock",async()=>{
  }};
  const i=input();const results=await Promise.all([submitFinishedPlanIdempotently(i,principal,db,false,signer),submitFinishedPlanIdempotently(i,principal,db,false,signer)]);
  assert(results.every(r=>r.kind==="confirmed"));assert.equal(f.writes(),1);
+});
+test("new field points take the flight's region, never the request's",async()=>{
+ const f=fixture({planRegion:"RWS A"}),i=mixedInput();
+ Object.assign(i.plan.points[1],{regio_id:"RWS B"});
+ assert.equal((await submitFinishedPlanIdempotently(i,{...principal,is_admin:true},f.db,false,signer)).kind,"confirmed");
+ assert.deepEqual(f.pointInserts.map(p=>p.regio_id),["RWS A","RWS A"]);
+});
+test("the Desktop writer also uses the flight's region",async()=>{
+ const f=fixture({planRegion:"RWS A"}),client=await f.db.connect(),i=mixedInput();
+ await saveFinishedPlanInTransaction(client,{...i.plan,user_id:"desktop-owner"});
+ assert.deepEqual(f.pointInserts.map(p=>p.regio_id),["RWS A","RWS A"]);
+});
+test("new points are refused before any write when the flight has no region",async()=>{
+ for(const planRegion of [null,"  "]){
+  const f=fixture({planRegion}),client=await f.db.connect(),i=mixedInput();
+  await assert.rejects(()=>saveFinishedPlanInTransaction(client,{...i.plan,user_id:"desktop-owner"}),{code:"PLAN_REGION_MISSING"});
+  assert(!f.commands.some(sql=>/^\s*(INSERT|UPDATE|DELETE)/.test(sql)),"nothing may be written");
+ }
+});
+test("a flight without a region can still finish when it has no new points",async()=>{
+ const f=fixture({planRegion:null}),client=await f.db.connect();
+ await saveFinishedPlanInTransaction(client,{...input().plan,user_id:"desktop-owner"});
+ assert.equal(f.writes(),1);
 });

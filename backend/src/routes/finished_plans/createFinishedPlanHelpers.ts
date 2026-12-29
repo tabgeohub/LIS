@@ -3,6 +3,7 @@ import type { PoolClient } from "pg";
 import { pool } from "../../db";
 import {
   FinishedAtStorageUnavailableError,
+  PlanRegionMissingError,
   rollbackFinishedPlanTransaction,
   saveFinishedPlanInTransaction,
 } from "../../helpers/finished-plans/createFinishedPlanDb";
@@ -30,7 +31,7 @@ export async function connectFinishedPlanClient(
 }
 
 function failFinishedPlanSave(res: Response, e: unknown): void {
-  if (e instanceof FinishedAtStorageUnavailableError) {
+  if (e instanceof FinishedAtStorageUnavailableError || e instanceof PlanRegionMissingError) {
     finishedPlanFail({
       res,
       status: 409,

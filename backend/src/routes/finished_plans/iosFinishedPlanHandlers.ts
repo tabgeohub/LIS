@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { validateFinishedPlan } from "../../helpers/validators/finishedPlan";
-import { FinishedAtStorageUnavailableError } from "../../helpers/finished-plans/createFinishedPlanDb";
+import { FinishedAtStorageUnavailableError, PlanRegionMissingError } from "../../helpers/finished-plans/createFinishedPlanDb";
 import { resolvePlanPrincipal } from "../flightPlans/planAccess";
 import { readFinishedPlanReceipt, submitFinishedPlanIdempotently, validateFinishedPlanSubmitInput } from "./iosFinishedPlanOperations";
 
@@ -15,7 +15,7 @@ function sendIOSFinishedPlanResult(res: Response, result: Awaited<ReturnType<typ
   res.status(result.kind === "pending" ? 202 : status(result.kind)).json({ code: `FINISHED_PLAN_${result.kind.toUpperCase()}`, message: "Finished-plan submission was not accepted" });
 }
 function sendFinishedPlanError(res: Response, error: unknown, fallback: string): void {
-  if (error instanceof FinishedAtStorageUnavailableError) {
+  if (error instanceof FinishedAtStorageUnavailableError || error instanceof PlanRegionMissingError) {
     res.status(409).json({ code: error.code, message: error.message });
     return;
   }

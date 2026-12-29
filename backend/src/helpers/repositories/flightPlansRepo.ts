@@ -256,6 +256,13 @@ export async function selectFlightPlansOverlappingPointIds(
   );
 }
 
+export async function selectFlightPlanRegion(db: Queryable, id: number) {
+  return db.query<{ regio_id: string | null }>(
+    `SELECT regio_id FROM lis.flightPlans WHERE id = $1`,
+    [id]
+  );
+}
+
 export async function lockFlightPlansByPointIds(
   db: Queryable,
   pointIds: number[]
